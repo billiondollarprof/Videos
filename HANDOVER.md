@@ -1,99 +1,120 @@
-# HANDOVER: read this before you say anything to Anthony (updated 2026-11-26)
+# HANDOVER: read this before you say anything to Anthony (updated 2026-12-01)
 
 You are taking over a video-editing job part way through. Anthony has already approved many decisions.
 **Do not start again, do not re-ask what is answered here, do not re-plan what is approved.**
-Read in this order: this file, `CLAUDE.md`, the bottom half of `LESSONS.md`, the "Life video 1" part of
-`IMPROVEMENTS.md`. All of it lives on branch **`claude/sharp-allen-671eyb`** (check it out if you are on
-`main`: `git fetch origin claude/sharp-allen-671eyb && git checkout claude/sharp-allen-671eyb`).
-This repo is public: nothing private goes in it.
+Read in this order: this file, `CLAUDE.md`, the bottom half of `LESSONS.md`, `docs/CAPTION-IDEAS.md`, `IMPROVEMENTS.md`
+(the last sections). Everything lives on branch **`claude/sharp-allen-671eyb`** (check it out if you are on `main`:
+`git fetch origin claude/sharp-allen-671eyb && git checkout claude/sharp-allen-671eyb`). This repo is public:
+nothing private goes in it (no client name, no contract amount, no footage, no transcript). The private details are in a
+Google Doc in his **Video Editing** folder, "HANDOVER - read first (video editing)", and the vlog brief next to it.
 
 ---
 
-## 1. The jobs
+## 1. The jobs, and where each stands
 
 | Job | State |
 |---|---|
 | Video 1, "Clean your Gmail with Claude" | Done (2026-11-05). |
 | Voiceover video 1 (election post) | Approved, version 6 (2026-11-08). |
-| **Life video 1, "Why Life is Beautiful"** | **Version 4 sent to him 2026-11-26 09:00 UTC. Waiting for his notes on v4.** |
-| **Life v5** (notes on v4, 2026-11-26) | In progress: captions low and restyled, no pop sound, new picture "appreciate little things" rising in on "appreciate", boosted opening fixed (`04a`), finer encode. Rebuilt from this branch's scripts (not from the stale 1:42 file). Needs the own-room render (about 1 hour) before assembly. |
-| (Ignore) a file "Why Life is Beautiful (v4).mp4", 1:42 | Sent by mistake at about 11:20 UTC on 2026-11-26 by another session that rebuilt from an older archive. It lacks his v3 notes. The real v4 is the 1:56 one sent at 09:00 UTC. He has been told. |
-| Vlog 1 (a hospital client story) | Not started. Comes after life video 1 is approved. Brief: private Google Doc (section 6). |
+| **Life video 1, "Why Life is Beautiful"** | **Version 5 (1:55) sent 2026-11-26.** All his notes on v4 were applied (section 3). **He has not said yet whether v5 is approved.** When he does: write the wins into `IMPROVEMENTS.md`, turn `pipeline/room/` into a skill. |
+| **Hospital vlog (voiceover video 2)** | **Done. Version 3 (2:45) is the one he posted. Do NOT re-render it.** Version 4 (same, with the walking caption highlight) was only a test, never posted. His later notes were about the NEXT videos. Section 4. |
+| **Room replace (a clean cutout when he puts a studio picture behind him)** | **Next job, not started.** He will send a short clip under his new lights. Plan: `docs/ROOM-REPLACE-PLAN.md`. Use Opus for it (he switches with `/model`). Section 5. |
+| Caption ideas | A bank and a log: `docs/CAPTION-IDEAS.md`. Section 6. |
 
-## 2. Life video 1: what it is
+Still open for him (remind him, once, kindly): **the Drive folders he shared "anyone with the link" for us are still to be set
+back to private.** A question to him that was never answered: the client's web app (built with Next.js) triggers a "known
+security problem" warning on build; we did not upgrade it because that changes his product. Ask if he wants it upgraded.
 
-- A 2:18 talking-head video he filmed on his phone's front camera (4K, 60 fps, with a mic), sitting in his
-  room holding an iPad. Raw file in Drive: **Video Editing / Life / "Why Life is Beautiful.mp4"**.
-- First of a series of talking videos about life. Vertical 1080 x 1920, 30 fps, for TikTok, Reels, Shorts.
-- He sent his own word-for-word transcript (saved as `transcript.txt` inside `life_01_work.tgz`, section 5).
+## 2. How he works (short; the rest is `CLAUDE.md`)
 
-## 3. Every version so far, and what he said about each
+- Phone and iPad only. He watches every draft on his phone. Never ask him to run anything. Anything he does is a numbered list of taps.
+- British English, no em dashes, answer first, short sentences, plain meaning in brackets for technical words, first line of a reply
+  names the model tier ("Sonnet is enough" or "this one is worth Opus"). **You cannot switch models. Only he can, with `/model`.**
+  (He once thought we did. The session record showed he had switched himself.)
+- He gives each note once. It goes into `LESSONS.md` FIRST, with the date, then into the script or skill it belongs to.
+- **A specific request is carried out as asked.** "Study for next videos" means study. It does not mean re-render a video he has already
+  posted (2026-11-28: he stopped a re-render for exactly that reason). If unsure whether he wants a new render, ask in one line.
+- He is time and credit conscious: say what a plan costs in time, prefer the cached render, never redo slow work needlessly.
+- Long renders run in the background; send the file when checked. Files go in the chat (Drive uploads from the container are limited to
+  about 10 MB). A phone copy (`-crf 24`) of about 55 MB goes in the chat; the render itself is about 170 MB.
+- Never change his face, body or voice. A person is blurred only if they look at the camera, and the blur is soft.
 
-| Version | What it was | His notes (all also in `LESSONS.md`) |
-|---|---|---|
-| Room tests (2026-11-25) | Cut-out with the selfie model; then option A (own room polished, poster patched); option B (his ChatGPT picture of the empty room behind him, video-matting edge) | Selfie cut-out showed a fringe. A's poster patch shimmered. **Chose B**, but too bright, then too dark. |
-| v1 (2:16) | Speed 1.0, picture cards floating over his blurred picture, plain captions | Speed 1.1. Pictures and clips must fill the **whole screen**. Captions boring. Too bright. Zooms too small and slow. Pauses at most 0.3 s. He regenerated 3 pictures. |
-| v2 (2:03) | Speed 1.1, full-screen inserts, kinetic captions, cinematic grade | "Far better". Opening too long before the first picture. Pawpaw clip at the wrong moment: **removed**. Too dark. Some joints "flop". Better transitions. Speed 1.3. |
-| v3 (1:42) | Speed 1.3, room brightened, clip at 4 s, clean joints, zoom-blur whips | Speed fine for the first 28 s, **then 1.1**. The edge still looks like a shadow on the ChatGPT room: **go back to his own room, blurred**, poster blurred not patched. One more picture early. **Caption colours: bright white, yellow, red, silver only. No peach, no dim red.** Stylish and italic fonts are fine if they read well. A soft pop sound when a key word lands. Render only the parts that change. |
-| Own-room test (10 s) | His real room, softly blurred, poster blurred | **"Yes".** |
-| **v4 (1:56), sent 2026-11-26** | All v3 notes done: own room; 1.3 then 1.1 from "even in times of distress"; his new opening picture at 7 s; bright captions with Anton display font for some key words; pop on each key word | **Waiting.** Checked: 20 stills, 0 fillers, 98% word match, -14.7 LUFS, peaks -2.1 dB. |
+## 3. Life video 1
 
-**Approved and must stay** (unless he says otherwise): only 3 content cuts ("a better day, a better" ->
-"a better life today"; the first "you should be"; the middle "little"); pauses at most 0.3 s; his own room
-blurred; full-screen pictures and clips with a 0.16 s zoom-blur in and out; a zoom change at every cut,
-jumps up to 1.6x; clips: crying girl (`check_phone_one_person`) on "spiraling into depression", lawyer
-laughing (`mr_ibu_lawyer` 12 to 14 s) on "That's an improvement", Aki "This is business!" with its own sound
-after "make some sales"; 6 pictures (opening billboard man, scroller, student, report card, market,
-sunrise); camera shutter + white flash at the start, "Start looking inward", "For example", the end;
--14 LUFS, peaks at or under -1.5 dB. **Never changed: his face, body, voice.**
+- A 2:18 talking-head video, phone front camera, mic, 4K 60 fps, mirrored. Raw file in Drive: **Video Editing / Life / "Why Life is Beautiful.mp4"**.
+- Version history and every note are in `LESSONS.md` ("Life video 1" sections) and `IMPROVEMENTS.md`. Version 5 applied his notes on version 4:
+  captions low (chest and stomach, never over the face) and restyled, **no sound on a caption**, a new picture "appreciate little things" that rises in
+  on the first "appreciate", the opening clip (0 to 30.55 s, boosted and clipped by his phone app) levelled and toned to match the rest
+  (`pipeline/04a_fix_boosted_start.py`; the flat peaks cannot be rebuilt, only made less noticeable), a faint -76 dB room bed so no pause is dead,
+  a finer encode. Checks: 20 stills, 0 fillers, 98% word match, -14.0 LUFS, peaks -4.3 dBFS.
+- Approved and must stay (unless he says otherwise): only 3 content cuts; pauses at most 0.3 s; his own room softly blurred; full-screen pictures and
+  clips with a 0.16 s zoom-blur in and out; a zoom change at every cut; clips: the crying girl on "spiraling into depression", the lawyer on "That's an
+  improvement", the "This is business!" clip with its own sound; 6 pictures; shutter and flash at the start and end; -14 LUFS, peaks at or under -1.5 dB.
+- Rebuild in a fresh session (the container is wiped; `projects/` is not in git): `bash pipeline/setup.sh`; `pip3 install torch fonttools brotli`;
+  matting model from `github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.torchscript` into `models/`;
+  Whisper always with `HF_HUB_DISABLE_XET=1`. From his Drive: the raw video, `life_01_work.tgz` (transcript, word times, edit list, face track, clean
+  plate), the newest pictures, the clips. Fonts in `work/`: PlusJakartaSans, InstrumentSerif-Italic, Anton-Regular. Copy `pipeline/room/*.py` to
+  `projects/life_01/scripts/`; order: `room_own_full.py` (about 1 hour; its result only depends on his footage, so keep it), `edl.py`, `cut_voice.py`,
+  `assemble.py`, `mix.py`. Download from Drive with `curl "https://drive.usercontent.google.com/download?id=<id>&export=download&confirm=t"`.
 
-## 4. When his notes on v4 arrive
+## 4. The hospital vlog (voiceover video 2): what was built
 
-1. Write every note into `LESSONS.md` first (date, note, where it lives). Commit and push.
-2. Say back in a few lines what you will change. Small, clear changes: just do them. New or big: wait for "yes".
-3. First line of every reply names the tier: **"Sonnet."** for changes after a draft.
-4. Rebuild (section 5), only what changed if you can; send the new version in the chat; say what was
-   checked and what was not.
-5. When he approves: write the wins into `IMPROVEMENTS.md`, turn `pipeline/room/` into a skill, then the vlog.
+A voiceover vlog: his voice note (5 min 56 s raw, cut to 2:45 at speed 1.1) over his own footage, photos, phone screens, a TV page and generated pictures.
+A story, not an advert: he went to pitch a patient follow-up system and ended up building a hospital operations system. Rules from him: never show the
+hospital's name; say "millions of naira" in the voice only, never an amount on screen; WhatsApp and SMS messaging were optional extras, never shown as
+delivered. His private brief and voice note live in Drive (his Video Editing folder), not here.
 
-## 5. Rebuilding in a fresh session (the container is wiped; `projects/` is not in git)
+**New tools (all in `pipeline/`, all documented in their headers and in `.claude/skills/voiceover-edit/SKILL.md`, "Vlog mode"):**
+- `vlog_render.py`: draws the picture in 3 s pieces on all cores, caches each piece under a fingerprint of the shots, captions, files AND the file
+  itself, joins pieces with no re-encode. First render about 4.5 minutes; a shot-list or caption change about 20 seconds. `DRAFT=1` for a half-size look;
+  `python3 vlog_render.py still 12 40` for stills. Shot kinds: `photo`, `clip`, `screen` (full screen, tap rings, push between screens), `wide`, `phone`,
+  `phonevid`, `tv`. A zoom `path` (zoom in then out), a hand-held drift, kickers, flashes. `erase=[four corners]` paints a name board out on its own shape
+  (clean, nobody notices); `blur=[rect]` is a soft blur with feathered edges (small things, a face, `blur_strength` lighter or heavier).
+- `vlog_mix.py`: voice + the clip's own sound + soft effects (whoosh when a screen arrives, tap on each tap ring, shutter on a flash; nothing on a caption),
+  a soft peak limiter, -14 LUFS, true peak under -1.5 dB, and the picture is not re-encoded.
+- `vo_01_cut.py` now copes with a very clean voice note (a gate gives a floor near -95 dB): pauses are compressed from the voice's peak.
+- `room/kinetic.py` flags: `personality=True` (marker highlight, tilted key words, light sweep, pulse, brand colours, side entrances) and
+  `karaoke=True` (ordinary words turn yellow while they are said). Off by default (the Life video is unchanged).
+- `vlog_example/`: the project steps around the renderer (`prep_timeline`, `fix_caps`, a shot-list example, a chart drawer). Read its README.
 
-1. Environment **"Videos"** (allows Google Drive downloads and the model hosts). `bash pipeline/setup.sh`;
-   `pip3 install torch fonttools brotli`; matting model:
-   `curl -sSL -o models/rvm_mobilenetv3.torchscript https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.torchscript`.
-   Whisper: always `HF_HUB_DISABLE_XET=1`.
-2. From his Drive (find ids with the Drive connector, download with `curl`, skill `drive-footage`):
-   - `Video Editing / Life / Why Life is Beautiful.mp4` -> `projects/life_01/raw/why_life_is_beautiful.mp4`
-   - `Video Editing / Life / life_01_work.tgz` -> unpack in `projects/life_01/` (transcript, word times,
-     edit list, face track, clean plate, scripts used for v3; take the newest scripts from `pipeline/room/`).
-   - `Video Editing / Life/Pictures`: the newest 4 files (opening billboard man; sunrise; market; report card),
-     plus "image collage" (cut into 5: the scroller and the student come from it).
-   - `Video Editing / Life/Clips` -> `projects/life_01/clips/` (names in `clips/CATALOGUE.md`).
-3. Voice: turn the first 30.55 s down 21.4 dB (his app boosted that clip), then `04b_clean_voice.py`,
-   `04c_polish_voice.py` (which now adds a faint -76 dB room bed, so no pause is dead silent; the next build will
-   have it, v4 did not).
-4. Fonts in `projects/life_01/work/`: PlusJakartaSans.ttf (from `pipeline/remotion/public/*.woff2` via
-   fontTools), InstrumentSerif-Italic.ttf and Anton-Regular.ttf (github.com/google/fonts, `ofl/`).
-5. Copy `pipeline/room/*.py` to `projects/life_01/scripts/`. Order: `room_own_full.py` (two halves side by
-   side, about 1 hour, see `pipeline/room/README.md`), `edl.py`, `cut_voice.py`, `assemble.py`
-   (`STILLS=1.5,8 python3 scripts/assemble.py` = check stills only), `mix.py`; or `finish_v4.sh` after the room.
-6. Checks before sending: 20 stills looked at; `12_check_final.py`; loudness and peaks on the sent file.
-   Send in the chat (Drive uploads from the container are limited to 10 MB).
+**Method, in order:** clean the voice, cut list for his yes (numbered lines, times and words), cut, `script.txt` in his words (check every word that changes
+the sense; Whisper heard "proffer" as "provide"), captions, shots tied to WORD NUMBERS (never times), render, mix, scan every frame for the hospital name
+(OCR at 3 frames a second, in 4 processes, `OMP_THREAD_LIMIT=1`), `12_check_final.py`, stills, send.
 
-## 6. Next job: Vlog 1
+**What was found, so you do not hit it again:**
+- Shots tied to times broke on every re-cut: tie them to word numbers (`S(i)` in the example shot list).
+- A "soft blur" of a name board still read as a smudge, and a rectangle covered the parapet. Final answer: paint the board out using its own four
+  corners (measure them on a gridded 3x crop), in its own dark colour with the photo's grain.
+- A phone-shaped frame around a screenshot looked small and its notch overlay looked like a blur on the top of an iPhone screenshot: show screens
+  FULL SCREEN, crop the status and browser bars off (`crop=(0, 0.092, 1, 0.925)`), shoot app screens at 390 x 693 at 2.77x so they fit 9:16.
+- The client's app can be shown without the client: build it from the client's repo into a scratch copy with a NEUTRAL brand name and the repo's own mock
+  data (`scripts/screens`), never the real name, never real data, never the live site.
+- Canva's `generate-image` returns only a 112 px preview. To get a full-size file: `create-design` with the media ids, then `export-design` as JPG.
+  **Canva's credits ran out on 2026-11-27** (`quota_exceeded`). Anything more must be drawn locally or made from his own photos.
+- Pharmacy staff and any person looking at the camera: soft blur; people not looking at the camera stay clear.
+- Whisper can squeeze words it missed into a few tenths of a second: look for words longer than 0.9 s or shorter than 0.03 s in `caps_raw.json`
+  and spread them by hand (`fix_caps.example.py`).
+- The clip's own sound ("Thank you very much", quiet and muffled in the original) was cleaned and boosted but NEVER heard by an agent. Say so.
+- A StellaXafe screen record shows a chat with naira figures about a hotel referral: not the contract amount, but he should know it is visible.
 
-A private Google Doc in his **Video Editing** folder, title starting **"Vlog 1 brief"**: his voice note
-word for word, the story angle, and rules (no hospital name on screen, no contract amount, optional
-WhatsApp/SMS shown as extras, not as delivered). Never copy it into this repo. When life video 1 is approved:
-read the brief, look at the vlog footage and pictures in his Drive, tell him which pictures to generate,
-send a plan and the cut list, wait for his yes. Skills: `voiceover-edit`, `reaction-clips`,
-`privacy-blur`, `sound-mix`. Bring what life video 1 taught (captions, full-screen inserts, whips, zooms,
-crossfaded joints, short pauses).
+## 5. Next: the room-replace test (do this first when he sends a clip)
 
-## 7. How he works (the short version; the rest is `CLAUDE.md`)
+Read `docs/ROOM-REPLACE-PLAN.md`. In short: he sends about 20 s under his new lights plus 3 s of the empty room and says which studio picture he wants.
+Run a side-by-side on 5 hard frames (Robust Video Matting, which the Life video used, against MatAnyone and BiRefNet; none of them tested on his footage
+yet, do not promise), add a light match and a light wrap, a soft edge and a soft shadow, smooth the matte over time. He picks. Then render with the
+cached renderer method and turn it into a skill `room-replace`. Opus is worth it.
 
-- Phone and iPad only. He watches every draft on his phone. Never ask him to run anything.
-- British English, no em dashes, answer first, short sentences, plain meanings for technical words.
-- Anything he does himself: a numbered list of taps.
-- He gives each note once. It goes into `LESSONS.md` and the script it belongs to, so he never repeats it.
-- Long renders: run in the background, tell him roughly when, send the file when it is checked.
+## 6. Captions: one new idea per video
+
+`docs/CAPTION-IDEAS.md` is the bank and the log. His rule (2026-11-28): from every caption video he shares take the ONE best idea, mix it into our own look,
+and change the captions a little on every video so the viewers do not get bored. Do not copy a reference's layout, fonts or graphics. Studied so far:
+"30 Bricks on Caption" -> the walking highlight (`karaoke=True`, used in the hospital vlog test) and two ideas banked, not built (a 3-word
+mixed-font headline; a dark grid backdrop for explainer screens). Before every video: pick our base plus ONE idea the last video did not use, log it after.
+
+## 7. Facts about the environment
+
+- The GitHub MCP tools were retired; `git push` to `origin` works. `gh` is only for `gh api` REST calls.
+- The session was created on Opus 5.5 and he switched it to Sonnet 5.5; you cannot change that.
+- Google Drive: the connector reads and creates files; downloads work with the `curl` URL above for files shared "anyone with the link".
+- The Chromium that is installed is Playwright's; `tesseract` is installed; `yt-dlp` cannot download YouTube video from the container.
+- `projects/<name>/` (media, working files, caches) is not in git and is lost when the container is wiped: keep what matters in Drive.

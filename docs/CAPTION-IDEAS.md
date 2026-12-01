@@ -29,5 +29,6 @@ Low on the screen (never over a face), a soft dark scrim, outline, ordinary word
 | Video | Recipe | Anthony's note |
 |---|---|---|
 | Life video 1 | base | low, not over the face; more style |
-| Hospital vlog v1 to v3 | base + personality | "more personality" |
-| Hospital vlog v4 | base + personality + karaoke | (waiting) |
+| Hospital vlog v1 to v3 | base + personality | "more personality"; **v3 is the one he posted** |
+| Hospital vlog v4 (a test, never posted) | base + personality + karaoke | he said the study was for the NEXT videos, not for a re-render |
+| **Next video** | base + karaoke (or another banked idea) | pick one new idea, log it |

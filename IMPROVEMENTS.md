@@ -174,3 +174,14 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
 - Screens full screen at 9:16, hero pages zoom in and out, photos have a push, pan and drift, long shots are split. 45 shots in 2:45 (mean 3.7 s).
 - Generated pictures (Canva) cover "building my own software"; StellaXafe's own screen record plays only where he names it.
 - The render cache is keyed on the renderer's own fingerprint, so a stale piece can never be reused.
+
+
+## Hospital vlog version 3, and what came after (2026-11-27 to 2026-12-01)
+
+- **Version 3 is the one he posted.** The board is painted out on its own four corners (nobody notices); StellaXafe appears as a screenshot where he names it
+  and as a screen record the second time he talks about building software; "Forex" shows a trading screen; a pharmacy face gets a light blur.
+- **Captions with personality** (`personality=True`): marker, tilt, light sweep, pulse, brand colours, side entrances.
+- **A caption ideas bank** (`docs/CAPTION-IDEAS.md`): one idea per reference, a different mix per video. First banked idea: the walking highlight
+  (`karaoke=True`), from "30 Bricks on Caption".
+- **A handover that survives a wiped container**: `HANDOVER.md` rewritten; `pipeline/vlog_example/` holds the project steps.
+- **Lesson about his words:** "study this for the next videos" is not a request to re-render a posted video.
