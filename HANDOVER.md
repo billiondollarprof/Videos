@@ -97,7 +97,9 @@ the sense; Whisper heard "proffer" as "provide"), captions, shots tied to WORD N
 - The clip's own sound ("Thank you very much", quiet and muffled in the original) was cleaned and boosted but NEVER heard by an agent. Say so.
 - A StellaXafe screen record shows a chat with naira figures about a hotel referral: not the contract amount, but he should know it is visible.
 
-## 5. Next: the room-replace test (do this first when he sends a clip)
+## 5. Next: the room-replace test (the next session does it; the process is `docs/NEXT-SESSION-ROOM-REPLACE.md`)
+
+**Anthony asked (2026-12-01) that you do this from start to finish so he spends no tokens on it. Follow `docs/NEXT-SESSION-ROOM-REPLACE.md`.**
 
 Read `docs/ROOM-REPLACE-PLAN.md`. In short: he sends about 20 s under his new lights plus 3 s of the empty room and says which studio picture he wants.
 Run a side-by-side on 5 hard frames (Robust Video Matting, which the Life video used, against MatAnyone and BiRefNet; none of them tested on his footage
