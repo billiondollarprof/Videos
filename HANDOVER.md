@@ -2,8 +2,8 @@
 
 You are taking over a video-editing job part way through. Anthony has already approved many decisions.
 **Do not start again, do not re-ask what is answered here, do not re-plan what is approved.**
-Read in this order: this file, `CLAUDE.md`, the bottom half of `LESSONS.md`, `docs/CAPTION-IDEAS.md`, `IMPROVEMENTS.md`
-(the last sections). Everything lives on branch **`claude/sharp-allen-671eyb`** (check it out if you are on `main`:
+Read in this order: this file, `CLAUDE.md`, **`docs/WEEK-SUMMARY-2026-11-25-to-12-01.md` (what happened last week, what was built, the numbers, the mistakes)**,
+the bottom half of `LESSONS.md`, `docs/CAPTION-IDEAS.md`, `IMPROVEMENTS.md` (the last sections). Everything lives on branch **`claude/sharp-allen-671eyb`** (check it out if you are on `main`:
 `git fetch origin claude/sharp-allen-671eyb && git checkout claude/sharp-allen-671eyb`). This repo is public:
 nothing private goes in it (no client name, no contract amount, no footage, no transcript). The private details are in a
 Google Doc in his **Video Editing** folder, "HANDOVER - read first (video editing)", and the vlog brief next to it.
