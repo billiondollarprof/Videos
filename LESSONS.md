@@ -388,3 +388,16 @@ Five editors a friend recommends studying: Steve Womack (shows how to make an ef
 AEO Visuals (South Africa, YouTube: effects for vlogs and cinematic content), Patrick Key (YouTube:
 caption styles of every kind, real-estate style edits), Rubik ("king of cloning" edits, inspiration),
 Vivian the Digital Creator. When he asks for a named effect, look for how these do it.
+
+### Business video 1, his answers to the plan (2026-12-02)
+
+| Note | Now lives in |
+|---|---|
+| No speed-up for this video. Remove every pause instead: no breathing room anywhere. | `cut-plan`, his project |
+| The mic was far from his mouth: clean the sound harder (still his own voice). | `sound-mix`, `04b`/`04c` |
+| No white flash light on scene changes, at the start or anywhere: unnecessary. (The shutter sound alone is not the problem.) | `pipeline/room/assemble.py`, `vlog_render.py` |
+| Copy the caption style and the short sound effects of the new reference "What's going on with furniture these days" (and of "Great editing 01"); our short sounds are different from theirs. | `docs/CAPTION-IDEAS.md`, `sfx/` |
+| The Nollywood reaction clips inside the reference videos (Kagan's and his own) are free to reuse in Nigeria (his decision): cut every reaction out, name it, and add it to the clip library as a map any agent can pick from. | skill `reaction-clips`, `clips/CATALOGUE.md` |
+| Clean the white table top (spots) and the iPad stand's back in the business video, a little. | his project |
+| Canva is connected again: use it for the pictures. | his project |
+| He mentions StellaXafe at length: reuse the StellaXafe screen clip from the hospital vlog (in his client folder in Drive). | his project |
