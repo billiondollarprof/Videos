@@ -265,6 +265,24 @@ class Shot:
         elif k == "wide":
             im = load_image(spec["file"]); s.wide_img = cv2.resize(im, (W, int(W * im.shape[0] / im.shape[1])), interpolation=cv2.INTER_AREA)
             bg = fit_cover(im, W // 8, H // 8); bg = cv2.GaussianBlur(bg, (0, 0), 5); s.bg = (cv2.resize(bg, (W, H), interpolation=cv2.INTER_CUBIC) * 0.45).astype(np.uint8)
+        elif k == "stack":
+            # photos dropped one by one onto a dark surface, tilted, white-bordered, with a shadow (his furniture reference)
+            s.cards = []
+            rng = np.random.default_rng(len(spec["photos"]) * 7 + int(spec["t0"] * 10))
+            n = len(spec["photos"])
+            for i, (f, ti) in enumerate(spec["photos"]):
+                im = load_image(f); cw = spec.get("cw", 720 if n > 1 else 860)
+                ch = int(cw * im.shape[0] / im.shape[1]); ch = min(ch, int(cw * 1.25))
+                im = fit_cover(im, cw, ch); bd = 16
+                card = np.zeros((ch + 2 * bd, cw + 2 * bd, 4), np.uint8); card[..., :3] = 246; card[..., 3] = 255
+                card[bd:bd + ch, bd:bd + cw, :3] = im
+                ang = float(rng.uniform(-7, 7)) if n > 1 else float(rng.uniform(-3, 3))
+                cy = int(H * (0.5 if n == 1 else [0.30, 0.52, 0.72][i % 3]))
+                cx = int(W * (0.5 if n == 1 else [0.42, 0.58, 0.46][i % 3]))
+                s.cards.append(dict(card=card, t=ti, ang=ang, cx=cx, cy=cy))
+            bgc = spec.get("bg", (24, 22, 20)); s.bg = np.zeros((H, W, 3), np.uint8); s.bg[:] = bgc
+            noise = rng.normal(0, 6, (H // 4, W // 4)).astype(np.float32); noise = cv2.resize(cv2.GaussianBlur(noise, (0, 0), 1.2), (W, H))
+            s.bg = np.clip(s.bg.astype(np.float32) + noise[..., None], 0, 255).astype(np.uint8)
         elif k == "tv":
             s.tw = spec.get("tw", 960); s.th = int(s.tw * 9 / 16)
             s.img = screen_image(spec["file"], s.tw, s.th)
@@ -278,6 +296,7 @@ class Shot:
         if k == "clip": return s.clip(t, lt, dur)
         if k == "screen": return s.screen(t, lt, dur)
         if k == "wide": return s.wide(t, lt, dur)
+        if k == "stack": return s.stack(t, lt, dur)
         if k in ("phone", "phonevid", "tv"):
             f = background(); s.device(f, t, lt, dur); return f
         raise SystemExit("unknown shot kind " + k)
@@ -319,6 +338,35 @@ class Shot:
                 cv2.circle(ring, (cx_, cy_), int(22 * (1 - p) + 8), (255, 220, 120), -1, cv2.LINE_AA)
                 a_ = 0.85 * (1 - p * 0.6); out = cv2.addWeighted(ring, a_, out, 1 - a_, 0)
         return out
+
+    def stack(s, t, lt, dur):
+        # each photo drops in (from bigger and higher, a quick settle with a little 3D tilt), then everything drifts in slowly
+        out = s.bg.copy().astype(np.float32)
+        z = 1.0 + 0.04 * (lt / dur)
+        for c in s.cards:
+            p = (t - c["t"]) / 0.32
+            if p < 0: continue
+            e = 1 - (1 - min(p, 1.0)) ** 3
+            sc = (1.35 - 0.35 * e) * z; ang = c["ang"] + (1 - e) * 9
+            card = c["card"]; h, w = card.shape[:2]
+            # a slight perspective (3D) while it lands: the top edge narrower than the bottom
+            k3 = 0.06 * (1 - e) + 0.012
+            src = np.float32([[0, 0], [w, 0], [w, h], [0, h]]); dst = np.float32([[w * k3, 0], [w * (1 - k3), 0], [w, h], [0, h]])
+            card = cv2.warpPerspective(card, cv2.getPerspectiveTransform(src, dst), (w, h), borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+            M = cv2.getRotationMatrix2D((w / 2, h / 2), ang, sc)
+            cos, sin = abs(M[0, 0]), abs(M[0, 1]); nw, nh = int(h * sin + w * cos), int(h * cos + w * sin)
+            M[0, 2] += nw / 2 - w / 2; M[1, 2] += nh / 2 - h / 2
+            rc = cv2.warpAffine(card, M, (nw, nh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0)).astype(np.float32)
+            cx, cy = c["cx"], c["cy"] - int(60 * (1 - e))
+            x0, y0 = int(cx - nw / 2), int(cy - nh / 2)
+            a = rc[..., 3] / 255 * min(1.0, p * 3)
+            shd = cv2.GaussianBlur(a, (0, 0), 18) * 0.6
+            for lay, al, dx, dy in ((np.zeros_like(rc[..., :3]), shd, 14, 26), (rc[..., :3], a, 0, 0)):
+                X0, Y0 = max(x0 + dx, 0), max(y0 + dy, 0); X1, Y1 = min(x0 + dx + nw, W), min(y0 + dy + nh, H)
+                if X1 <= X0 or Y1 <= Y0: continue
+                al_ = al[Y0 - y0 - dy:Y1 - y0 - dy, X0 - x0 - dx:X1 - x0 - dx][..., None]
+                out[Y0:Y1, X0:X1] = out[Y0:Y1, X0:X1] * (1 - al_) + lay[Y0 - y0 - dy:Y1 - y0 - dy, X0 - x0 - dx:X1 - x0 - dx] * al_
+        return np.clip(out, 0, 255).astype(np.uint8)
 
     def wide(s, t, lt, dur):
         # a landscape page (the TV display) as wide as the screen, on a soft blurred copy of itself, zooming in and out
@@ -418,8 +466,13 @@ class Renderer:
         s.order = order; s.cache = {}
         s.ends = [order[i + 1]["t0"] + XF if i + 1 < len(order) else LENGTH for i in range(len(order))]
         s.n = len(order)
-        from kinetic import Kinetic
-        s.kin = Kinetic(caps, personality=True, karaoke=True)
+        m = _project_module()
+        if getattr(m, "CAPTIONS", "kinetic") == "calm":                 # the calm style (business video 1, his furniture reference)
+            from calm_captions import Calm
+            s.kin = Calm(caps, keys=getattr(m, "CAPTION_KEYS", {}), y=getattr(m, "CAPTION_Y", 1120))
+        else:
+            from kinetic import Kinetic
+            s.kin = Kinetic(caps, personality=True, karaoke=True)
     def shot(s, i):                                       # built the first time a frame needs it
         if i not in s.cache: s.cache[i] = Shot(s.order[i], s.ends[i])
         return s.cache[i]
@@ -453,9 +506,12 @@ class Renderer:
             if sh.vid: sh.vid.close(); sh.vid = None
 
 # ---------- 7. Cached pieces on all cores ----------
-def load_project():
+def _project_module():
     spec = importlib.util.spec_from_file_location("vlog_shots", "vlog_shots.py")
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+def load_project():
+    m = _project_module()
     return m.SHOTS, m.LENGTH
 
 def file_stamp(p):
@@ -467,6 +523,7 @@ def spec_files(sp):
     for k in ("file",):
         if k in sp: out.append(sp[k])
     for sc in sp.get("screens", []): out.append(sc[0])
+    for ph_ in sp.get("photos", []): out.append(ph_[0])
     return out
 
 def piece_key(c, shots_spec, caps):

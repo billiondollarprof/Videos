@@ -36,3 +36,12 @@ The library is `clips/CATALOGUE.md`. **Read it first.** Only watch a clip that i
 6. Say in the cut list which clips go where, before building. They are other people's films: he has
    chosen to use them (2026-11-25), keep each under 3 s.
 7. Add any new use to the clip's row ("used in: <video>") so later videos can vary.
+
+## C. Reactions inside reference videos (his decision, 2026-12-02)
+The Nollywood and Nigerian reaction clips inside the reference videos he uploads are free to reuse in Nigeria: cut every one
+of them out once, name it, and add it to `clips/CATALOGUE.md` (Library 2 is the example). American TV and film inserts are
+not taken. Find them fast: a stretch whose colours differ from the host's usual frame is an insert (see
+`projects/business_01/scripts/find_inserts.py`, kept in the skill notes below), look at the contact sheet, then add rows
+to `pipeline/16_cut_clip_library.py` and run it. Crop the reference's own burned-in caption off when the clip is used.
+Find inserts: sample the reference at 5 frames a second, compare each frame's colour histogram with the median frame
+(Bhattacharyya distance over the median + 0.18), keep stretches of 0.6 s or longer, one contact sheet per stretch.
