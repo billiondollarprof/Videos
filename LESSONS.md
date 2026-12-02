@@ -440,3 +440,8 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | He likes the caption look now (the running caption plus the big marker word on the interesting parts). Keep it. | `docs/CAPTION-IDEAS.md` |
 | TikTok's saved background music sometimes fails him. Build a folder of background music that is free to use (licence checked) and a few nice sound effects that lift a video, in his Drive. | `sfx/`, `THIRD_PARTY.md`, his Drive |
 | Next: a Life video, the same steps. | `HANDOVER.md` |
+
+## Business video 1, voice A or B (2026-12-02)
+| Note | Now lives in |
+|---|---|
+| He did not notice the two voice samples and hears them as almost the same. Decision: keep A (no added warmth). What matters to him: no background noise, no awkward sound, every sound controlled, studio-level shutter and effects. Do not offer a warmth A/B again unless he asks. | `sound-mix`, `bold_voice.py` (WARM stays off) |
