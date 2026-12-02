@@ -316,6 +316,12 @@ class Shot:
             r = interp_rect(b["keys"], src_t)
             if r: soft_blur(fr, r, b.get("strength", 1.0))
         z, fx, fy = cam(sp, lt, dur, 1.0, 1.1)
+        if "anchor" in sp:
+            # his note on business v2 (2026-12-02): his head must not float down the screen when the zoom changes.
+            # anchor = {"track": face_track.json, "ty": 0.37}: the eyes are held at screen height ty and centred across,
+            # at every zoom level and through the push-in (the crop is clamped at the frame's edges, so wide shots stay natural)
+            ex, ey = track_at(sp["anchor"]["track"], src_t)
+            fx = ex - (sp["anchor"].get("tx", 0.5) - 0.5) / z; fy = ey - (sp["anchor"].get("ty", 0.37) - 0.5) / z
         return window(fr, z, fx, fy, base_scale=1.0)
 
     def screen(s, t, lt, dur):
@@ -438,6 +444,13 @@ def fit_cover_keep(im, over):                           # the whole picture, sca
     s = max(W * over / im.shape[1], H * over / im.shape[0])
     return cv2.resize(im, (int(im.shape[1] * s + 0.5), int(im.shape[0] * s + 0.5)), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC)
 
+_TRACK = {}
+def track_at(path, t):                                  # the smoothed eye position (0..1) at source time t, from pipeline/room/face_track.py
+    if path not in _TRACK: _TRACK[path] = json.load(open(path))
+    d = _TRACK[path]; i = t * d["fps"]; n = len(d["y"]) - 1
+    i0 = int(min(max(i, 0), n)); i1 = min(i0 + 1, n); a = min(max(i - i0, 0), 1)
+    return d["x"][i0] * (1 - a) + d["x"][i1] * a, d["y"][i0] * (1 - a) + d["y"][i1] * a
+
 def window(base, z, fx, fy, base_scale=1.3):
     # the part of base that fills 1080 x 1920 at zoom z. base was made base_scale times bigger than the screen (1.3 for photos, 1.0 for clips)
     h, w = base.shape[:2]
@@ -543,6 +556,7 @@ def spec_files(sp):
         if k in sp: out.append(sp[k])
     for sc in sp.get("screens", []): out.append(sc[0])
     for ph_ in sp.get("photos", []): out.append(ph_[0])
+    if "anchor" in sp: out.append(sp["anchor"]["track"])
     return out
 
 def piece_key(c, shots_spec, caps):

@@ -15,6 +15,12 @@ a little clarity at 3.5 kHz, and light compression:
 
 Video 1: room noise went down 16 dB, the voice ended up 40 dB above the room.
 
+## Bold finish for a far mic (business video 1, 2026-12-02: "let my voice come out bolder")
+After the voice is cut: `python3 ../../pipeline/room/bold_voice.py work/voice_cut.wav voice_final.wav`. Gate first (so the
+compressors never lift the room: that lift was the v1 hiss), mud out, presence up, two gentle compressors, a soft de-esser.
+EQ and compression only. `WARM=1` makes the version with a little low warmth: only for an A/B he hears, never used until he says yes.
+Check: 10 ms frames, the 1st percentile at least 60 dB under the voiced median.
+
 ## Sound effects
 - The palette is in `sfx/`. `make_sfx.py` makes our own (whooshes, taps, a warm tick,
   paper, a camera shutter). The mouse click is CC0 from Wikimedia Commons.
