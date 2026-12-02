@@ -296,6 +296,81 @@ He did not use version 3. He cut version 2 by hand, because version 3 "was too m
 | Captions that pop in get a small sound (a soft pop), as in his samples. | `pipeline/room/mix.py`, `sound-mix` |
 | Plan for v4 approved. Fonts: he likes stylish fonts too, mixed (bold, italic, stylish) by what is said. Italics are fine. The rule is that everything looks good and reads easily. | `pipeline/room/kinetic.py`, `transcript-captions` |
 
+## Found while finishing the life video (2026-11-26, a second session)
+
+- **Process error, so it never happens again:** I rebuilt "Why Life is Beautiful" from an older work archive in Drive and
+  sent it as "v4" (1:42). A newer session had already sent the real v4 (1:56) with all his version 3 notes in it. Mine
+  was the old design (ChatGPT room, no own-room blur, one speed) and must be ignored. Before any build, read the newest
+  handover first: the Drive doc "HANDOVER - read first (video editing)" and `HANDOVER.md` on the newest branch
+  (`git fetch origin` then `git branch -r`), not only the branch you were given.
+- The polish step (`04c`) left dead air in the pauses (559 slices of 10 ms on this video, 315 on voiceover 1). It now
+  puts a faint room bed (-76 dB) in itself, so every video gets it; `vo_01_cut.py` skips its own bed when the polished
+  voice exists.
+- Scripts written in another session pointed at `/home/user/Videos/...` (capital V). Check paths first.
+
+
+## Life video 1, notes on version 4 (2026-11-26)
+
+| Note | Now lives in |
+|---|---|
+| The pop sound on a big caption distracts from the video. Reduce it a lot, or take it out, or use a sound that fits the video and does not pull the ear (not a cartoon pop). | `pipeline/room/mix.py`, `sound-mix` |
+| The captions cover the face. Put them low, near the stomach and chest, never over the face. They must stay engaging: improve the styling, make them beautiful. | `pipeline/room/kinetic.py`, `transcript-captions` |
+| New picture "appreciate little things" in Drive `Life/Pictures`: show it where he first talks about appreciating the little things, and animate it in. | his project (`assemble.py` card list) |
+| Make the video cleaner and finer overall. | `pipeline/room/assemble.py`, `room_own_full.py` |
+| Sound: he hears a voice breaking in the background. His phone app boosted the opening clip (0 to about 28 s): bring it down to match the rest. The rest is fine because he used the mic. Check the whole sound for breaking, clipping and joints. | `04b_clean_voice.py` step, `HANDOVER.md` section 5.3 |
+
+
+## Voiceover video 2 (hospital story), notes (2026-11-26)
+
+| Note | Now lives in |
+|---|---|
+| Blur a person's face only when they look at the camera. People who are not looking at it stay clear. The blur is soft, never hard or blocky. (This replaces "blur every staff face".) | `privacy-blur`, `voiceover-edit` |
+| When he names a product (Amara, StellaXafe), show a phone-sized screenshot or screen record of it, animated in. When he talks about the app he built, play a walkthrough on a phone-sized screen from login to the home page. His face and the people he meets appear where he talks about them. | `voiceover-edit` |
+| Say "millions of naira" in the voice only. No amount on screen. | `voiceover-edit` |
+| Re-rendering takes too long. Render in cached pieces, use all cores, review a small draft first, do the full render once. Manage time and usage credits: every plan says what it will cost in time. | `voiceover-edit`, `pipeline/vo_03_render.py` |
+| Background replacement must not show a halo, outline or shadow around his body, especially when he moves his neck. He bought lights. The new background must blend with a bright, well-lit talking head. | `pipeline/room/`, a future `room-replace` skill |
+
+
+## Voiceover video 2 (hospital story), notes on version 1 (2026-11-27)
+
+| Note | Now lives in |
+|---|---|
+| The pacing of the voice and sound is right: calm, not rushed. Keep it. | `vo_01_cut.py` settings, `vlog_mix.py` |
+| More pictures in places: long single-picture shots feel thin. Cut them into shorter shots with different pictures. | `vlog_shots.py` |
+| A hidden name must look clean, not rough: no smudge. Paint the board out so it reads as a blank board; keep a soft edge. | `vlog_render.py` `erase_text` |
+| Screens are shown FULL SCREEN (the whole 1080 x 1920), not small inside a phone frame. Shoot app screens at 9:16 so they fit. | `vlog_render.py` kind `screen` |
+| A landing page or hero section (Amara, StellaXafe) zooms in and out slowly, so it is not a still. | `vlog_render.py` zoom path |
+| Photos of staff must move: stronger push and pan, a second crop for long shots, a little hand-held drift. | `vlog_render.py` photo path |
+| Where he talks about building his own software, show generated pictures, not StellaXafe. StellaXafe appears only when he names it, with its own screen record at that moment. | `vlog_shots.py` |
+| An iPhone screenshot: never blur its top. Crop the status bar and browser bars off, or leave it as it is. No phone-notch overlay on top of it. | `vlog_render.py` |
+
+
+## Voiceover video 2 (hospital story), notes on version 2 (2026-11-27)
+
+| Note | Now lives in |
+|---|---|
+| He says "proffer a solution", not "provide": a caption must carry the word he SAID, and the sense depends on it ("after I proffer, I build"). Whisper hears "proffer" as "provide": check every word that changes the meaning against what he meant. | `script.txt` of the project; `voiceover-edit` step 6 |
+| A hidden name board must be painted out EXACTLY on the board's own shape. Never over the white parapet or the wall around it. Nobody should notice anything was covered. | `vlog_render.py` `erase_text` (polygon, not rectangle) |
+| When he names StellaXafe use the SCREENSHOT (it shows "Private AI that already knows your company", so people understand it is an AI platform), not the screen record. | `vlog_shots.py` |
+| Match the picture to the topic word: "Forex" shows a forex chart (a trading screen); "building software" shows the developer pictures; the screen record plays at the SECOND time he talks about building his software. | `vlog_shots.py` |
+| Captions need more personality and interest, because a voiceover has nothing else to carry it: marker highlights, tilted key words, a light sweep, brand colours for product names, number emphasis, varied entrances. | `pipeline/room/kinetic.py` (`personality`), `transcript-captions` |
+| A staff face (a woman at the pharmacy desk) gets a LIGHT blur: her face is not clear, but the blur is not heavy. | `vlog_shots.py` `blur_strength` |
+
+
+## Reference studied: "30 Bricks on Caption" (a TikTok tutorial on text animation), 2026-11-28
+
+Measured, not watched whole: 94 s, 576 x 1024, 188 words a minute, 7 pauses over 0.4 s, no dead air. Ideas only; none of its footage or graphics is copied.
+
+| What it does | Rule for our captions |
+|---|---|
+| **Two layers.** A running caption low on the screen (about 80 percent down), and now and then a big "headline" in the middle for the one idea. | Keep our low caption. Add a headline layer for the key phrase of a scene. |
+| **The running caption is calm:** all capitals, one bold clean sans (Inter or Poppins style), a dark outline, 2 to 4 words in one line, centred. The line stays still while he speaks it. | Calm and readable first. The movement belongs to the highlight, not the position. |
+| **The highlight walks through the words.** White text; the word being said turns yellow, then the next, in step with the voice (checked at 0.1 s steps). Yellow is the "now" marker, not a decoration. | Karaoke highlight: the active word yellow, the rest white. |
+| **The headline builds word by word, with font contrast.** "THIS" small wide white, "TEXT" huge wide heavy yellow, "animation." red soft italic serif. It appears on the spoken words and leaves with the phrase. Wide extended display face for the strong words, an italic serif for the idea word. | Headline: one small word, one huge word, one italic-serif word in red. Never more than 3 words, never every sentence. |
+| **Emphasis is rare** (his own advice: "if every word is screaming for attention, your audience may not know where to look"). | A headline only for the few phrases that carry the point. |
+| **Show the thing he talks about:** the fonts as a card on a dark grid, an editing app inside a phone on a dark grid, a "reply to comment" sticker as the hook. The low caption stays on the whole time. | Cutaways keep the low caption; use a dark grid backdrop for explainer screens. |
+| **Transitions are short and bright** (an orange light swirl between the face and a cutaway). | Light flashes, short. |
+| **His sound advice:** a soft ping or pop as each word lands "makes it satisfying". | Anthony disliked a pop on captions (2026-11-26): none, unless he asks. |
 ## Business video 1, "Solving business problems" (2026-12-02)
 
 | Note | Now lives in |

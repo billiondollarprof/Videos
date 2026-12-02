@@ -155,3 +155,33 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
   speed 1.3 then 1.1 from "even in times of distress"; his opening picture at 7 s; captions bright white,
   yellow, red, silver small words, Anton for some key words, a soft pop on every key word.
   Checked: 20 stills, 0 fillers, 98% word match, -14.7 LUFS, peaks -2.1 dB.
+- Voice: `04c_polish_voice.py` now ends with a faint room bed, so no pause is dead silent (559 slices on the life video).
+
+
+## Hospital vlog (voiceover video 2), 2026-11-26
+
+- **Render time.** New `vlog_render.py`: 3 second pieces, cached by fingerprint, drawn on all 4 cores, joined with no
+  re-encode. First render 4 minutes; one change 20 seconds (voiceover 1 took about an hour for any change).
+- **Shots tied to words, not times.** A re-cut moved every picture in the first attempt; word numbers fixed that for good.
+- **Soft blur.** A feathered blur that is fully blurred inside the box and fades out beyond it (the first version only
+  half-blurred and the sign stayed readable).
+- **Clean voice notes.** `vo_01_cut.py` now compresses pauses from the voice's peak when the recording's floor is
+  extremely low.
+
+## Hospital vlog version 2, 2026-11-27
+
+- A name board is painted out cleanly (per-column colour from the board's own dark pixels) instead of smudged: it reads as a blank board.
+- Screens full screen at 9:16, hero pages zoom in and out, photos have a push, pan and drift, long shots are split. 45 shots in 2:45 (mean 3.7 s).
+- Generated pictures (Canva) cover "building my own software"; StellaXafe's own screen record plays only where he names it.
+- The render cache is keyed on the renderer's own fingerprint, so a stale piece can never be reused.
+
+
+## Hospital vlog version 3, and what came after (2026-11-27 to 2026-12-01)
+
+- **Version 3 is the one he posted.** The board is painted out on its own four corners (nobody notices); StellaXafe appears as a screenshot where he names it
+  and as a screen record the second time he talks about building software; "Forex" shows a trading screen; a pharmacy face gets a light blur.
+- **Captions with personality** (`personality=True`): marker, tilt, light sweep, pulse, brand colours, side entrances.
+- **A caption ideas bank** (`docs/CAPTION-IDEAS.md`): one idea per reference, a different mix per video. First banked idea: the walking highlight
+  (`karaoke=True`), from "30 Bricks on Caption".
+- **A handover that survives a wiped container**: `HANDOVER.md` rewritten; `pipeline/vlog_example/` holds the project steps.
+- **Lesson about his words:** "study this for the next videos" is not a request to re-render a posted video.
