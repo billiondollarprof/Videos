@@ -185,3 +185,19 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
   (`karaoke=True`), from "30 Bricks on Caption".
 - **A handover that survives a wiped container**: `HANDOVER.md` rewritten; `pipeline/vlog_example/` holds the project steps.
 - **Lesson about his words:** "study this for the next videos" is not a request to re-render a posted video.
+
+## Business video 1, "Solving business problems" (2026-12-02), version 1 sent
+
+- A talking head (6:14 raw) cut to 3:04 with NO pauses at normal speed (one slow stretch at 1.1), by his approved cut list.
+- No-pause cut: every stretch quieter than -50 dB cut down to 0.05 s after a word and 0.08 s before the next (tighter
+  clipped soft S and F onsets: "StellaXafe" came out "Felate"). Whisper's word spans are not trusted for this (they run over silence).
+- His face video cut in one pass with the edit list (`pipeline/room/face_cut_clean.py`), flipped, the white table and the
+  iPad case and stand cleaned by colour only (blotches gone, his hands and body untouched).
+- The cached renderer now draws his face too (a `clip` shot of the cut face video, `ss` = shot start), plus two new things from
+  his references: `stack` shots (photos drop in tilted with white borders and shadows, 1 to 3 at a time, the same picture twice
+  for an object) and calm captions (`pipeline/room/calm_captions.py`: small white words at chest height, key phrases big in a
+  marker font). A `snap` sound measured from his references (0.14 s, about 7 kHz), no flash, no shutter.
+- Clip library 2: 42 reactions cut from his reference videos, mapped in `clips/CATALOGUE.md`.
+- Checks: 20 stills, 1 flagged word (a quoted "Okay," = real speech), 0 silences over 0.25 s, 90% word match, -13.3 LUFS, peaks -1.8 dB.
+- Canva: 5 pictures made, then the credits ran out again (`quota_exceeded`). Full size: put the media ids in a design
+  (create-design with references), then export-design as JPG; media.canva.com and export-download.canva.com must be allowed.
