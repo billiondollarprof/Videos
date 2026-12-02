@@ -12,6 +12,7 @@
 # Never: never over his face (chest height by default, set y); never more than 3 small words at once.
 # ============================================================
 import numpy as np, cv2
+from caption_case import style
 from PIL import Image, ImageDraw, ImageFont
 
 WHITE = (255, 255, 255); YELLOW = (255, 214, 0)
@@ -56,7 +57,7 @@ class Calm:
         s.items = []
         for i, g in enumerate(groups):
             end = groups[i + 1][0]['s'] if i + 1 < len(groups) else g[-1]['e'] + 0.5
-            s.items.append(('small', g[0]['s'] - 0.03, min(end, g[-1]['e'] + 0.6), ' '.join(x['w'].strip() for x in g).lower()))
+            s.items.append(('small', g[0]['s'] - 0.03, min(end, g[-1]['e'] + 0.6), style(' '.join(x['w'].strip() for x in g))))
         s.big = []
         for k, (big, sub) in keys.items():
             w = caps[k]; s.big.append((w['s'] - 0.03, w['s'] + 1.4, big, sub))
