@@ -419,3 +419,14 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | Photo stacks overused: two or three times is enough. Mix it up: full-screen pictures, two pictures, a stack, a full-screen clip; zoom in and out, float. | `pipeline/vlog_render.py`, `vertical-edit` |
 | Pictures: give him prompts; he makes them in ChatGPT as collages (4 + 1 per set) and pastes them in the chat. No Drive needed for pictures. | `voiceover-edit/prompts.md`, `vertical-edit` |
 | The new snap sound sounded like "ta-ta-ta": wrong. Use the real camera shutter sound (as in his earlier videos and his references), with a flash, where a flash is worth it. Never the snap again. | `vlog_mix.py`, `sound-mix` |
+
+## Business video 1, notes on version 2 (2026-12-02)
+
+| Note | Now lives in |
+|---|---|
+| The sound is better but his voice must come out bolder: full, present, owning what it says, with no background noise. Still his own voice (EQ and compression only, no pitch or voice effect). | `sound-mix`, `pipeline/room/bold_voice.py` |
+| His head drifted down the screen during zooms (the gap between his head and the top of the frame grew). Never: every zoom is anchored on his eyes, which stay at the same height on screen through every zoom level and push-in. | `pipeline/vlog_render.py` face shots, his project |
+| He likes the spotlight (the room a little darker, the focus on him). But when he moves, a dash or band shows across the room: fix the mask, keep the look. | his project face cut, `pipeline/room/face_cut_clean.py` |
+| Clean the white table and the iPad (case and stand) more, carefully, so they look clean. **Keep that clean-up as a saved recipe: he will reuse the same desk in other videos.** | `pipeline/room/desk_clean.py` |
+| The StellaXafe screen showing a payment receipt is fine to show (a family payment, no issue). | his project |
+| The ChatGPT collages arrived (2 sets of 4): use them sparingly, mixed full screen and stack. | his project |
