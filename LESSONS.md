@@ -403,3 +403,18 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | He mentions StellaXafe at length: reuse the StellaXafe screen clip from the hospital vlog (in his client folder in Drive). | his project |
 | Cut list approved (11 keeps). Instead of cutting "monitor and maintain", play that slower section at 1.1 so the whole fits in 3 minutes. Speed can be used on a slow section only. | his project, `speed-change` |
 | His decision: use the American TV and film reaction inserts from the reference videos too ("Kagan is also not paying for it"). Risk told to him once: a platform can mute or remove a video for a well-known show's clip; keep each use short (under 1.5 s). | `clips/CATALOGUE.md` Library 2, skill `reaction-clips` |
+
+## Business video 1, notes on version 1 (2026-12-02)
+
+| Note | Now lives in |
+|---|---|
+| **The worst thing: a constant hiss ("CSH") under the whole video.** Find where it comes in, remove it, polish the voice properly and make it louder, background noise kept away. | `sound-mix`, his project `voice_final.wav` |
+| Captions covered his face: lower them. The big words spilled off the screen ("OPEN FOR CONTRACTS"): every caption must fit the width, break a long one into lines. | `pipeline/room/calm_captions.py`, `kinetic.py` |
+| Captions too small. Keep our animated captions (bigger, moving) and ADD the reference's idea: an emphatic word in its own bold style. A new idea never replaces the base look. Check his caption samples again. | `docs/CAPTION-IDEAS.md`, `transcript-captions` |
+| The short sounds were weak and slow ("begging"), not sharp, not cinematic. | `sfx/make_sfx.py`, `vlog_mix.py` |
+| The shutter sound and the flash are welcome when done well and not overused. | `sound-mix` |
+| Zooms that slide his picture from top to bottom made it feel slow. Keep the framing steady; change it with a quick punch. | `pipeline/vlog_render.py` (face shots) |
+| Speed 1.1 for this video. | his project |
+| Light on him, the background dimmer, following his shape as he moves (a spotlight look). | his project face cut |
+| Photo stacks overused: two or three times is enough. Mix it up: full-screen pictures, two pictures, a stack, a full-screen clip; zoom in and out, float. | `pipeline/vlog_render.py`, `vertical-edit` |
+| Pictures: give him prompts; he makes them in ChatGPT as collages (4 + 1 per set) and pastes them in the chat. No Drive needed for pictures. | `voiceover-edit/prompts.md`, `vertical-edit` |
