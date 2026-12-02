@@ -218,3 +218,9 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
 - Bold voice finish (`room/bold_voice.py`): gate first, mud out, presence up, two compressors. A/B with added warmth sent for his choice.
 - His 8 ChatGPT collage pictures placed on their words; stacks down to 2.
 - Checks: 20 stills, 0 silences, 3 flags (two quoted "Okay", one "yeah" in an approved line), 0.90 word match, -13.1 LUFS, peaks -5.4 dB.
+
+## Business video 1, version 4 (2026-12-02)
+- Captions keep a capital "I" and "AI" (`room/caption_case.py`), in both caption styles.
+- 5 hums ("mm") and one repeated word cut by exact source time (`work/extra_cuts.json`, read by `edl.py`). Whisper does not write "mm" down, so they were found by sound: low-frequency-only stretches in the gaps between words.
+- Three original background tracks (`sfx/make_music.py`), because free-music sites are blocked from the container.
+- Checks: 16 stills, 0 silences of 0.25 s or more, 3 flags (two quoted "Okay", one "yeah" in an approved line), 0.90 word match, -13.1 LUFS, peaks -5.5 dB.
