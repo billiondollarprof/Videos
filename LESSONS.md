@@ -401,3 +401,4 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | Clean the white table top (spots) and the iPad stand's back in the business video, a little. | his project |
 | Canva is connected again: use it for the pictures. | his project |
 | He mentions StellaXafe at length: reuse the StellaXafe screen clip from the hospital vlog (in his client folder in Drive). | his project |
+| Cut list approved (11 keeps). Instead of cutting "monitor and maintain", play that slower section at 1.1 so the whole fits in 3 minutes. Speed can be used on a slow section only. | his project, `speed-change` |
