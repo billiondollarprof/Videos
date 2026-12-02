@@ -30,6 +30,25 @@ CLIPS = [  # name, source, start, end, what you see
  ("white_hat_man_smile_2", "great_editing_01", 8.7, 9.5, "man in a white bucket hat smiling (another take)"),
  ("pawpaw_sulking", "great_editing_01", 31.1, 34.6, "Pawpaw sulking, long hold"),
  ("girl_okay_2", "great_editing_01", 47.1, 48.2, "young girl close to camera: 'Okay.'"),
+
+ # American TV and film inserts (his decision, 2026-12-02: use them too). Names describe the moment, not the show.
+ ("man_dark_hair_yes", "kagan_caring", 12.55, 13.25, "man with dark hair and moustache, quiet 'Yes.'"),
+ ("dog_not_impressed", "kagan_caring", 69.75, 70.9, "a dog looking sideways, unimpressed"),
+ ("office_glasses_man_stare", "kagan_caring", 80.35, 81.3, "man in glasses and tie, deadpan stare"),
+ ("cartoon_girl_desk", "kagan_caring", 115.55, 116.3, "cartoon girl at a desk: 'We don't...'"),
+ ("bald_man_explain_yourself", "kagan_caring", 123.35, 124.3, "bald man in glasses, cold: 'Explain yourself.'"),
+ ("suit_man_seriously", "kagan_caring", 144.15, 144.75, "man in a suit, puzzled: 'Seriously?'"),
+ ("round_glasses_man_tell", "kagan_caring", 155.0, 155.75, "older man in round glasses: 'Tell...'"),
+ ("woman_kitchen_thats", "kagan_caring", 198.15, 198.85, "woman in a kitchen: 'That's...'"),
+ ("red_shirt_man_fancy", "kagan_caring", 202.55, 203.3, "man in a red uniform shirt, stiff: 'A fancy...'"),
+ ("woman_red_hair_glance", "kagan_good_to_great", 10.95, 11.5, "woman with red hair, sideways glance"),
+ ("man_valid", "kagan_good_to_great", 68.55, 69.4, "young man nodding: 'Valid.'"),
+ ("teacher_well", "kagan_good_to_great", 155.0, 155.6, "man in a jacket at a lectern: 'Well...'"),
+ ("suit_man_smiles", "kagan_good_to_great", 192.0, 192.85, "man in a dark suit, slow smile"),
+ ("round_glasses_man_tell_more", "kagan_good_to_great", 207.95, 208.85, "older man in round glasses: 'Tell me more.'"),
+ ("office_man_yes_yes", "kagan_good_to_great", 236.15, 237.4, "man in shirt and tie, excited: 'Yes, yes, yes!'"),
+ ("coach_yes", "kagan_good_to_great", 250.15, 250.85, "man in a tracksuit and headband: 'Yes!'"),
+ ("woman_thank", "kagan_good_to_great", 395.55, 396.2, "woman, warm: 'Thank...'"),
 ]
 out = []
 for name, src, a, b, desc in CLIPS:

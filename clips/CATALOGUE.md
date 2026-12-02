@@ -145,8 +145,8 @@ Burned in: caption, TikTok logo and an Instagram handle.
 # Library 2: Nollywood reactions cut from his reference videos (2026-12-02)
 
 His decision (2026-12-02): the Nollywood and Nigerian reaction clips inside the reference videos are free to reuse in
-Nigeria, so they are cut out once and kept. **American TV and film inserts in the same videos (The Office, Breaking Bad and
-others) are NOT taken.** The clips are not in this repo. Rebuild them in any session in seconds:
+Nigeria, so they are cut out once and kept. American TV and film inserts were added the same day (his decision: "use it"). They are well-known shows:
+keep each use under 1.5 s. The clips are not in this repo. Rebuild them in any session in seconds:
 download the 3 reference videos from his Drive (**Video Editing / Sample videos**) into `refs/` with the short names below, then
 `python3 pipeline/16_cut_clip_library.py` -> `work/cliplib/<name>.mp4` (also `index.json`). Each clip still carries the
 reference's own small burned-in caption near the bottom: **crop the bottom 25 percent** when you use it.
@@ -178,3 +178,20 @@ reference's own small burned-in caption near the bottom: **crop the bottom 25 pe
 | `white_hat_man_smile_2` | `great_editing_01` (Sample videos / "Great editing 01") | 8.7 to 9.5 | 0.8 s | man in a white bucket hat smiling (another take) | smug smile, satisfied |
 | `pawpaw_sulking` | `great_editing_01` (Sample videos / "Great editing 01") | 31.1 to 34.6 | 3.5 s | Pawpaw sulking, long hold | sulking, long, disappointed |
 | `girl_okay_2` | `great_editing_01` (Sample videos / "Great editing 01") | 47.1 to 48.2 | 1.1 s | young girl close to camera: 'Okay.' | "okay", fine, accepted |
+| `man_dark_hair_yes` (US TV/film) | `kagan_caring` (Sample videos / "Caring too much what people think...") | 12.55 to 13.25 | 0.7 s | man with dark hair and moustache, quiet 'Yes.' | quiet agreement |
+| `dog_not_impressed` (US TV/film) | `kagan_caring` (Sample videos / "Caring too much what people think...") | 69.75 to 70.9 | 1.15 s | a dog looking sideways, unimpressed | not impressed, "really?" |
+| `office_glasses_man_stare` (US TV/film) | `kagan_caring` (Sample videos / "Caring too much what people think...") | 80.35 to 81.3 | 0.95 s | man in glasses and tie, deadpan stare | deadpan, "obviously" |
+| `cartoon_girl_desk` (US TV/film) | `kagan_caring` (Sample videos / "Caring too much what people think...") | 115.55 to 116.3 | 0.75 s | cartoon girl at a desk: 'We don't...' | "we don't do that" |
+| `bald_man_explain_yourself` (US TV/film) | `kagan_caring` (Sample videos / "Caring too much what people think...") | 123.35 to 124.3 | 0.95 s | bald man in glasses, cold: 'Explain yourself.' | "explain yourself", a hard question |
+| `suit_man_seriously` (US TV/film) | `kagan_caring` (Sample videos / "Caring too much what people think...") | 144.15 to 144.75 | 0.6 s | man in a suit, puzzled: 'Seriously?' | "seriously?", disbelief |
+| `round_glasses_man_tell` (US TV/film) | `kagan_caring` (Sample videos / "Caring too much what people think...") | 155.0 to 155.75 | 0.75 s | older man in round glasses: 'Tell...' | curious, "tell me" |
+| `woman_kitchen_thats` (US TV/film) | `kagan_caring` (Sample videos / "Caring too much what people think...") | 198.15 to 198.85 | 0.7 s | woman in a kitchen: 'That's...' | "that's it", a realisation |
+| `red_shirt_man_fancy` (US TV/film) | `kagan_caring` (Sample videos / "Caring too much what people think...") | 202.55 to 203.3 | 0.75 s | man in a red uniform shirt, stiff: 'A fancy...' | something fancy, showing off |
+| `woman_red_hair_glance` (US TV/film) | `kagan_good_to_great` (Sample videos / "Good to great, built to last...") | 10.95 to 11.5 | 0.55 s | woman with red hair, sideways glance | side glance, doubt |
+| `man_valid` (US TV/film) | `kagan_good_to_great` (Sample videos / "Good to great, built to last...") | 68.55 to 69.4 | 0.85 s | young man nodding: 'Valid.' | "valid", agreeing with a point |
+| `teacher_well` (US TV/film) | `kagan_good_to_great` (Sample videos / "Good to great, built to last...") | 155.0 to 155.6 | 0.6 s | man in a jacket at a lectern: 'Well...' | "well...", about to explain |
+| `suit_man_smiles` (US TV/film) | `kagan_good_to_great` (Sample videos / "Good to great, built to last...") | 192.0 to 192.85 | 0.85 s | man in a dark suit, slow smile | a slow satisfied smile, a deal |
+| `round_glasses_man_tell_more` (US TV/film) | `kagan_good_to_great` (Sample videos / "Good to great, built to last...") | 207.95 to 208.85 | 0.9 s | older man in round glasses: 'Tell me more.' | "tell me more", interest |
+| `office_man_yes_yes` (US TV/film) | `kagan_good_to_great` (Sample videos / "Good to great, built to last...") | 236.15 to 237.4 | 1.25 s | man in shirt and tie, excited: 'Yes, yes, yes!' | excited yes, a win |
+| `coach_yes` (US TV/film) | `kagan_good_to_great` (Sample videos / "Good to great, built to last...") | 250.15 to 250.85 | 0.7 s | man in a tracksuit and headband: 'Yes!' | "yes!", celebration |
+| `woman_thank` (US TV/film) | `kagan_good_to_great` (Sample videos / "Good to great, built to last...") | 395.55 to 396.2 | 0.65 s | woman, warm: 'Thank...' | thanks, gratitude |

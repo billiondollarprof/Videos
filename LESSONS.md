@@ -402,3 +402,4 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | Canva is connected again: use it for the pictures. | his project |
 | He mentions StellaXafe at length: reuse the StellaXafe screen clip from the hospital vlog (in his client folder in Drive). | his project |
 | Cut list approved (11 keeps). Instead of cutting "monitor and maintain", play that slower section at 1.1 so the whole fits in 3 minutes. Speed can be used on a slow section only. | his project, `speed-change` |
+| His decision: use the American TV and film reaction inserts from the reference videos too ("Kagan is also not paying for it"). Risk told to him once: a platform can mute or remove a video for a well-known show's clip; keep each use short (under 1.5 s). | `clips/CATALOGUE.md` Library 2, skill `reaction-clips` |
