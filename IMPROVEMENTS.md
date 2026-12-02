@@ -210,3 +210,11 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
 - Hard cuts with a short punch-in, a quicker flash, the real camera shutter sound used sparingly.
 - 3 photo stacks only, mixed with full-screen pictures.
 - Checks: 19 stills, 0 silences of 0.25 s or more, 2 "Okay" flags (both quoted speech, kept), 0.93 word match, -13.1 LUFS, peaks -2.0 dB.
+
+## Business video 1, version 3 (2026-12-02)
+- Head steady: his eyes are tracked (`room/face_track.py`) and every face zoom is anchored on them (`anchor` in `vlog_render.py`).
+- Spotlight without the hard line at desk height; the mask follows him faster (no trail).
+- Desk clean saved as a recipe (`room/desk_clean.py`): case stains gone, stand smoother, table whiter; shirt and hands untouched; 0.17 s a frame.
+- Bold voice finish (`room/bold_voice.py`): gate first, mud out, presence up, two compressors. A/B with added warmth sent for his choice.
+- His 8 ChatGPT collage pictures placed on their words; stacks down to 2.
+- Checks: 20 stills, 0 silences, 3 flags (two quoted "Okay", one "yeah" in an approved line), 0.90 word match, -13.1 LUFS, peaks -5.4 dB.
