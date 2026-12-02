@@ -13,42 +13,46 @@ LEVELS = [(1.0, 0.5, 0.5), (1.32, 0.5, 0.36), (1.16, 0.5, 0.42), (1.5, 0.5, 0.33
 def face(word, lead=0.0):
     z, fx, fy = LEVELS[_lv[0] % len(LEVELS)]; _lv[0] += 1
     t0 = S(word) - lead
-    SH.append(dict(t0=t0, kind="clip", file=FACE, ss=t0, path=[(0, z, fx, fy), (1, z * 1.06, fx, fy - 0.01)], drift=False))
+    SH.append(dict(t0=t0, kind="clip", file=FACE, ss=t0, path=[(0, z, fx, fy), (1, z * 1.025, fx, fy)], drift=False))   # v2: steady framing, a tiny push only
 def face_t(t0):
     z, fx, fy = LEVELS[_lv[0] % len(LEVELS)]; _lv[0] += 1
-    SH.append(dict(t0=t0, kind="clip", file=FACE, ss=t0, path=[(0, z, fx, fy), (1, z * 1.06, fx, fy - 0.01)], drift=False))
+    SH.append(dict(t0=t0, kind="clip", file=FACE, ss=t0, path=[(0, z, fx, fy), (1, z * 1.025, fx, fy)], drift=False))   # v2: steady framing, a tiny push only
 def react(word, name, dur, after=True):
     # a reaction from clip library 2, full screen, silent (his voice carries on), the source's own caption cropped off
     t0 = (CAPS[word]["e"] + 0.02) if after else S(word) - 0.05
     SH.append(dict(t0=t0, kind="clip", file=f"work/cliplib/{name}.mp4", ss=0.0, crop=(0.0, 0.0, 1.0, 0.75), z0=1.08, z1=1.15, fx=0.5, fy=0.45))
     face_t(t0 + dur)
+def photo(word, f, zin=True, lead=0.05, flash=False):
+    # a full-screen picture: it zooms in (or out) and floats a little (his note on v1: mix full screens with stacks)
+    t0 = S(word) - lead
+    SH.append(dict(t0=t0, kind="photo", file=f, z0=1.0 if zin else 1.25, z1=1.25 if zin else 1.0, fx0=0.5, fx1=0.52, fy0=0.45, fy1=0.42, flash=flash))
 def stack(word, photos, lead=0.05):
     t0 = S(word) - lead
     SH.append(dict(t0=t0, kind="stack", photos=[(f, S(w) - 0.05 if w is not None else t0) for f, w in photos]))
-def screen_clip(word, ss, lead=0.05, z0=1.0, z1=1.12, fy=0.4, speed=1.0):
+def screen_clip(word, ss, lead=0.05, z0=1.0, z1=1.12, fy=0.4, speed=1.0, flash=False):
     t0 = S(word) - lead
-    SH.append(dict(t0=t0, kind="clip", file=SX, ss=ss, speed=speed, crop=SX_CROP, z0=z0, z1=z1, fx=0.5, fy=fy))
+    SH.append(dict(t0=t0, kind="clip", file=SX, ss=ss, speed=speed, crop=SX_CROP, z0=z0, z1=z1, fx=0.5, fy=fy, flash=flash))
 
 face(0)
 face(13)
 stack(19, [(G["hospital"], None), (G["hotel"], 23), (G["power"], 28)])          # "mainly from hospitals to hotels to businesses in the power sector"
 face(30)
 face(44)
-stack(50, [(G["developer"], None)])                                             # "a developer who only mastered Python"
+photo(50, G["developer"])                                             # "a developer who only mastered Python"
 face(59)
 face(67)
-stack(80, [(G["owner"], None), (G["owner"], 84)])                               # "but to understand the problem" (the same picture twice: his idea)
+photo(80, G["owner"], zin=False)                               # "but to understand the problem" (the same picture twice: his idea)
 face(89)
 face(100)
 face(118)
-stack(124, [(G["hospital"], None), (G["power"], 129), (G["hotel"], 131)])      # "meet businesses to discover which issue, which problem"
+photo(124, G["hotel"])      # "meet businesses to discover which issue, which problem"
 face(135)
 face(148)
 face(165)
 face(176)
 face(189)
 face(201)
-screen_clip(213, 6.0, speed=0.5)                                                           # "I built an AI platform called StellaXafe"
+screen_clip(213, 6.0, speed=0.5, flash=True)                                                           # "I built an AI platform called StellaXafe"
 stack(229, [(G["hospital"], None), (G["power"], 238), (G["owner"], 240)])      # "medical sector, power sector, law agency"
 face(242)
 face(256)
@@ -59,7 +63,7 @@ screen_clip(324, 27.4, z0=1.0, z1=1.1)                                         #
 face(344)
 face(359)
 face(370)
-stack(386, [(G["owner"], None)])                                                # "a company reached out to me"
+photo(386, G["owner"])                                                # "a company reached out to me"
 face(397)
 face(416)
 stack(433, [(G["owner"], None), (G["hotel"], 439), (G["owner"], 441)])          # "we had the conversations over and over"
@@ -77,10 +81,14 @@ react(416, "man_thinking_chin", 1.2, after=False)  # "How are we now going to in
 react(458, "office_man_yes_yes", 1.0)                 # "...and we have a solution." -> excited yes
 react(541, "crowd_cheering", 0.7)                 # "I'm open for contracts, always." -> a win
 LENGTH = CAPS[-1]["e"] + 0.8
+SH[0]["flash"] = True; SH[[i for i, x in enumerate(SH) if x["kind"] == "clip" and x["file"] == FACE][-1]]["flash"] = True
 SHOTS = SH
-CAPTIONS = "calm"
+CAPTIONS = "kinetic+marker"
+CAPTION_BOTTOM = 1560
+MARKER_Y = 1340
+HARD_CUTS = True
 CAPTION_Y = 1180
 CAPTION_KEYS = {42: ("EASY PART", ""), 84: ("THE PROBLEM", ""), 178: ("MAINTAIN", "and monitor"), 219: ("STELLAXAFE", "private AI"),
                 309: ("NOT USED TO TRAIN", "the AI model"), 473: ("A SOLUTION", "the next big thing"), 540: ("OPEN FOR CONTRACTS", "always")}
-SFX_STYLE = "snap"
+SFX_STYLE = "shutter"
 SOUND_CLIPS = []

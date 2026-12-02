@@ -18,19 +18,22 @@ DEVICE = ("phone", "phonevid", "tv", "screen", "wide")
 
 # --- 1. Cues: (time, file, gain in dB) ---
 STYLE = getattr(m, "SFX_STYLE", "soft")             # "snap": business video 1 (his note 2026-12-02: no flash, the references' short snap)
-cues = [] if STYLE == "snap" else [(0.10, S + "camera-shutter.wav", -17)]
+cues = [] if STYLE in ("snap", "shutter") else [(0.10, S + "camera-shutter.wav", -17)]
 for i, sh in enumerate(SH):
-    if STYLE == "snap":
+    if STYLE in ("snap", "shutter"):
+        # "shutter" (his note on business v1: the snap sounded "ta-ta-ta"; use the real camera shutter): a shutter when
+        # an insert cuts in and when a photo drops on a stack, a little louder on a flash
+        snd = S + ("snap-short.wav" if STYLE == "snap" else "camera-shutter.wav")
         face = lambda x: x["kind"] == "clip" and x.get("file", "").endswith("face_cut.mp4")
-        if not face(sh) and (i == 0 or face(SH[i - 1]) or SH[i - 1]["kind"] != sh["kind"]): cues.append((sh["t0"], S + "snap-short.wav", -16))
-        for _, ti in sh.get("photos", [])[1:]: cues.append((ti, S + "snap-short.wav", -17))
+        if not face(sh) and (i == 0 or face(SH[i - 1]) or SH[i - 1]["kind"] != sh["kind"]): cues.append((sh["t0"], snd, -12 if sh.get("flash") else -15))
+        for _, ti in sh.get("photos", [])[1:]: cues.append((ti, snd, -16))
         continue
     prev = SH[i - 1]["kind"] if i else None
     if sh["kind"] in DEVICE and prev not in DEVICE: cues.append((sh["t0"] + 0.02, S + "whoosh-air-short.wav", -21))
     if sh.get("flash") and i: cues.append((sh["t0"] + 0.05, S + "camera-shutter.wav", -19))
     for _, ti, tap in sh.get("screens", []):
         if tap: cues.append((ti - 0.30, S + "tap-soft.wav", -14))
-if STYLE != "snap": cues += [(SH[-1]["t0"] + 0.6, S + "tick-warm.wav", -15)]
+if STYLE not in ("snap", "shutter"): cues += [(SH[-1]["t0"] + 0.6, S + "tick-warm.wav", -15)]
 
 # --- 2. The clip sounds, cleaned and levelled ---
 inp = ["-i", "voice_final.wav"]; f = []; n_in = 1                 # n_in = how many inputs are listed so far (input 0 is the voice)

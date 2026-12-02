@@ -45,6 +45,25 @@ def clean(f):
     m2 = cv2.GaussianBlur(cv2.erode(cover, np.ones((7, 7), np.uint8)).astype(np.float32), (0, 0), 3)[..., None]
     out = out * (1 - m2) + c_s * m2
     return np.clip(out, 0, 255).astype(np.uint8)
+# --- spotlight (his note on v1): the light on him, the room dimmer, following his shape ---
+import mediapipe as mp
+from mediapipe.tasks import python as mpt
+from mediapipe.tasks.python import vision
+SEG = vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(
+    base_options=mpt.BaseOptions(model_asset_path='/home/user/Videos/models/selfie_segmenter.tflite'), output_confidence_masks=True))
+_prev = [None]
+yyf, xxf = np.mgrid[0:H, 0:W].astype(np.float32)
+POOL = np.exp(-(((xxf - W * 0.5) / (W * 0.75)) ** 2 + ((yyf - H * 0.42) / (H * 0.55)) ** 2))[..., None]   # a soft pool of light around him
+def spotlight(f):
+    small = cv2.cvtColor(cv2.resize(f, (256, 455)), cv2.COLOR_BGR2RGB)
+    m = SEG.segment(mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(small))).confidence_masks[0].numpy_view()
+    m = cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR)
+    m = cv2.GaussianBlur(cv2.erode(np.clip((m - 0.45) / 0.3, 0, 1), np.ones((9, 9), np.uint8)), (0, 0), 5)                     # a very soft edge: light, not a cut-out
+    _prev[0] = m if _prev[0] is None else 0.6 * _prev[0] + 0.4 * m                    # smooth over time, no flicker
+    k = np.maximum(_prev[0], (yyf > 1500).astype(np.float32) * 0.6)[..., None]         # the desk in front of him stays fairly lit
+    dim = 0.42 + 0.20 * POOL                                                           # the room: about 25 to 40 percent darker
+    out = f.astype(np.float32) * (k + (1 - k) * dim)
+    return np.clip(out, 0, 255).astype(np.uint8)
 dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{max(min(src)-1,0):.3f}', '-i', 'raw/solving_business_problems.mov', '-vf', f'fps={FPS},scale={W}:{H}',
                         '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
 base = max(min(src) - 1, 0)
@@ -57,5 +76,5 @@ for st in src:
         b = dec.stdout.read(W * H * 3)
         if len(b) < W * H * 3: break
         cur = np.frombuffer(b, np.uint8).reshape(H, W, 3); cur_i += 1
-    enc.stdin.write(cv2.flip(clean(cur), 1).tobytes())
+    enc.stdin.write(cv2.flip(spotlight(clean(cur)), 1).tobytes())
 enc.stdin.close(); enc.wait(); print('frames', len(src), '->', OUT)

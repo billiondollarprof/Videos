@@ -467,9 +467,16 @@ class Renderer:
         s.ends = [order[i + 1]["t0"] + XF if i + 1 < len(order) else LENGTH for i in range(len(order))]
         s.n = len(order)
         m = _project_module()
-        if getattr(m, "CAPTIONS", "kinetic") == "calm":                 # the calm style (business video 1, his furniture reference)
+        s.marker = None
+        style = getattr(m, "CAPTIONS", "kinetic")
+        if style == "calm":                                             # the calm style (business video 1 v1, his furniture reference)
             from calm_captions import Calm
             s.kin = Calm(caps, keys=getattr(m, "CAPTION_KEYS", {}), y=getattr(m, "CAPTION_Y", 1120))
+        elif style == "kinetic+marker":                                 # business video 1 v2: our animated captions low, plus the marker word now and then
+            from kinetic import Kinetic
+            from calm_captions import Calm
+            s.kin = Kinetic(caps, personality=True, karaoke=True, bottom=getattr(m, "CAPTION_BOTTOM", 1640))
+            s.marker = Calm(caps, keys=getattr(m, "CAPTION_KEYS", {}), y=getattr(m, "MARKER_Y", 1380), only_big=True)
         else:
             from kinetic import Kinetic
             s.kin = Kinetic(caps, personality=True, karaoke=True)
@@ -480,10 +487,16 @@ class Renderer:
         idx = max(i for i in range(s.n) if s.order[i]["t0"] <= t + 1e-9)
         cur = s.shot(idx)
         fr = cur.frame(t)
-        if idx > 0 and t - cur.t0 < XF:
+        isface = lambda sh: sh.kind == "clip" and sh.spec.get("file", "").endswith("face_cut.mp4")
+        if idx > 0 and t - cur.t0 < XF and not (getattr(_project_module_cached(), "HARD_CUTS", False)):
             prev = s.shot(idx - 1).frame(t)
             a = ease((t - cur.t0) / XF)
             fr = cv2.addWeighted(prev, 1 - a, fr, a, 0)
+        if getattr(_project_module_cached(), "HARD_CUTS", False) and not isface(cur) and t - cur.t0 < 0.14:
+            # an insert lands with a quick punch: 8 percent bigger, settling in 0.14 s (his note: sharp, not slow)
+            k = 1 - (1 - (t - cur.t0) / 0.14) ** 3; z = 1.08 - 0.08 * k
+            big = cv2.resize(fr, None, fx=z, fy=z, interpolation=cv2.INTER_LINEAR); y0, x0 = (big.shape[0] - H) // 2, (big.shape[1] - W) // 2
+            fr = big[y0:y0 + H, x0:x0 + W]
         for sh in (cur,):
             kt = sh.spec.get("kicker")
             if kt:
@@ -494,18 +507,24 @@ class Renderer:
                     lay = kicker_layer(kt)
                     paste(fr, lay, (W - lay.shape[1]) // 2, sh.spec.get("ky", 40 if sh.kind == "screen" else 150 if sh.kind in ("phone", "phonevid", "tv", "wide") else 250) + int(24 * (1 - ease_out((t - st) / 0.3))), a)
         f = fr.astype(np.float32)
-        s.kin.draw(f, t)
+        if s.marker is not None and s.marker.active(t): s.marker.draw(f, t)     # the marker word replaces the running caption for its moment
+        else: s.kin.draw(f, t)
         out = np.clip(f, 0, 255).astype(np.uint8)
         # a short soft light flash on the shots that ask for it
         fl = cur.spec.get("flash")
-        if fl and 0 <= t - cur.t0 < 0.22:
-            out = cv2.addWeighted(out, 1 - 0.35 * (1 - (t - cur.t0) / 0.22), np.full_like(out, 255), 0.35 * (1 - (t - cur.t0) / 0.22), 0)
+        if fl and 0 <= t - cur.t0 < 0.16:
+            a = 0.6 * (1 - (t - cur.t0) / 0.16) ** 2                       # a quick bright camera flash that falls off fast
+            out = cv2.addWeighted(out, 1 - a, np.full_like(out, 255), a, 0)
         return out
     def close(s):                                         # after a piece: stop the clip readers; pictures and phones stay for the next piece
         for sh in s.cache.values():
             if sh.vid: sh.vid.close(); sh.vid = None
 
 # ---------- 7. Cached pieces on all cores ----------
+_PM = [None]
+def _project_module_cached():
+    if _PM[0] is None: _PM[0] = _project_module()
+    return _PM[0]
 def _project_module():
     spec = importlib.util.spec_from_file_location("vlog_shots", "vlog_shots.py")
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)

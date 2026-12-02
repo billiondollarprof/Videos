@@ -418,3 +418,4 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | Light on him, the background dimmer, following his shape as he moves (a spotlight look). | his project face cut |
 | Photo stacks overused: two or three times is enough. Mix it up: full-screen pictures, two pictures, a stack, a full-screen clip; zoom in and out, float. | `pipeline/vlog_render.py`, `vertical-edit` |
 | Pictures: give him prompts; he makes them in ChatGPT as collages (4 + 1 per set) and pastes them in the chat. No Drive needed for pictures. | `voiceover-edit/prompts.md`, `vertical-edit` |
+| The new snap sound sounded like "ta-ta-ta": wrong. Use the real camera shutter sound (as in his earlier videos and his references), with a flash, where a flash is worth it. Never the snap again. | `vlog_mix.py`, `sound-mix` |
