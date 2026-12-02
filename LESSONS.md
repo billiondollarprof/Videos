@@ -430,3 +430,13 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | Clean the white table and the iPad (case and stand) more, carefully, so they look clean. **Keep that clean-up as a saved recipe: he will reuse the same desk in other videos.** | `pipeline/room/desk_clean.py` |
 | The StellaXafe screen showing a payment receipt is fine to show (a family payment, no issue). | his project |
 | The ChatGPT collages arrived (2 sets of 4): use them sparingly, mixed full screen and stack. | his project |
+
+## Business video 1, notes on version 3 (2026-12-02)
+
+| Note | Now lives in |
+|---|---|
+| The video is clean now. Left: places where he says "mm" / "um" or repeats himself, most of all in the StellaXafe part. Find them by listening, list them, cut them. | `cut-plan`, his project |
+| Captions: the pronoun "I" (and I'm, I've) must be a capital, and "AI" must stay "AI", even in the small lowercase style. Proper nouns keep their capitals. | `pipeline/room/calm_captions.py`, `kinetic.py` |
+| He likes the caption look now (the running caption plus the big marker word on the interesting parts). Keep it. | `docs/CAPTION-IDEAS.md` |
+| TikTok's saved background music sometimes fails him. Build a folder of background music that is free to use (licence checked) and a few nice sound effects that lift a video, in his Drive. | `sfx/`, `THIRD_PARTY.md`, his Drive |
+| Next: a Life video, the same steps. | `HANDOVER.md` |
