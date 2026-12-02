@@ -201,3 +201,12 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
 - Checks: 20 stills, 1 flagged word (a quoted "Okay," = real speech), 0 silences over 0.25 s, 90% word match, -13.3 LUFS, peaks -1.8 dB.
 - Canva: 5 pictures made, then the credits ran out again (`quota_exceeded`). Full size: put the media ids in a design
   (create-design with references), then export-design as JPG; media.canva.com and export-download.canva.com must be allowed.
+
+## Business video 1, version 2 (2026-12-02)
+- The hiss is gone: the voice is rebuilt from the raw file with one noise reduction pass and no room bed (the bed was the hiss in v1).
+- Speed 1.1 across the whole video, no pauses: 2:49.
+- Captions sit at chest height, below his face; big marker words wrap and shrink to fit the width.
+- Spotlight: he stays as he is, the room is dimmed around his shape (MediaPipe mask, eroded and lightly blurred, so no halo).
+- Hard cuts with a short punch-in, a quicker flash, the real camera shutter sound used sparingly.
+- 3 photo stacks only, mixed with full-screen pictures.
+- Checks: 19 stills, 0 silences of 0.25 s or more, 2 "Okay" flags (both quoted speech, kept), 0.93 word match, -13.1 LUFS, peaks -2.0 dB.
