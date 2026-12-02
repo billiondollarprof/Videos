@@ -295,3 +295,21 @@ He did not use version 3. He cut version 2 by hand, because version 3 "was too m
 | Caption colours: no peach, no dim red. Bright yellow, white, bright red; silver is fine. The italic serif is hard to read: drop it. | `pipeline/room/kinetic.py`, `transcript-captions` |
 | Captions that pop in get a small sound (a soft pop), as in his samples. | `pipeline/room/mix.py`, `sound-mix` |
 | Plan for v4 approved. Fonts: he likes stylish fonts too, mixed (bold, italic, stylish) by what is said. Italics are fine. The rule is that everything looks good and reads easily. | `pipeline/room/kinetic.py`, `transcript-captions` |
+
+## Business video 1, "Solving business problems" (2026-12-02)
+
+| Note | Now lives in |
+|---|---|
+| Raw is over 6 minutes: cut to 3 minutes or less. Cut the silent stretch. | his project, `cut-plan` |
+| No pauses at all for this video, no breaths: words back to back. | `cut-plan`, `pipeline/room/edl.py` |
+| Shutter sound with the flash, as before. | `sound-mix` |
+| Photograph style: pictures float in like photos in 3D (tilt, depth, a shadow), sometimes 2 or 3 stacked together. For an object he names, show it twice or more. | `pipeline/room/assemble.py` |
+| Copy the style of the sample videos he uploads with each job. | `study-reference` |
+| Be fast: render only the parts that change; plan once, edit in pieces. | `HANDOVER.md`, `pipeline/room/` |
+
+## Editing tips he was given (2026-12-02), for ideas
+
+Five editors a friend recommends studying: Steve Womack (shows how to make an effect from scratch),
+AEO Visuals (South Africa, YouTube: effects for vlogs and cinematic content), Patrick Key (YouTube:
+caption styles of every kind, real-estate style edits), Rubik ("king of cloning" edits, inspiration),
+Vivian the Digital Creator. When he asks for a named effect, look for how these do it.
