@@ -121,6 +121,16 @@ def swipe():
     return x * np.sin(np.pi * np.linspace(0, 1, n)) ** 2
 
 
+# --- 7b. Snap: the short bright transition sound of his reference shorts (measured 2026-12-02 on "what's going
+#     on with furniture" and "Great editing 01": 0.1 to 0.2 s long, energy centred near 7 kHz, instant attack).
+#     Ours: a 0.14 s burst of air band-passed around 5 to 9 kHz, a 2 ms attack, a fast decay, plus a tiny low knock
+#     for weight. Used when a photo drops into a stack and when a full-screen clip or picture cuts in.
+def snap(sec=0.14):
+    x = highpass(lowpass(noise(sec), 9000), 5000); n = len(x)
+    knock = np.sin(2 * np.pi * 150 * np.arange(n) / SR) * env(n, 0.001, 0.012) * 0.35
+    return x * env(n, 0.002, 0.035) + knock
+
+
 # --- 8. Make them all ---
 if __name__ == "__main__":
     save("whoosh-air.wav", whoosh())
@@ -132,4 +142,5 @@ if __name__ == "__main__":
     save("pop-soft.wav", pop())                       # a picture arrives
     save("pop-low.wav", pop(190, 520, 0.012, 0.22, 0.06))      # the picture goes, back to the post
     save("swipe-soft.wav", swipe())
+    save("snap-short.wav", snap())                    # photo drop / clip cut-in (business video 1)
     print("made:", sorted(f for f in os.listdir(HERE) if f.endswith(".wav")))

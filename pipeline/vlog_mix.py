@@ -17,14 +17,20 @@ SH = sorted(m.SHOTS, key=lambda x: x["t0"]); LENGTH = m.LENGTH
 DEVICE = ("phone", "phonevid", "tv", "screen", "wide")
 
 # --- 1. Cues: (time, file, gain in dB) ---
-cues = [(0.10, S + "camera-shutter.wav", -17)]
+STYLE = getattr(m, "SFX_STYLE", "soft")             # "snap": business video 1 (his note 2026-12-02: no flash, the references' short snap)
+cues = [] if STYLE == "snap" else [(0.10, S + "camera-shutter.wav", -17)]
 for i, sh in enumerate(SH):
+    if STYLE == "snap":
+        face = lambda x: x["kind"] == "clip" and x.get("file", "").endswith("face_cut.mp4")
+        if not face(sh) and (i == 0 or face(SH[i - 1]) or SH[i - 1]["kind"] != sh["kind"]): cues.append((sh["t0"], S + "snap-short.wav", -16))
+        for _, ti in sh.get("photos", [])[1:]: cues.append((ti, S + "snap-short.wav", -17))
+        continue
     prev = SH[i - 1]["kind"] if i else None
     if sh["kind"] in DEVICE and prev not in DEVICE: cues.append((sh["t0"] + 0.02, S + "whoosh-air-short.wav", -21))
     if sh.get("flash") and i: cues.append((sh["t0"] + 0.05, S + "camera-shutter.wav", -19))
     for _, ti, tap in sh.get("screens", []):
         if tap: cues.append((ti - 0.30, S + "tap-soft.wav", -14))
-cues += [(SH[-1]["t0"] + 0.6, S + "tick-warm.wav", -15)]
+if STYLE != "snap": cues += [(SH[-1]["t0"] + 0.6, S + "tick-warm.wav", -15)]
 
 # --- 2. The clip sounds, cleaned and levelled ---
 inp = ["-i", "voice_final.wav"]; f = []; n_in = 1                 # n_in = how many inputs are listed so far (input 0 is the voice)
