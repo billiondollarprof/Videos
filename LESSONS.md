@@ -445,3 +445,16 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | Note | Now lives in |
 |---|---|
 | He did not notice the two voice samples and hears them as almost the same. Decision: keep A (no added warmth). What matters to him: no background noise, no awkward sound, every sound controlled, studio-level shutter and effects. Do not offer a warmth A/B again unless he asks. | `sound-mix`, `bold_voice.py` (WARM stays off) |
+
+## School vlog (voiceover video 3, 2026-12-03): his brief
+| Note | Now lives in |
+|---|---|
+| A school vlog: he spoke to the SS3 students at his former secondary school. Files in Drive folder "vlog": `Ufuoma Sch.mp4` (22 min, silent, 1080x1920), 11 photos (two are HEIF: convert), `Sapele 9.m4a` (12 min voice note with his own retakes). Keep him in charge of sound and cuts; he leaves layout and motion graphics to the agent. | `projects/school_01` |
+| Length: under 5 minutes, ideally 3 minutes or less (Instagram Reels and YouTube Shorts). Speed 1.2. | `speed-change`, this project |
+| Clean the sound better than the hospital vlog. Cut his own retakes and slips in the voice note ("who cut this", "let's take it again", the several takes of the last line): keep the last clean take. | `cut-plan`, `voiceover-edit` |
+| He wants real motion graphics, made by the agent in Remotion (animations and depictions of what he says), not only photos and captions. He said we had never used Remotion for the vlogs. | `pipeline/remotion`, `voiceover-edit` |
+| Sounds must VARY: soft swoosh on a move, camera shutter on a photo, a sharper shutter where it fits. Never the same sound all the time. | `vlog_mix.py`, `sound-mix` |
+| Give him prompts for 3 collages of 4 pictures (ChatGPT) for what he says. | `voiceover-edit/prompts.md` |
+| Once the first video is right we do not fully re-render: use the cached renderer. | `vlog_render.py` |
+| He offered to switch to Opus; the first full edit of a vlog is worth Opus. Tell him on the first line. | CLAUDE.md section 4 |
+| Photos carry GPS in their data: never publish a photo file as is; the render re-encodes, so it is stripped. Students are minors: blur every face that looks at the camera, softly. | `privacy-blur` |
