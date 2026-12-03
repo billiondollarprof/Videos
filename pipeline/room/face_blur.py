@@ -1,5 +1,6 @@
 # ============================================================
-# FACE BLUR (school vlog, 2026-12-03: students are minors; his rule: a person who looks at the camera gets a SOFT blur)
+# FACE BLUR. HIS RULE (2026-12-03, after v1): do NOT blur anybody's face unless he asks. Use mode 'none' for photos (strips GPS, blurs only RECTS).
+# (History: school vlog, 2026-12-03: students are minors; his rule: a person who looks at the camera gets a SOFT blur)
 # What : finds frontal faces (YuNet) in a photo or a video and blurs them softly (an oval, feathered edge).
 #        mode "all"    : every face is blurred (a crowd shot)
 #        mode "glasses": every face is blurred EXCEPT the one wearing sunglasses (Anthony), which stays clear even when he turns
@@ -62,6 +63,7 @@ def blur_oval(img, boxes, strength=1.0):
     return (img * (1 - mask) + blurred * mask).astype(np.uint8)
 
 def choose(boxes, mode, keep_at=None, size=None):
+    if mode == 'none': return []              # his note 2026-12-03: never blur faces unless he asks; 'none' still strips GPS and blurs RECTS (names on a wall)
     if keep_at and size:                      # keep the face that contains this point (fractions of the picture): it is Anthony
         kx, ky = keep_at[0] * size[0], keep_at[1] * size[1]
         return [b for b in boxes if not (b[0] - b[2] * 0.3 <= kx <= b[0] + b[2] * 1.3 and b[1] - b[3] * 0.3 <= ky <= b[1] + b[3] * 1.3)]

@@ -106,3 +106,13 @@ and a change redraws only the pieces it touches (a caption fix took 20 seconds, 
   at 1080 x 1920: the image tool itself only returns a tiny preview.
 - The cache key includes a fingerprint of `vlog_render.py`, so any code change redraws everything (4 minutes); a shot-list or caption change redraws only
   its own pieces.
+
+## His rules from the school vlog (2026-12-03), apply to every voiceover video
+1. OPEN on a real photo or video of him (with the people of the story). Never on a motion graphic.
+2. Motion graphics are a spice: about 1 in 12 shots, never two in a row, only where an animation says it better
+   (a strike-through word, bars, a list). Pictures and real video carry the story; use the collages he sends.
+3. Keep the story whole. 3 to 5 minutes is fine (never over 5): cut asides and repeats, never a whole part of the story.
+4. Show his real words on screen, even hard ones ("pornography"). Never soften them.
+5. Do not blur anybody's face unless he asks. Names written on walls are still blurred (privacy rule 2).
+6. Every change of picture gets a sound he can HEAR (`SFX_STYLE = "varied"`), checked by `17_quality_check.py`.
+7. Voice: denoise hard before the cut, no room bed, `bold_voice.py` with its pause expander. Then the `quality-loop` skill.

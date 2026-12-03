@@ -457,7 +457,7 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | Give him prompts for 3 collages of 4 pictures (ChatGPT) for what he says. | `voiceover-edit/prompts.md` |
 | Once the first video is right we do not fully re-render: use the cached renderer. | `vlog_render.py` |
 | He offered to switch to Opus; the first full edit of a vlog is worth Opus. Tell him on the first line. | CLAUDE.md section 4 |
-| Photos carry GPS in their data: never publish a photo file as is; the render re-encodes, so it is stripped. Students are minors: blur every face that looks at the camera, softly. | `privacy-blur` |
+| Photos carry GPS in their data: never publish a photo file as is; the render re-encodes, so it is stripped. Students are minors: blur every face that looks at the camera, softly (REVERSED by him the same day: never blur faces). | `privacy-blur` |
 
 ### 2026-12-03, school vlog v1 (my own findings, no new note from Anthony yet)
 | Finding | Where it went |
@@ -466,3 +466,17 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | Motion scenes that have their own text need captions off (`nocap`). | `pipeline/vlog_render.py`, `vlog_shots.py` |
 | Check every clip is long enough for its shot (ss + length). | `vlog_shots.py` |
 | The caption fonts live in `projects/*/work/*.ttf` (not in git): copy them into a new project's `work/`. | this note |
+
+## School vlog v1, his notes (2026-12-03)
+| Note | Now lives in |
+|---|---|
+| Make a skill that LOOPS until the video is right before he sees it, above all the sound. | `.claude/skills/quality-loop`, `pipeline/17_quality_check.py` |
+| The voice still has a disturbing background noise (he thinks the mic). Remove it properly. | `quality-loop`, `sound-mix`, `04b_clean_voice.py` |
+| Motion graphics are nice but TOO MUCH. Use them sparingly; mix them with pictures and real video sliding in. Where a picture tells it better (the two boys), use the picture. | `voiceover-edit` |
+| Never OPEN on a motion graphic. Open on a real picture or video of him with the students. | `voiceover-edit`, `vertical-edit` |
+| v1 cut too much: it skipped whole parts of the story. Length 3 to 5 minutes is fine; never over 5. Keep the story whole. | `cut-plan`, `voiceover-edit` |
+| He did not hear the sound effects. They must be audible, on pictures flipping and sliding in, fitting each moment. | `vlog_mix.py`, `sound-mix` |
+| Do NOT blur anybody's face (students included). He never asked for it. Reverses my earlier rule for this kind of video. | `privacy-blur`, `face_blur.py` header |
+| Show his real words on screen: "pornography", not "unsafe content". Do not soften what he said. | `voiceover-edit` |
+| Use the pictures he sends (collages) in the video. | `voiceover-edit` |
+| Business video 1 is already uploaded by him: nothing more to do on it. | `HANDOVER.md` |

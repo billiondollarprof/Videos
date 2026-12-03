@@ -231,3 +231,12 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
 - Sounds vary by moment (`SFX_STYLE = "varied"` in `vlog_mix.py`): air whoosh on a scene, camera shutter on a change of kind, sharp snap with a flash, soft swipe on clip to clip, a warm tick when the ending lands.
 - 12 minutes of voice cut to 2:56 at 1.2 times speed. 0 fillers, 0.95 word match, -13.2 LUFS, peak -3.5 dB.
 - Lesson for next time: a clip or scene shorter than its shot goes black. Check `ss + shot length` against the file before rendering (scenes are now padded with a held last frame).
+
+## School vlog version 2 (2026-12-03), after his notes on v1
+- New skill `quality-loop` and `pipeline/17_quality_check.py`: nothing is sent until it prints ALL PASS. It caught the effects
+  13 dB under the voice (the reason he did not hear them) before he saw this draft.
+- The noise: the polish step's room bed, lifted about 20 dB by the voice finishing. Now: full RNNoise + tracking denoise, no bed,
+  and a soft pause expander in `bold_voice.py`. Pause floor -63.6 dBFS.
+- The story kept whole: 4:54 (his limit 5:00). Opens on a real photo of him with the students. 5 motion scenes in 71 shots.
+  His 3 collages split into 12 pictures and used where they fit (the two boys, the girls, the A1 student).
+- No face blurred. "Pornography" on screen, his word.

@@ -21,18 +21,20 @@ STYLE = getattr(m, "SFX_STYLE", "soft")             # "snap": business video 1 (
 cues = [] if STYLE in ("snap", "shutter", "varied") else [(0.10, S + "camera-shutter.wav", -17)]
 for i, sh in enumerate(SH):
     if STYLE == "varied":
-        # school vlog (his note: vary the sounds by the moment): a soft air whoosh when a motion scene arrives, the real camera shutter when a picture or a
-        # clip cuts in from a different kind, the sharp snap with it on a flash, a light swipe on a clip-to-clip cut, a warm tick when the last scene lands
+        # school vlog v2 (his note 2026-12-03: "I didn't really hear the sound effects"): every change of picture gets a sound he can HEAR,
+        # chosen by what moves: a motion scene sweeps in (air whoosh), a photo lands (camera shutter, or a soft swipe on every other photo
+        # so it never repeats), real video slides in (short whoosh), a flash adds the sharp snap, the last scene lands on a warm tick.
         mo_ = lambda x: x["kind"] == "clip" and x.get("file", "").startswith("motion/")
+        if i == 0: continue                                         # the first frame: no sound before his first word
         if mo_(sh):
-            cues.append((sh["t0"] + 0.02, S + ("whoosh-air.wav" if i == 0 else "whoosh-air-short.wav"), -15 if i == 0 else -17))
-            if sh["file"].endswith("m_Ending.mp4"): cues.append((sh["t0"] + 2.95, S + "tick-warm.wav", -14))
-        elif i and SH[i - 1]["kind"] != sh["kind"] or (i and mo_(SH[i - 1])):
-            cues.append((sh["t0"], S + "camera-shutter.wav", -13 if sh.get("flash") else -16))
-            if sh.get("flash"): cues.append((sh["t0"] + 0.01, S + "snap-short.wav", -17))
-        elif i:
-            cues.append((sh["t0"], S + "swipe-soft.wav", -22))
-            if sh.get("flash"): cues.append((sh["t0"] + 0.01, S + "snap-short.wav", -15))
+            cues.append((sh["t0"] + 0.02, S + "whoosh-air.wav", -8))
+            if sh["file"].endswith("m_Ending.mp4"): cues.append((sh["t0"] + 2.95, S + "tick-warm.wav", -7))
+        elif sh["kind"] == "photo":
+            nphoto = sum(1 for x in SH[:i] if x["kind"] == "photo")
+            cues.append((sh["t0"], S + ("camera-shutter.wav" if nphoto % 2 == 0 or sh.get("flash") else "swipe-soft.wav"), -6 if sh.get("flash") else -8))
+        else:
+            cues.append((sh["t0"] - 0.04, S + "whoosh-air-short.wav", -8))
+        if sh.get("flash"): cues.append((sh["t0"] + 0.01, S + "snap-short.wav", -9))
         continue
     if STYLE in ("snap", "shutter"):
         # "shutter" (his note on business v1: the snap sounded "ta-ta-ta"; use the real camera shutter): a shutter when
@@ -63,6 +65,7 @@ for i, (t, p, g) in enumerate(cues):
 f.append("[0]aresample=48000,aformat=channel_layouts=stereo[v]")
 labels = "".join(f"[k{i}]" for i in range(nk)) + "".join(f"[c{i}]" for i in range(len(cues)))
 f.append(f"[v]{labels}amix=inputs={1 + nk + len(cues)}:normalize=0:duration=longest[m]")
+json.dump([dict(t=round(t, 3), file=os.path.basename(p), gain=g) for t, p, g in cues], open("mix_cues.json", "w"), indent=0)   # read by 17_quality_check.py
 subprocess.run(["ffmpeg", "-v", "error", "-y", *inp, "-filter_complex", ";".join(f), "-map", "[m]", "-t", str(LENGTH), "mix.wav"], check=True)
 
 # --- 3. Loudness: hold the voice's few loud peaks down softly, measure, add the exact gain to reach -14 LUFS, then a last limiter at -1.5 dB ---
