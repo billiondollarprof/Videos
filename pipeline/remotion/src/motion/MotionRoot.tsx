@@ -36,7 +36,7 @@ const Title: React.FC<{l1: string; l2: string; small: string}> = ({l1, l2, small
       <div style={{textAlign: 'center', width: 940}}>
         {[l1, l2].map((t, i) => (
           <div key={i} style={{overflow: 'hidden', height: 170}}>
-            <div style={{fontFamily, fontWeight: 800, fontSize: 124, lineHeight: '170px', whiteSpace: 'nowrap', color: i ? C.yellow : C.white,
+            <div style={{fontFamily, fontWeight: 800, fontSize: 136, lineHeight: '170px', whiteSpace: 'nowrap', color: i ? C.yellow : C.white,
               transform: `translateY(${(1 - pop(f, 4 + i * 6)) * 180}px)`}}>{t}</div>
           </div>
         ))}
@@ -182,8 +182,8 @@ const Split: React.FC<{head: string; left: string; right: string}> = ({head, lef
       <div style={{position: 'absolute', left: 0, top: 0, width: 540 * s, height: 1920, background: `linear-gradient(180deg, #123a2a, #0d5a3c)`}} />
       <div style={{position: 'absolute', right: 0, top: 0, width: 540 * s, height: 1920, background: `linear-gradient(180deg, #1a2a6a, ${C.blue})`}} />
       <div style={{position: 'absolute', top: 250, width: '100%', textAlign: 'center', fontFamily, fontWeight: 800, fontSize: 88, color: C.white, opacity: interpolate(f, [8, 24], [0, 1], clamp)}}>{head}</div>
-      <div style={{position: 'absolute', top: 760, left: 30, width: 480, textAlign: 'center', fontFamily, fontWeight: 800, fontSize: 96, color: C.white, opacity: interpolate(f, [34, 48], [0, 1], clamp), transform: `translateY(${(1 - pop(f, 34)) * 100}px)`}}>{left}</div>
-      <div style={{position: 'absolute', top: 760, right: 30, width: 480, textAlign: 'center', fontFamily, fontWeight: 800, fontSize: 96, color: C.yellow, opacity: interpolate(f, [58, 72], [0, 1], clamp), transform: `translateY(${(1 - pop(f, 58)) * 100}px)`}}>{right}</div>
+      <div style={{position: 'absolute', top: 760, left: 30, width: 480, textAlign: 'center', fontFamily, fontWeight: 800, fontSize: 76, color: C.white, opacity: interpolate(f, [34, 48], [0, 1], clamp), transform: `translateY(${(1 - pop(f, 34)) * 100}px)`}}>{left}</div>
+      <div style={{position: 'absolute', top: 760, right: 30, width: 480, textAlign: 'center', fontFamily, fontWeight: 800, fontSize: 76, color: C.yellow, opacity: interpolate(f, [58, 72], [0, 1], clamp), transform: `translateY(${(1 - pop(f, 58)) * 100}px)`}}>{right}</div>
     </AbsoluteFill>
   );
 };
@@ -219,7 +219,7 @@ const Root: React.FC = () => (
     <Composition id="Chips" component={Chips} durationInFrames={DUR + 30} fps={FPS} width={1080} height={1920} defaultProps={{title: 'It starts as curiosity', items: ['GAMBLING', 'BETTING', 'SUBSTANCES', 'PORN'], line: 'Do not trade your future for pleasure.'}} />
     <Composition id="Names" component={Names} durationInFrames={DUR + 30} fps={FPS} width={1080} height={1920} defaultProps={{title: 'WOMEN DOING EXTRAORDINARY THINGS', names: ['Ngozi Okonjo-Iweala', 'Chimamanda Adichie'], last: 'YOU'}} />
     <Composition id="Split" component={Split} durationInFrames={DUR} fps={FPS} width={1080} height={1920} defaultProps={{head: 'TWO BOYS, TWO REQUESTS', left: 'HELP TO GET HOME', right: 'MY NUMBER'}} />
-    <Composition id="Ending" component={Ending} durationInFrames={150} fps={FPS} width={1080} height={1920} defaultProps={{lines: ['Imagine greatness.', 'Work towards it.', 'Keep learning.'], last: 'The sky is just the starting point.'}} />
+    <Composition id="Ending" component={Ending} durationInFrames={180} fps={FPS} width={1080} height={1920} defaultProps={{lines: ['Imagine greatness.', 'Work towards it.', 'Keep learning.'], last: 'The sky is just the starting point.'}} />
   </>
 );
 registerRoot(Root);
