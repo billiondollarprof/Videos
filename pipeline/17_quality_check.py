@@ -2,12 +2,18 @@
 # 17 QUALITY CHECK: the gate a video must pass before Anthony sees it (skill: quality-loop)
 # What : measures the finished vlog and prints PASS or FAIL for each check, with the reason and the fix:
 #          SOUND  1. pause floor: the voice between words is quiet (median under -60 dBFS)   (his note 2026-12-03: "background noise")
+#                 1b. noise INSIDE the talk: the short gaps between words sit at least 50 dB under the speech
+#                     (v2 was 39: his note on v2 "still background noises... not very clear")
 #                 2. no hum: no tone sticking out of the pauses' spectrum (40 to 400 Hz)
 #                 3. loudness -15 to -13 LUFS, true peak at or under -1.5 dB, measured on the delivered file
 #                 4. effects he can HEAR: every effect's peak sits within 12 dB of the voice around it   (his note 2026-12-03)
 #          PICTURE 5. no black frames, no shot whose clip or scene runs out before the shot ends
 #                  6. the first shot is a real picture or video of him, not a motion graphic   (his note 2026-12-03)
 #                  7. motion graphics are a spice: at most 1 in 6 shots, never two in a row
+#          CUT    10. no clipped start or end: the source is quiet just outside every cut, or the cut sits in a dip under -50 dB   (his note on v2: "the beginning
+#                     of the sentence did not come out")
+#                 11. even level: the voice's loudness over 3 s windows stays within 4 LU (loudness units) of its median
+#                 12. even pace: no sentence plays clearly slower than the rest (syllables per second, under 80 percent of the median)
 #          LENGTH 8. at most 5 minutes (his note 2026-12-03)
 #          WORDS  9. (--listen) 12_check_final.py: no fillers, word match
 # Why  : v1 of the school vlog went to him with a hissing voice, effects he could not hear and black frames.
@@ -57,6 +63,18 @@ if len(seg) > 4800:
 else:
     report("2 hum", True, "pauses too short to measure")
 
+# ---------- 1b. Noise inside the talk (the short gaps between words and syllables) ----------
+# Measured on the school vlog: v2 (the one he said still had background noise) sat 39 dB under the speech here,
+# v3 after DeepFilterNet 57 dB. (A first version ran DeepFilterNet over the final voice and called what it removed
+# "noise"; it scored the cleaner voice WORSE, because it also counts the EQ and compression, so it was dropped.)
+sp_ = rf > rf.max() - 30; K = 25
+left = np.convolve(sp_, np.r_[np.zeros(K), np.ones(K)], "same") > 0    # speech in the 0.25 s before
+right = np.convolve(sp_, np.r_[np.ones(K), np.zeros(K)], "same") > 0   # and in the 0.25 s after
+gap = (~sp_) & left & right
+rel = float(np.median(rf[gap]) - np.median(rf[sp_])) if gap.any() else -99.0
+report("1b noise inside the talk", rel <= -50, f"short gaps sit {-rel:.1f} dB under the speech (want at least 50)",
+       "clean the raw voice with 04d_deepfilter.py (not RNNoise), never add a room bed, keep the pause expander")
+
 # ---------- 3. Loudness ----------
 e = subprocess.run(["ffmpeg", "-i", FINAL, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
 summ = e[e.rindex("Summary"):]; I = float(summ[summ.index("I:"):].split()[1]); tp = float(summ[summ.index("Peak:"):].split()[1])
@@ -92,6 +110,63 @@ mo = lambda s: s["kind"] == "clip" and s.get("file", "").startswith("motion/")
 report("6 opening is real", not mo(SH[0]), f"first shot: {SH[0].get('file')}", "open on a photo or video of him with the students")
 nmo = sum(mo(s) for s in SH); pairs = sum(mo(a) and mo(b) for a, b in zip(SH, SH[1:]))
 report("7 motion is a spice", nmo * 6 <= len(SH) and pairs == 0, f"{nmo} motion scenes in {len(SH)} shots, {pairs} back to back", "swap some scenes for pictures or video")
+
+# ---------- 10. Clipped starts and ends ----------
+if os.path.exists("work/edl.json"):
+    E = json.load(open("work/edl.json")); src_name = "face48k_df.wav" if os.path.exists("face48k_df.wav") else "face48k_polish.wav"
+    srcv = load(src_name); ls = levels(srcv, 240)                       # 5 ms steps
+    bad = []
+    for it in E["items"]:
+        if it.get("type") != "room": continue
+        a = int(it["s"] * 200); b = int(it["e"] * 200)
+        # clipped = sound goes on across the cut: loud in the 30 ms outside AND the cut itself is not in a dip.
+        # (Where he runs straight into a removed retake there is no quiet, only a dip under -50 dB: a cut there is right.)
+        before = ls[max(a - 6, 0):a]; after = ls[b:b + 6]; at_a = ls[max(a - 1, 0):a + 1].max(); at_b = ls[max(b - 1, 0):b + 1].max()
+        if len(before) and before.max() > -45 and at_a > -50: bad.append(f'start {it["t0"]:.1f}s ({at_a:.0f} dB at the cut)')
+        if len(after) and after.max() > -45 and at_b > -50: bad.append(f'end {it["t1"]:.1f}s ({at_b:.0f} dB at the cut)')
+    report("10 no clipped words", not bad, f"{len(bad)} cut edges inside sound" + (": " + ", ".join(bad[:8]) if bad else ""),
+           "move that edge to real quiet (edl.py quiet_edge) or keep the whole phrase")
+
+# ---------- 11. Even level ----------
+st_ = levels(fin, 48000 * 3)                                            # 3 s windows
+talk = st_[st_ > -40]; dev = np.abs(talk - np.median(talk)) if len(talk) else np.array([0])
+wins = [f"{k * 3}s ({v:+.1f})" for k, v in enumerate(st_ - np.median(talk)) if st_[k] > -40 and abs(v) > 4]
+report("11 even level", not wins, f"{len(wins)} of {len(talk)} windows more than 4 LU off" + (": " + ", ".join(wins[:6]) if wins else ""),
+       "compression in bold_voice.py, or a quiet take: raise that stretch")
+
+# ---------- 12. Even pace ----------
+caps = json.load(open("caps_raw.json"))
+sys.path.insert(0, HERE); from pace import syl                  # the same counter edl.py uses
+sents, cur = [], []
+for c in caps:
+    cur.append(c)
+    if c["w"].rstrip().endswith((".", "?", "!")): sents.append(cur); cur = []
+if cur: sents.append(cur)
+rates = [(s_[0]["s"], sum(syl(c["w"]) for c in s_) / max(sum(c["e"] - c["s"] for c in s_), 0.3), " ".join(c["w"] for c in s_[:6])) for s_ in sents if len(s_) >= 5]
+src_of = {s_[0]["s"]: [c.get("i") for c in s_ if c.get("i") is not None] for s_ in sents}
+medr = float(np.median([r for _, r, _ in rates]))
+# the speed each sentence plays at (from the edit list): his ceiling is 1.3 (his note on v2: "some places need 1.3").
+# A sentence at 1.3 that still reads slow is an emphatic line (a punchline, the last line): listed for the listening pass,
+# never pushed past his number. A slow sentence under 1.3 is a FAIL.
+TOP = 1.3; E12 = json.load(open("work/edl.json")) if os.path.exists("work/edl.json") else {"items": []}
+def speed_at_t(t):
+    for it in E12["items"]:
+        if it.get("type") == "room" and it["t0"] <= t + 0.3 < it["t1"]: return it["speed"]
+    return None
+slow = [(t, r, w, speed_at_t(t)) for t, r, w in rates if r < 0.8 * medr]
+fail = [f"{t:.0f}s '{w}' ({r / medr:.0%} at {sp})" for t, r, w, sp in slow if sp is None or sp < TOP - 1e-6]
+top = [f"{t:.0f}s '{w}' ({r / medr:.0%})" for t, r, w, sp in slow if sp is not None and sp >= TOP - 1e-6]
+# the loop: write the slow sentences' source word numbers, one step faster, for edl.py to read on the next build
+# (Whisper times a word differently on the raw take and on the cut, so the raw-take rule in edl.py can miss one)
+if fail:
+    pf = json.load(open("work/pace_fix.json")) if os.path.exists("work/pace_fix.json") else {}
+    for t, r, w, sp in slow:
+        if sp is not None and sp < TOP - 1e-6:
+            for i in src_of.get(t, []): pf[str(i)] = TOP          # his words: "where I am slow, 1.3" (a +0.05 step was still slow next round)
+    json.dump(pf, open("work/pace_fix.json", "w"))
+report("12 even pace", not fail, f"median {medr:.1f} syllables/s, {len(fail)} slow sentences under 1.3" + (": " + "; ".join(fail[:5]) if fail else "")
+       + (f"; at his top speed 1.3, LISTEN to these: " + "; ".join(top) if top else ""),
+       "written to work/pace_fix.json: run edl.py, cut_voice.py, bold_voice.py again (it reads that file)")
 
 # ---------- 8. Length ----------
 L = dur(FINAL)

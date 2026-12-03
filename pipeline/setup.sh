@@ -29,6 +29,13 @@ get "https://huggingface.co/opencv/face_detection_yunet/resolve/main/face_detect
 get "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite" selfie_segmenter.tflite   # finds him against the background (09c)
 get "https://raw.githubusercontent.com/GregorR/rnnoise-models/master/somnolent-hogwash-2018-09-01/sh.rnnn" sh.rnnn                      # removes room noise from his voice (04b)
 
+echo "3b. DeepFilterNet3, the voice cleaner (04d): --no-deps, because its own requirements pull an old numpy that breaks OpenCV"
+pip3 install -q --no-deps deepfilternet safetensors 2>&1 | grep -v WARNING || true
+pip3 install -q "numpy>=2.3" 2>&1 | grep -v WARNING || true
+DFIO="$(python3 -c 'import df,os;print(os.path.join(os.path.dirname(df.__file__),"io.py"))' 2>/dev/null || true)"
+if [ -n "$DFIO" ]; then sed -i 's/^from torchaudio.backend.common import AudioMetaData/AudioMetaData = object/' "$DFIO"; fi   # torchaudio 2.x moved it
+[ -s "$MODELS/DeepFilterNet3/config.ini" ] || HF_HUB_DISABLE_XET=1 python3 "$ROOT/pipeline/04d_deepfilter.py" --fetch || echo "   DeepFilterNet3 weights FAILED"
+
 echo "4. Remotion layout (the browser is the one already on this machine, see remotion.config.ts)"
 if [ -d "$ROOT/pipeline/remotion" ]; then (cd "$ROOT/pipeline/remotion" && npm install --silent 2>&1 | tail -1); fi
 

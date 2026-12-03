@@ -480,3 +480,13 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | Show his real words on screen: "pornography", not "unsafe content". Do not soften what he said. | `voiceover-edit` |
 | Use the pictures he sends (collages) in the video. | `voiceover-edit` |
 | Business video 1 is already uploaded by him: nothing more to do on it. | `HANDOVER.md` |
+
+## School vlog v2, his notes (2026-12-03)
+| Note | Now lives in |
+|---|---|
+| Background noise is STILL easy to hear: the main issue. The voice must be clear. | `quality-loop` (noise under speech, not only pauses), the voice chain |
+| Some cuts are too tight: the start of a sentence does not come out, and it makes the sound feel inconsistent. | `cut-plan`, the project `edl.py`, `17_quality_check.py` (clipped starts, level jumps) |
+| Picture must match the words: "she" (a girl imagining A1) was shown with a boy. Match gender and subject. He can make a new picture from a prompt if needed. | `voiceover-edit` |
+| Speed: some sections are slower than others. Not one speed for all: 1.2 where he is normal, 1.3 where he is slow, so the pace feels even. The check must find slow sections itself. | `speed-change`, `17_quality_check.py` |
+| The quality check must be sophisticated enough to find these by itself (noise, clipped starts, uneven pace), without him naming the places. | `quality-loop` |
+| (agent, 2026-12-03) A check must be calibrated on the version he complained about: it must FAIL that one. The first "noise under speech" check scored v3 worse than v2 and was replaced. | `quality-loop` ("When a check is wrong") |

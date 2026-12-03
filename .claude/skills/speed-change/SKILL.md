@@ -10,7 +10,12 @@ Cheap on purpose: no new transcription, no new cut list. Only the build steps ru
 ## Defaults
 - "Speed it up a bit" or "it's slow" = **1.1** (his choice on video 1, 2026-11-05).
 - "A bit more" = the current speed + 0.05. "Too fast" = the current speed - 0.05.
-- Never above 1.25 without asking: words start to blur and the lips look wrong.
+- Never above 1.25 without asking: words start to blur and the lips look wrong. (Voiceover videos have no lips: he asked
+  for 1.2, then 1.3 on slow parts, school vlog 2026-12-03.)
+- **Speed per sentence, not one speed for all** (his note on the school vlog v2: "some places need 1.3, some can remain 1.2").
+  The edit list measures his pace per sentence (syllables per second of speech, `pipeline/pace.py`): normal = his base speed,
+  under 92 percent of the median = +0.05, under 87 percent = +0.1. Never past his top number: a sentence still slow at the
+  top is an emphatic line; listen to it. `17_quality_check.py` check 12 finds slow sentences by itself.
 
 ## Steps
 1. Set `"speed"` in the project's `project.json`.

@@ -240,3 +240,12 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
 - The story kept whole: 4:54 (his limit 5:00). Opens on a real photo of him with the students. 5 motion scenes in 71 shots.
   His 3 collages split into 12 pictures and used where they fit (the two boys, the girls, the A1 student).
 - No face blurred. "Pornography" on screen, his word.
+
+## School vlog version 3 (2026-12-03), after his notes on v2
+- Voice cleaned with DeepFilterNet3 (`pipeline/04d_deepfilter.py`, a speech-cleaning AI model) instead of RNNoise. The short gaps
+  between words now sit 57 dB under his speech (v2: 39). Pause floor -86 dBFS (v2: -64). His voice itself is not changed.
+- Cuts found from the sound, not Whisper's word edges (`edl.py` quiet_edge): 0 clipped starts or ends (v2's cut had 11).
+- Speed per sentence from his pace (`pipeline/pace.py`): 1.2, 1.25 or 1.3, so the slow parts no longer drag.
+- "She" is shown as a girl: the girl raising her hand from his collage, then the real student at her desk.
+- `17_quality_check.py` now finds the three things he had to name on v2 by itself: noise inside the talk (1b), clipped edges
+  (10), uneven level (11) and slow sentences (12). Each limit was calibrated so v2 FAILS and v3 passes.

@@ -5,7 +5,12 @@ description: Clean the voice, place sound effects on visible actions, mix, set l
 
 # Sound
 
-## Voice (before the cut, done once per video: `python3 ../../pipeline/04b_clean_voice.py raw/face.mov`)
+## Voice, first choice since the school vlog v3 (2026-12-03): DeepFilterNet3
+`python3 ../../pipeline/04d_deepfilter.py voice48k_raw.wav face48k_df.wav` (a speech-cleaning AI model). He said twice that the
+RNNoise voice still had background noise; DeepFilterNet left the short gaps between words 57 dB under the speech (RNNoise: 39).
+Then cut, then `bold_voice.py` with QUIET=1. No room bed. Then the skill `quality-loop`.
+
+## Voice, the older chain (before the cut: `python3 ../../pipeline/04b_clean_voice.py raw/face.mov`)
 `ffmpeg -i <face video> -vn -ac 1 -ar 48000 voice48k_raw.wav`, then clean it with
 RNNoise (a free voice noise remover; the model file is `sh.rnnn` from
 GregorR/rnnoise-models), a gentle noise floor, a little warmth taken out at 200 Hz,
