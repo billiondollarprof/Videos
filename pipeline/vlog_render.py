@@ -520,7 +520,8 @@ class Renderer:
                     lay = kicker_layer(kt)
                     paste(fr, lay, (W - lay.shape[1]) // 2, sh.spec.get("ky", 40 if sh.kind == "screen" else 150 if sh.kind in ("phone", "phonevid", "tv", "wide") else 250) + int(24 * (1 - ease_out((t - st) / 0.3))), a)
         f = fr.astype(np.float32)
-        if s.marker is not None and s.marker.active(t): s.marker.draw(f, t)     # the marker word replaces the running caption for its moment
+        if cur.spec.get("nocap"): pass                                              # a motion scene that carries his words itself: no caption on top
+        elif s.marker is not None and s.marker.active(t): s.marker.draw(f, t)     # the marker word replaces the running caption for its moment
         else: s.kin.draw(f, t)
         out = np.clip(f, 0, 255).astype(np.uint8)
         # a short soft light flash on the shots that ask for it

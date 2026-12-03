@@ -18,8 +18,22 @@ DEVICE = ("phone", "phonevid", "tv", "screen", "wide")
 
 # --- 1. Cues: (time, file, gain in dB) ---
 STYLE = getattr(m, "SFX_STYLE", "soft")             # "snap": business video 1 (his note 2026-12-02: no flash, the references' short snap)
-cues = [] if STYLE in ("snap", "shutter") else [(0.10, S + "camera-shutter.wav", -17)]
+cues = [] if STYLE in ("snap", "shutter", "varied") else [(0.10, S + "camera-shutter.wav", -17)]
 for i, sh in enumerate(SH):
+    if STYLE == "varied":
+        # school vlog (his note: vary the sounds by the moment): a soft air whoosh when a motion scene arrives, the real camera shutter when a picture or a
+        # clip cuts in from a different kind, the sharp snap with it on a flash, a light swipe on a clip-to-clip cut, a warm tick when the last scene lands
+        mo_ = lambda x: x["kind"] == "clip" and x.get("file", "").startswith("motion/")
+        if mo_(sh):
+            cues.append((sh["t0"] + 0.02, S + ("whoosh-air.wav" if i == 0 else "whoosh-air-short.wav"), -15 if i == 0 else -17))
+            if sh["file"].endswith("m_Ending.mp4"): cues.append((sh["t0"] + 2.95, S + "tick-warm.wav", -14))
+        elif i and SH[i - 1]["kind"] != sh["kind"] or (i and mo_(SH[i - 1])):
+            cues.append((sh["t0"], S + "camera-shutter.wav", -13 if sh.get("flash") else -16))
+            if sh.get("flash"): cues.append((sh["t0"] + 0.01, S + "snap-short.wav", -17))
+        elif i:
+            cues.append((sh["t0"], S + "swipe-soft.wav", -22))
+            if sh.get("flash"): cues.append((sh["t0"] + 0.01, S + "snap-short.wav", -15))
+        continue
     if STYLE in ("snap", "shutter"):
         # "shutter" (his note on business v1: the snap sounded "ta-ta-ta"; use the real camera shutter): a shutter when
         # an insert cuts in and when a photo drops on a stack, a little louder on a flash
@@ -33,7 +47,7 @@ for i, sh in enumerate(SH):
     if sh.get("flash") and i: cues.append((sh["t0"] + 0.05, S + "camera-shutter.wav", -19))
     for _, ti, tap in sh.get("screens", []):
         if tap: cues.append((ti - 0.30, S + "tap-soft.wav", -14))
-if STYLE not in ("snap", "shutter"): cues += [(SH[-1]["t0"] + 0.6, S + "tick-warm.wav", -15)]
+if STYLE not in ("snap", "shutter", "varied"): cues += [(SH[-1]["t0"] + 0.6, S + "tick-warm.wav", -15)]
 
 # --- 2. The clip sounds, cleaned and levelled ---
 inp = ["-i", "voice_final.wav"]; f = []; n_in = 1                 # n_in = how many inputs are listed so far (input 0 is the voice)

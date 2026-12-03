@@ -458,3 +458,11 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | Once the first video is right we do not fully re-render: use the cached renderer. | `vlog_render.py` |
 | He offered to switch to Opus; the first full edit of a vlog is worth Opus. Tell him on the first line. | CLAUDE.md section 4 |
 | Photos carry GPS in their data: never publish a photo file as is; the render re-encodes, so it is stripped. Students are minors: blur every face that looks at the camera, softly. | `privacy-blur` |
+
+### 2026-12-03, school vlog v1 (my own findings, no new note from Anthony yet)
+| Finding | Where it went |
+|---|---|
+| Face blur must keep Anthony clear and blur students: use `face_blur.py main` on clips where he is the subject, `all` on crowd clips. Check a sheet of frames after. | `pipeline/room/face_blur.py` |
+| Motion scenes that have their own text need captions off (`nocap`). | `pipeline/vlog_render.py`, `vlog_shots.py` |
+| Check every clip is long enough for its shot (ss + length). | `vlog_shots.py` |
+| The caption fonts live in `projects/*/work/*.ttf` (not in git): copy them into a new project's `work/`. | this note |

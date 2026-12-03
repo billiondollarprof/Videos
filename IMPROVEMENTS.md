@@ -224,3 +224,10 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
 - 5 hums ("mm") and one repeated word cut by exact source time (`work/extra_cuts.json`, read by `edl.py`). Whisper does not write "mm" down, so they were found by sound: low-frequency-only stretches in the gaps between words.
 - Three original background tracks (`sfx/make_music.py`), because free-music sites are blocked from the container.
 - Checks: 16 stills, 0 silences of 0.25 s or more, 3 flags (two quoted "Okay", one "yeah" in an approved line), 0.90 word match, -13.1 LUFS, peaks -5.5 dB.
+
+## School vlog (voiceover video 3, 2026-12-03), version 1
+- First video with real Remotion motion graphics: nine scenes (title, quote, "imagination is free", grade steps, salary bars, chips, names, split, ending) rendered with his words and used as full-screen shots. A scene carries its own text, so captions are switched off on it (`nocap` in `vlog_shots.py`).
+- Students are minors: `face_blur.py` mode `main` blurs every face except the biggest track (Anthony); the whole track stays clear for its whole life. Sunglasses detection did not work on dark skin tones, so do not use it.
+- Sounds vary by moment (`SFX_STYLE = "varied"` in `vlog_mix.py`): air whoosh on a scene, camera shutter on a change of kind, sharp snap with a flash, soft swipe on clip to clip, a warm tick when the ending lands.
+- 12 minutes of voice cut to 2:56 at 1.2 times speed. 0 fillers, 0.95 word match, -13.2 LUFS, peak -3.5 dB.
+- Lesson for next time: a clip or scene shorter than its shot goes black. Check `ss + shot length` against the file before rendering (scenes are now padded with a held last frame).
