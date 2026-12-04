@@ -18,8 +18,41 @@ DEVICE = ("phone", "phonevid", "tv", "screen", "wide")
 
 # --- 1. Cues: (time, file, gain in dB) ---
 STYLE = getattr(m, "SFX_STYLE", "soft")             # "snap": business video 1 (his note 2026-12-02: no flash, the references' short snap)
-cues = [] if STYLE in ("snap", "shutter", "varied") else [(0.10, S + "camera-shutter.wav", -17)]
+cues = [] if STYLE in ("snap", "shutter", "varied", "mixed") else [(0.10, S + "camera-shutter.wav", -17)]
 for i, sh in enumerate(SH):
+    if STYLE == "mixed":
+        # school vlog v4 (his note 2026-12-04: "the sound is mostly one sound effect, only the whoosh... I want the shutter
+        # loud... different areas need different effects"). The sound follows what the PICTURE does:
+        #   a picture lands          -> camera shutter, loud (-3); with a flash also the short snap
+        #   pictures one after another -> a short tick and a soft swipe (not a shutter each time)
+        #   real video slides in     -> short whoosh and soft swipe in turn; one that starts zoomed in -> the zoom sound
+        #   a motion scene comes in  -> the long air whoosh; the ending lands on the warm tick
+        #   a word pops up (kicker)  -> a pop
+        #   a line that lands (the big caption words) -> the deep "pom" hit
+        #   the opening after the hook -> a riser through the breath, the hit as the picture lands (no flash)
+        mo_ = lambda x: x["kind"] == "clip" and x.get("file", "").startswith("motion/")
+        t0 = sh["t0"]
+        if i == 0:
+            cues.append((0.0, S + "hit-soft.wav", -9))                  # the hook starts on a low hit
+        elif sh.get("entry"):
+            cues.append((t0 - 1.25, S + "riser.wav", -10)); cues.append((t0, S + "hit-soft.wav", -5))
+        elif mo_(sh):
+            cues.append((t0 + 0.02, S + "whoosh-air.wav", -7))
+            if sh["file"].endswith("m_Ending.mp4"): cues.append((t0 + 2.95, S + "tick-warm.wav", -6))
+        elif sh["kind"] == "photo":
+            if SH[i - 1]["kind"] == "photo" and not sh.get("flash"):
+                cues.append((t0, S + "tick-short.wav", -6)); cues.append((t0 + 0.01, S + "swipe-soft.wav", -10))
+            else:
+                cues.append((t0, S + "camera-shutter.wav", -3))
+        else:
+            if sh.get("z0", 1.0) >= 1.1:
+                cues.append((t0 - 0.55, S + "zoom-in.wav", -8))
+            else:
+                nclip = sum(1 for x in SH[:i] if x["kind"] == "clip" and not mo_(x))
+                cues.append((t0 - 0.04, S + ("whoosh-air-short.wav" if nclip % 2 == 0 else "swipe-soft.wav"), -7))
+        if sh.get("flash"): cues.append((t0 + 0.01, S + "snap-short.wav", -7))
+        if sh.get("kicker"): cues.append((t0 + sh.get("kt", 0.3), S + "pop-soft.wav", -6))
+        continue
     if STYLE == "varied":
         # school vlog v2 (his note 2026-12-03: "I didn't really hear the sound effects"): every change of picture gets a sound he can HEAR,
         # chosen by what moves: a motion scene sweeps in (air whoosh), a photo lands (camera shutter, or a soft swipe on every other photo
@@ -49,8 +82,10 @@ for i, sh in enumerate(SH):
     if sh.get("flash") and i: cues.append((sh["t0"] + 0.05, S + "camera-shutter.wav", -19))
     for _, ti, tap in sh.get("screens", []):
         if tap: cues.append((ti - 0.30, S + "tap-soft.wav", -14))
-if STYLE not in ("snap", "shutter", "varied"): cues += [(SH[-1]["t0"] + 0.6, S + "tick-warm.wav", -15)]
+if STYLE not in ("snap", "shutter", "varied", "mixed"): cues += [(SH[-1]["t0"] + 0.6, S + "tick-warm.wav", -15)]
 
+if STYLE == "mixed":                                  # the deep hit on each line that lands (the big caption words)
+    for ci in getattr(m, "CAPTION_KEYS", {}): cues.append((m.CAPS[ci]["s"] - 0.02, S + "hit-soft.wav", -8))
 # --- 2. The clip sounds, cleaned and levelled ---
 inp = ["-i", "voice_final.wav"]; f = []; n_in = 1                 # n_in = how many inputs are listed so far (input 0 is the voice)
 for i, c in enumerate(m.SOUND_CLIPS):

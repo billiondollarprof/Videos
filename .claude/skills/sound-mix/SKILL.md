@@ -31,6 +31,8 @@ EQ and compression only. `WARM=1` makes the version with a little low warmth: on
 Check: 10 ms frames, the 1st percentile at least 60 dB under the voiced median.
 
 ## Sound effects
+- Voiceover vlogs: style `mixed` in `vlog_mix.py` (see `voiceover-edit`). New sounds in `make_sfx.py`: `zoom-in`, `hit-soft` (the
+  "pom"), `tick-short`, `riser`. The camera shutter goes at -3, loud enough to hear (his note 2026-12-04).
 - The palette is in `sfx/`. `make_sfx.py` makes our own (whooshes, taps, a warm tick,
   paper, a camera shutter). The mouse click is CC0 from Wikimedia Commons.
 - One sound per **visible** action. Not every cut. Vary them.

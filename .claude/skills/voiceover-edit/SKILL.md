@@ -116,3 +116,17 @@ and a change redraws only the pieces it touches (a caption fix took 20 seconds, 
 5. Do not blur anybody's face unless he asks. Names written on walls are still blurred (privacy rule 2).
 6. Every change of picture gets a sound he can HEAR (`SFX_STYLE = "varied"`), checked by `17_quality_check.py`.
 7. Voice: denoise hard before the cut, no room bed, `bold_voice.py` with its pause expander. Then the `quality-loop` skill.
+
+## His rules from the school vlog v3 (2026-12-04)
+- **A hook first.** Find the 1 to 2.5 s line of his that makes a stranger curious (a confession, a provocation, a small
+  mystery). Offer him 3 or 4 with their words and length, he picks, then it plays at the very start, a 0.5 s breath, and
+  the video begins. In `keep.py`: `HOOK=(first word, last word)`, `HOOK_GAP=0.5`; `edl.py`, `cut_voice.py` and
+  `make_caps.py` read it. School vlog: "...an addiction that I could not live without."
+- **No flash on the opening.** A dramatic entry instead: a riser through the breath after the hook, a deep hit as the
+  first picture lands, the picture pulling back (`entry=True` on that shot).
+- **Effects follow what the picture does** (`SFX_STYLE = "mixed"` in `vlog_mix.py`): loud camera shutter when a picture
+  lands, a short tick when pictures come one after another, short whoosh and swipe in turn on real video, the zoom sound
+  on a shot that starts zoomed in, a pop when a word pops up, the deep "pom" on a line that lands. Check 14 fails one
+  sound doing everything.
+- **A word he says twice close together is said once.** Keep the take he likes (school vlog: "advising people like
+  President Trump"), cut the other.

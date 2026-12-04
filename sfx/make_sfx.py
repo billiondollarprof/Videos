@@ -131,6 +131,41 @@ def snap(sec=0.14):
     return x * env(n, 0.002, 0.035) + knock
 
 
+# --- 7c. School vlog v4 (his note 2026-12-04: "different areas need different effects... some areas need some pom-pom
+#     effect... where multiple pictures show, a shorter sound... some places need a zoom sound... a more dramatic entry") ---
+def zoom_in(sec=0.6):
+    """Air that rises in pitch and swells to the end: the picture pushing in."""
+    x = noise(sec); n = len(x); t = np.linspace(0, 1, n); out = np.zeros(n); block = 480
+    for i in range(0, n, block):
+        c = 400 + 4200 * t[i] ** 1.6
+        out[i:i + block] = highpass(lowpass(x[i:i + block], c * 1.5), c * 0.5)
+    tone = np.sin(2 * np.pi * np.cumsum(180 + 520 * t ** 1.5) / SR) * 0.12
+    shape = t ** 1.8 * (1 - np.clip((t - 0.92) / 0.08, 0, 1))
+    return (out + tone) * shape
+
+def hit_soft(sec=0.7):
+    """The "pom": a deep, round hit for a line that lands. A low tone easing from 95 to 62 Hz, a short felt knock on top."""
+    n = int(sec * SR); t = np.arange(n) / SR
+    f = 62 + 33 * np.exp(-t / 0.06)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.003, 0.22)
+    knock = lowpass(noise(sec), 900) * env(n, 0.001, 0.02) * 0.6
+    return body + knock
+
+def tick_short():
+    """A short dry tick for pictures coming one after another: 40 ms, bright, no tail."""
+    n = int(0.05 * SR); t = np.arange(n) / SR
+    return (np.sin(2 * np.pi * 1750 * t) * env(n, 0.0005, 0.008) + highpass(noise(0.05), 3000) * env(n, 0.0003, 0.004) * 0.5)
+
+def riser(sec=1.4):
+    """The dramatic entry: air and a soft tone rising for 1.4 s into the first picture."""
+    x = noise(sec); n = len(x); t = np.linspace(0, 1, n); out = np.zeros(n); block = 480
+    for i in range(0, n, block):
+        c = 250 + 5000 * t[i] ** 2
+        out[i:i + block] = highpass(lowpass(x[i:i + block], c * 1.4), c * 0.6)
+    tone = np.sin(2 * np.pi * np.cumsum(110 + 330 * t ** 2) / SR) * 0.25
+    return (out + tone) * t ** 2.2
+
+
 # --- 8. Make them all ---
 if __name__ == "__main__":
     save("whoosh-air.wav", whoosh())
@@ -143,4 +178,8 @@ if __name__ == "__main__":
     save("pop-low.wav", pop(190, 520, 0.012, 0.22, 0.06))      # the picture goes, back to the post
     save("swipe-soft.wav", swipe())
     save("snap-short.wav", snap())                    # photo drop / clip cut-in (business video 1)
+    save("zoom-in.wav", zoom_in())                    # a picture pushes in (school vlog v4)
+    save("hit-soft.wav", hit_soft())                  # the "pom" for a line that lands
+    save("tick-short.wav", tick_short())              # pictures one after another
+    save("riser.wav", riser())                        # the opening entry
     print("made:", sorted(f for f in os.listdir(HERE) if f.endswith(".wav")))

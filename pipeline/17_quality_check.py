@@ -8,6 +8,8 @@
 #                 2. no hum: no tone sticking out of the pauses' spectrum (40 to 400 Hz)
 #                 3. loudness -15 to -13 LUFS, true peak at or under -1.5 dB, measured on the delivered file
 #                 4. effects he can HEAR: every effect's peak sits within 12 dB of the voice around it   (his note 2026-12-03)
+#                 14. a mix of effects: 6 or more kinds, none over 35 percent, 3 or more shutters   (his note on v3)
+#          WORDS  15. no caption spelling fix that changes a word Whisper heard twice   (his note on v3: "organic")
 #          PICTURE 5. no black frames, no shot whose clip or scene runs out before the shot ends
 #                  6. the first shot is a real picture or video of him, not a motion graphic   (his note 2026-12-03)
 #                  7. motion graphics are a spice: at most 1 in 6 shots, never two in a row
@@ -106,6 +108,20 @@ for c in cues:
     if pk < vp - 12: quiet.append(f'{c["t"]:.1f}s {c["file"]} ({pk:.0f} vs voice {vp:.0f})')
 report("4 effects audible", len(cues) > 0 and not quiet, f"{len(cues)} effects, {len(quiet)} too quiet" + (": " + "; ".join(quiet[:6]) if quiet else ""),
        "raise those gains in vlog_mix.py (style 'varied')")
+
+# ---------- 14. A mix of effects, not one sound ----------
+# His note on v3 (2026-12-04): "the sound is mostly one sound effect, only the whoosh... no shutter sound".
+from collections import Counter
+cnt = Counter(c["file"] for c in cues); top_f, top_n = cnt.most_common(1)[0] if cnt else ("none", 0)
+ok14 = len(cnt) >= 6 and top_n <= 0.35 * max(len(cues), 1) and cnt.get("camera-shutter.wav", 0) >= 3
+report("14 effects mixed", ok14, f"{len(cnt)} different sounds; most used {top_f} {top_n} of {len(cues)}; shutters {cnt.get('camera-shutter.wav', 0)}"
+       " (want 6 or more kinds, none over 35 percent, 3 or more shutters)", "vlog_mix.py style 'mixed': the sound follows what the picture does")
+
+# ---------- 15. Caption words he said ----------
+# His note on v3: the caption said "understanding" where he said "organic" (a wrong spelling fix of mine).
+rv = json.load(open("work/caption_review.json")) if os.path.exists("work/caption_review.json") else []
+report("15 caption fixes heard", not rv, f"{len(rv)} caption fixes change a word that Whisper heard twice" + (": " + "; ".join(f'{r["heard"]} -> {r["caption"]}' for r in rv[:6]) if rv else ""),
+       "listen to that word; if the fix is right add it to FIX_OK in make_caps.py, else correct FIX")
 
 # ---------- 5, 6, 7. Picture ----------
 spec = importlib.util.spec_from_file_location("vs", "vlog_shots.py"); vs = importlib.util.module_from_spec(spec); spec.loader.exec_module(vs)

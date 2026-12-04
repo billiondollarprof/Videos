@@ -498,7 +498,10 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | Cut "telling them things" in the "advising kings and presidents" part. | project `keep.py` |
 | Cut the "it's for free" line there: it did not land (he meant imagination is free). | project `keep.py` |
 | Keep the example "advising people like President Trump", then go straight on. | project `keep.py` |
-| A caption was wrong at "organic nomenclature" ("understanding..."). Every caption word must be checked against what he said. | `transcript-captions`, `make_caps.py` |
+| A caption was wrong at "organic nomenclature" ("understanding...", my wrong spelling fix). Every caption word must be checked against what he said. | `transcript-captions`, `make_caps.py`, check 15 |
 | Effects sounded like one whoosh only. Mix them by moment: a LOUD camera shutter he can hear, swipe, pop for things popping up, short ticks when several pictures show in a row, swoosh for something coming in, a short sound with every flash, a zoom sound where the picture zooms in. | `vlog_mix.py`, `sound-mix` |
 | The opening needs no flash: a more dramatic entry instead. | `voiceover-edit`, `vlog_shots.py` |
 | Open with a 1 to 2 s HOOK: a curious or controversial line he says later in the video, put at the very start, so people stay to understand it. | `voiceover-edit`, `short-cut`, `cut-plan` |
+| (2026-12-04, on v3b) The sound is better now (gentle finishing). | `bold_voice.py` |
+| "Advising" must be said once only in that part: keep the take "advising people like President Trump" (it came out better), cut the other "advising kings/presidents". Never keep two takes of one word close together. | project `keep.py`, `cut-plan` |
+| (2026-12-04) He said "feel pressured to abandon their dreams" (Whisper heard prejudged/prejudiced). When a word is unsure, ask him: he knows. | `make_caps.py` |
