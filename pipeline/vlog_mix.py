@@ -35,13 +35,13 @@ for i, sh in enumerate(SH):
         if i == 0:
             cues.append((0.0, S + "hit-soft.wav", -9))                  # the hook starts on a low hit
         elif sh.get("entry"):
-            cues.append((t0 - 1.25, S + "riser.wav", -10)); cues.append((t0, S + "hit-soft.wav", -5))
+            cues.append((t0 - 1.25, S + "riser.wav", -4)); cues.append((t0, S + "hit-soft.wav", -5))
         elif mo_(sh):
             cues.append((t0 + 0.02, S + "whoosh-air.wav", -7))
             if sh["file"].endswith("m_Ending.mp4"): cues.append((t0 + 2.95, S + "tick-warm.wav", -6))
         elif sh["kind"] == "photo":
             if SH[i - 1]["kind"] == "photo" and not sh.get("flash"):
-                cues.append((t0, S + "tick-short.wav", -6)); cues.append((t0 + 0.01, S + "swipe-soft.wav", -10))
+                cues.append((t0, S + "tick-short.wav", -6)); cues.append((t0 + 0.01, S + "swipe-soft.wav", -5))
             else:
                 cues.append((t0, S + "camera-shutter.wav", -3))
         else:
@@ -49,7 +49,7 @@ for i, sh in enumerate(SH):
                 cues.append((t0 - 0.55, S + "zoom-in.wav", -8))
             else:
                 nclip = sum(1 for x in SH[:i] if x["kind"] == "clip" and not mo_(x))
-                cues.append((t0 - 0.04, S + ("whoosh-air-short.wav" if nclip % 2 == 0 else "swipe-soft.wav"), -7))
+                cues.append((t0 - 0.04, S + ("whoosh-air-short.wav" if nclip % 2 == 0 else "swipe-soft.wav"), -7 if nclip % 2 == 0 else -4))
         if sh.get("flash"): cues.append((t0 + 0.01, S + "snap-short.wav", -7))
         if sh.get("kicker"): cues.append((t0 + sh.get("kt", 0.3), S + "pop-soft.wav", -6))
         continue
