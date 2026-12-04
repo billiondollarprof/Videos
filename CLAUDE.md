@@ -119,7 +119,7 @@ Vertical first: **1080 x 1920, 30 fps**, for TikTok, Shorts and Reels.
 
 ## 6. Nothing is done until it has been checked
 
-Before he sees a draft:
+Before he sees a draft, run the skill `quality-loop` until `17_quality_check.py` prints ALL PASS, then:
 1. **Stills** at every key moment, looked at, not just rendered.
 2. **Sync**: the screen and the face match the voice from start to end.
 3. **Every word whole, and no fillers left**: `12_check_final.py` listens to the final video
@@ -171,3 +171,4 @@ the skill in the same change and say so. Never skip a step.
 | Reaction clips: catalogue them once, drop a 1 to 2.5 s moment on the exact words | `reaction-clips` |
 | Learn from somebody else's video | `study-reference` |
 | Turn a note from Anthony into a rule | `lesson` |
+| The loop before he sees anything: measure sound, picture, length, words; fix; repeat | `quality-loop` |

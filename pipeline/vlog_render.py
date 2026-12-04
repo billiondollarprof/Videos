@@ -265,6 +265,24 @@ class Shot:
         elif k == "wide":
             im = load_image(spec["file"]); s.wide_img = cv2.resize(im, (W, int(W * im.shape[0] / im.shape[1])), interpolation=cv2.INTER_AREA)
             bg = fit_cover(im, W // 8, H // 8); bg = cv2.GaussianBlur(bg, (0, 0), 5); s.bg = (cv2.resize(bg, (W, H), interpolation=cv2.INTER_CUBIC) * 0.45).astype(np.uint8)
+        elif k == "stack":
+            # photos dropped one by one onto a dark surface, tilted, white-bordered, with a shadow (his furniture reference)
+            s.cards = []
+            rng = np.random.default_rng(len(spec["photos"]) * 7 + int(spec["t0"] * 10))
+            n = len(spec["photos"])
+            for i, (f, ti) in enumerate(spec["photos"]):
+                im = load_image(f); cw = spec.get("cw", 720 if n > 1 else 860)
+                ch = int(cw * im.shape[0] / im.shape[1]); ch = min(ch, int(cw * 1.25))
+                im = fit_cover(im, cw, ch); bd = 16
+                card = np.zeros((ch + 2 * bd, cw + 2 * bd, 4), np.uint8); card[..., :3] = 246; card[..., 3] = 255
+                card[bd:bd + ch, bd:bd + cw, :3] = im
+                ang = float(rng.uniform(-7, 7)) if n > 1 else float(rng.uniform(-3, 3))
+                cy = int(H * (0.5 if n == 1 else [0.30, 0.52, 0.72][i % 3]))
+                cx = int(W * (0.5 if n == 1 else [0.42, 0.58, 0.46][i % 3]))
+                s.cards.append(dict(card=card, t=ti, ang=ang, cx=cx, cy=cy))
+            bgc = spec.get("bg", (24, 22, 20)); s.bg = np.zeros((H, W, 3), np.uint8); s.bg[:] = bgc
+            noise = rng.normal(0, 6, (H // 4, W // 4)).astype(np.float32); noise = cv2.resize(cv2.GaussianBlur(noise, (0, 0), 1.2), (W, H))
+            s.bg = np.clip(s.bg.astype(np.float32) + noise[..., None], 0, 255).astype(np.uint8)
         elif k == "tv":
             s.tw = spec.get("tw", 960); s.th = int(s.tw * 9 / 16)
             s.img = screen_image(spec["file"], s.tw, s.th)
@@ -278,6 +296,7 @@ class Shot:
         if k == "clip": return s.clip(t, lt, dur)
         if k == "screen": return s.screen(t, lt, dur)
         if k == "wide": return s.wide(t, lt, dur)
+        if k == "stack": return s.stack(t, lt, dur)
         if k in ("phone", "phonevid", "tv"):
             f = background(); s.device(f, t, lt, dur); return f
         raise SystemExit("unknown shot kind " + k)
@@ -297,6 +316,12 @@ class Shot:
             r = interp_rect(b["keys"], src_t)
             if r: soft_blur(fr, r, b.get("strength", 1.0))
         z, fx, fy = cam(sp, lt, dur, 1.0, 1.1)
+        if "anchor" in sp:
+            # his note on business v2 (2026-12-02): his head must not float down the screen when the zoom changes.
+            # anchor = {"track": face_track.json, "ty": 0.37}: the eyes are held at screen height ty and centred across,
+            # at every zoom level and through the push-in (the crop is clamped at the frame's edges, so wide shots stay natural)
+            ex, ey = track_at(sp["anchor"]["track"], src_t)
+            fx = ex - (sp["anchor"].get("tx", 0.5) - 0.5) / z; fy = ey - (sp["anchor"].get("ty", 0.37) - 0.5) / z
         return window(fr, z, fx, fy, base_scale=1.0)
 
     def screen(s, t, lt, dur):
@@ -319,6 +344,35 @@ class Shot:
                 cv2.circle(ring, (cx_, cy_), int(22 * (1 - p) + 8), (255, 220, 120), -1, cv2.LINE_AA)
                 a_ = 0.85 * (1 - p * 0.6); out = cv2.addWeighted(ring, a_, out, 1 - a_, 0)
         return out
+
+    def stack(s, t, lt, dur):
+        # each photo drops in (from bigger and higher, a quick settle with a little 3D tilt), then everything drifts in slowly
+        out = s.bg.copy().astype(np.float32)
+        z = 1.0 + 0.04 * (lt / dur)
+        for c in s.cards:
+            p = (t - c["t"]) / 0.32
+            if p < 0: continue
+            e = 1 - (1 - min(p, 1.0)) ** 3
+            sc = (1.35 - 0.35 * e) * z; ang = c["ang"] + (1 - e) * 9
+            card = c["card"]; h, w = card.shape[:2]
+            # a slight perspective (3D) while it lands: the top edge narrower than the bottom
+            k3 = 0.06 * (1 - e) + 0.012
+            src = np.float32([[0, 0], [w, 0], [w, h], [0, h]]); dst = np.float32([[w * k3, 0], [w * (1 - k3), 0], [w, h], [0, h]])
+            card = cv2.warpPerspective(card, cv2.getPerspectiveTransform(src, dst), (w, h), borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0))
+            M = cv2.getRotationMatrix2D((w / 2, h / 2), ang, sc)
+            cos, sin = abs(M[0, 0]), abs(M[0, 1]); nw, nh = int(h * sin + w * cos), int(h * cos + w * sin)
+            M[0, 2] += nw / 2 - w / 2; M[1, 2] += nh / 2 - h / 2
+            rc = cv2.warpAffine(card, M, (nw, nh), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0, 0)).astype(np.float32)
+            cx, cy = c["cx"], c["cy"] - int(60 * (1 - e))
+            x0, y0 = int(cx - nw / 2), int(cy - nh / 2)
+            a = rc[..., 3] / 255 * min(1.0, p * 3)
+            shd = cv2.GaussianBlur(a, (0, 0), 18) * 0.6
+            for lay, al, dx, dy in ((np.zeros_like(rc[..., :3]), shd, 14, 26), (rc[..., :3], a, 0, 0)):
+                X0, Y0 = max(x0 + dx, 0), max(y0 + dy, 0); X1, Y1 = min(x0 + dx + nw, W), min(y0 + dy + nh, H)
+                if X1 <= X0 or Y1 <= Y0: continue
+                al_ = al[Y0 - y0 - dy:Y1 - y0 - dy, X0 - x0 - dx:X1 - x0 - dx][..., None]
+                out[Y0:Y1, X0:X1] = out[Y0:Y1, X0:X1] * (1 - al_) + lay[Y0 - y0 - dy:Y1 - y0 - dy, X0 - x0 - dx:X1 - x0 - dx] * al_
+        return np.clip(out, 0, 255).astype(np.uint8)
 
     def wide(s, t, lt, dur):
         # a landscape page (the TV display) as wide as the screen, on a soft blurred copy of itself, zooming in and out
@@ -390,6 +444,13 @@ def fit_cover_keep(im, over):                           # the whole picture, sca
     s = max(W * over / im.shape[1], H * over / im.shape[0])
     return cv2.resize(im, (int(im.shape[1] * s + 0.5), int(im.shape[0] * s + 0.5)), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC)
 
+_TRACK = {}
+def track_at(path, t):                                  # the smoothed eye position (0..1) at source time t, from pipeline/room/face_track.py
+    if path not in _TRACK: _TRACK[path] = json.load(open(path))
+    d = _TRACK[path]; i = t * d["fps"]; n = len(d["y"]) - 1
+    i0 = int(min(max(i, 0), n)); i1 = min(i0 + 1, n); a = min(max(i - i0, 0), 1)
+    return d["x"][i0] * (1 - a) + d["x"][i1] * a, d["y"][i0] * (1 - a) + d["y"][i1] * a
+
 def window(base, z, fx, fy, base_scale=1.3):
     # the part of base that fills 1080 x 1920 at zoom z. base was made base_scale times bigger than the screen (1.3 for photos, 1.0 for clips)
     h, w = base.shape[:2]
@@ -418,8 +479,20 @@ class Renderer:
         s.order = order; s.cache = {}
         s.ends = [order[i + 1]["t0"] + XF if i + 1 < len(order) else LENGTH for i in range(len(order))]
         s.n = len(order)
-        from kinetic import Kinetic
-        s.kin = Kinetic(caps, personality=True, karaoke=True)
+        m = _project_module()
+        s.marker = None
+        style = getattr(m, "CAPTIONS", "kinetic")
+        if style == "calm":                                             # the calm style (business video 1 v1, his furniture reference)
+            from calm_captions import Calm
+            s.kin = Calm(caps, keys=getattr(m, "CAPTION_KEYS", {}), y=getattr(m, "CAPTION_Y", 1120))
+        elif style == "kinetic+marker":                                 # business video 1 v2: our animated captions low, plus the marker word now and then
+            from kinetic import Kinetic
+            from calm_captions import Calm
+            s.kin = Kinetic(caps, personality=True, karaoke=True, bottom=getattr(m, "CAPTION_BOTTOM", 1640))
+            s.marker = Calm(caps, keys=getattr(m, "CAPTION_KEYS", {}), y=getattr(m, "MARKER_Y", 1380), only_big=True)
+        else:
+            from kinetic import Kinetic
+            s.kin = Kinetic(caps, personality=True, karaoke=True)
     def shot(s, i):                                       # built the first time a frame needs it
         if i not in s.cache: s.cache[i] = Shot(s.order[i], s.ends[i])
         return s.cache[i]
@@ -427,10 +500,16 @@ class Renderer:
         idx = max(i for i in range(s.n) if s.order[i]["t0"] <= t + 1e-9)
         cur = s.shot(idx)
         fr = cur.frame(t)
-        if idx > 0 and t - cur.t0 < XF:
+        isface = lambda sh: sh.kind == "clip" and sh.spec.get("file", "").endswith("face_cut.mp4")
+        if idx > 0 and t - cur.t0 < XF and not (getattr(_project_module_cached(), "HARD_CUTS", False)):
             prev = s.shot(idx - 1).frame(t)
             a = ease((t - cur.t0) / XF)
             fr = cv2.addWeighted(prev, 1 - a, fr, a, 0)
+        if getattr(_project_module_cached(), "HARD_CUTS", False) and not isface(cur) and t - cur.t0 < 0.14:
+            # an insert lands with a quick punch: 8 percent bigger, settling in 0.14 s (his note: sharp, not slow)
+            k = 1 - (1 - (t - cur.t0) / 0.14) ** 3; z = 1.08 - 0.08 * k
+            big = cv2.resize(fr, None, fx=z, fy=z, interpolation=cv2.INTER_LINEAR); y0, x0 = (big.shape[0] - H) // 2, (big.shape[1] - W) // 2
+            fr = big[y0:y0 + H, x0:x0 + W]
         for sh in (cur,):
             kt = sh.spec.get("kicker")
             if kt:
@@ -441,21 +520,31 @@ class Renderer:
                     lay = kicker_layer(kt)
                     paste(fr, lay, (W - lay.shape[1]) // 2, sh.spec.get("ky", 40 if sh.kind == "screen" else 150 if sh.kind in ("phone", "phonevid", "tv", "wide") else 250) + int(24 * (1 - ease_out((t - st) / 0.3))), a)
         f = fr.astype(np.float32)
-        s.kin.draw(f, t)
+        if cur.spec.get("nocap"): pass                                              # a motion scene that carries his words itself: no caption on top
+        elif s.marker is not None and s.marker.active(t): s.marker.draw(f, t)     # the marker word replaces the running caption for its moment
+        else: s.kin.draw(f, t)
         out = np.clip(f, 0, 255).astype(np.uint8)
         # a short soft light flash on the shots that ask for it
         fl = cur.spec.get("flash")
-        if fl and 0 <= t - cur.t0 < 0.22:
-            out = cv2.addWeighted(out, 1 - 0.35 * (1 - (t - cur.t0) / 0.22), np.full_like(out, 255), 0.35 * (1 - (t - cur.t0) / 0.22), 0)
+        if fl and 0 <= t - cur.t0 < 0.16:
+            a = 0.6 * (1 - (t - cur.t0) / 0.16) ** 2                       # a quick bright camera flash that falls off fast
+            out = cv2.addWeighted(out, 1 - a, np.full_like(out, 255), a, 0)
         return out
     def close(s):                                         # after a piece: stop the clip readers; pictures and phones stay for the next piece
         for sh in s.cache.values():
             if sh.vid: sh.vid.close(); sh.vid = None
 
 # ---------- 7. Cached pieces on all cores ----------
-def load_project():
+_PM = [None]
+def _project_module_cached():
+    if _PM[0] is None: _PM[0] = _project_module()
+    return _PM[0]
+def _project_module():
     spec = importlib.util.spec_from_file_location("vlog_shots", "vlog_shots.py")
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+def load_project():
+    m = _project_module()
     return m.SHOTS, m.LENGTH
 
 def file_stamp(p):
@@ -467,6 +556,8 @@ def spec_files(sp):
     for k in ("file",):
         if k in sp: out.append(sp[k])
     for sc in sp.get("screens", []): out.append(sc[0])
+    for ph_ in sp.get("photos", []): out.append(ph_[0])
+    if "anchor" in sp: out.append(sp["anchor"]["track"])
     return out
 
 def piece_key(c, shots_spec, caps):

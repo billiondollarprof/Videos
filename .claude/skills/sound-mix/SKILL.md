@@ -5,7 +5,16 @@ description: Clean the voice, place sound effects on visible actions, mix, set l
 
 # Sound
 
-## Voice (before the cut, done once per video: `python3 ../../pipeline/04b_clean_voice.py raw/face.mov`)
+## Voice, first choice since the school vlog v3 (2026-12-03): DeepFilterNet3
+`python3 ../../pipeline/04d_deepfilter.py voice48k_raw.wav face48k_df.wav` (a speech-cleaning AI model). He said twice that the
+RNNoise voice still had background noise; DeepFilterNet left the short gaps between words 57 dB under the speech (RNNoise: 39).
+Then cut, then `bold_voice.py` with QUIET=1. No room bed. Then the skill `quality-loop`.
+**Never fast heavy compression** (his note on v3, 2026-12-04: "it made the sound even worse"): two compressors with a 4 ms
+attack lifted the hiss (5 to 12 kHz) 18 dB against his voice. One slow compressor (20 ms attack, 2.5:1) and a -4 dB high
+shelf at 5 kHz keep it where the recording has it. Check 13 fails if the finishing lifts it more than 3 dB.
+When he says the sound is worse, send a 15 s before and after of the voice alone, same stretch, same loudness.
+
+## Voice, the older chain (before the cut: `python3 ../../pipeline/04b_clean_voice.py raw/face.mov`)
 `ffmpeg -i <face video> -vn -ac 1 -ar 48000 voice48k_raw.wav`, then clean it with
 RNNoise (a free voice noise remover; the model file is `sh.rnnn` from
 GregorR/rnnoise-models), a gentle noise floor, a little warmth taken out at 200 Hz,
@@ -15,7 +24,15 @@ a little clarity at 3.5 kHz, and light compression:
 
 Video 1: room noise went down 16 dB, the voice ended up 40 dB above the room.
 
+## Bold finish for a far mic (business video 1, 2026-12-02: "let my voice come out bolder")
+After the voice is cut: `python3 ../../pipeline/room/bold_voice.py work/voice_cut.wav voice_final.wav`. Gate first (so the
+compressors never lift the room: that lift was the v1 hiss), mud out, presence up, two gentle compressors, a soft de-esser.
+EQ and compression only. `WARM=1` makes the version with a little low warmth: only for an A/B he hears, never used until he says yes.
+Check: 10 ms frames, the 1st percentile at least 60 dB under the voiced median.
+
 ## Sound effects
+- Voiceover vlogs: style `mixed` in `vlog_mix.py` (see `voiceover-edit`). New sounds in `make_sfx.py`: `zoom-in`, `hit-soft` (the
+  "pom"), `tick-short`, `riser`. The camera shutter goes at -3, loud enough to hear (his note 2026-12-04).
 - The palette is in `sfx/`. `make_sfx.py` makes our own (whooshes, taps, a warm tick,
   paper, a camera shutter). The mouse click is CC0 from Wikimedia Commons.
 - One sound per **visible** action. Not every cut. Vary them.

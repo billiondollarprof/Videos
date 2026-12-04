@@ -24,3 +24,8 @@ Our own sounds in `sfx/` (whooshes, taps, tick, paper, camera shutter) are made 
 ## Anton (life video 1 v4, 2026-11-26)
 - What: the tall condensed display face for some key words in the captions.
 - From: github.com/google/fonts, `ofl/anton/Anton-Regular.ttf`. Licence: SIL Open Font License 1.1. Not stored here.
+
+## sfx/make_music.py (2026-12-02)
+Original background tracks synthesised by our own script (sine and noise, no samples, no copied melody): no licence needed.
+Free-music sites (Pixabay, Free Music Archive, Freesound, Internet Archive) are blocked from the cloud container, so
+downloading licensed music is not possible here; Anthony can add tracks from them himself.

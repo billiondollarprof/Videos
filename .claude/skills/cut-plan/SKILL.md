@@ -46,6 +46,13 @@ Viewers leave in the first seconds, and he often restarts there.
 - Cut whole phrases or fillers with silence around them. Never a single word from the
   middle of a phrase: it clips the words next to it.
 
+## 4b. Where exactly a cut goes (his note on the school vlog v2: "the beginning of the sentence did not come out")
+- Never trust Whisper's word edges for the cut: they can be 0.3 s off. Find the edge from the SOUND: the nearest quiet of
+  50 ms or more (under -65 dB on a DeepFilterNet voice) outside the word. A 20 ms gap before a "t" or "k" release is not quiet.
+- Where he runs straight into a removed word (no quiet), cut at the deepest dip between the two.
+- Two kept stretches that touch are one stretch: never cut between two kept words.
+- `17_quality_check.py` check 10 must show 0 clipped edges.
+
 ## 5. The list for Anthony
 Send a numbered list: time, the exact words, grouped (opening, sentences, fillers).
 Give the length it comes to at his speed (`project.json` `speed`, 1.1 now). He can say

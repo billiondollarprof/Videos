@@ -31,3 +31,7 @@ onto the wrong row because rows look alike. The safe way: lightly blur the whole
 (`boxblur=9:3`) so it still reads as a busy inbox, keep only bars with nothing private sharp,
 and check the bottom strip of every sampled frame. Say on screen what the viewer should take
 from it (on video 1: "About 9,700 promotions", the real number Claude gave him).
+
+## Faces (his rule, 2026-12-03)
+Never blur a face unless he asks, students included ("Don't blur anybody's face. I didn't ask you for that.").
+`face_blur.py` mode `none` still strips the photo's GPS and blurs names written on walls (`RECTS`).

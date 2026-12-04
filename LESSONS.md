@@ -381,3 +381,139 @@ Measured, not watched whole: 94 s, 576 x 1024, 188 words a minute, 7 pauses over
 | The background clean-up made the video look WORSE ("maybe there is no need for the cleaning"). Smoothing and lightening the whole background looks processed. Keep fixes local (marks, the fitting) and leave the rest of the room as filmed. | `pipeline/cleanup/process.py` (the global step is off) |
 | The teeth looked like a shaking blob around the mouth. Use an open-source landmark model for the mouth opening, never resample the picture, smooth the mask over time, and check consecutive frames for a shake before sending. | `pipeline/cleanup/teeth_mp.py` |
 | He asked why we do not download an open-source tool for this instead of building it. Do that first: search for a proven open-source model, try it on his clip, then build only the glue. | `HANDOVER.md` section 2 |
+
+
+## Business video 1, "Solving business problems" (2026-12-02)
+
+| Note | Now lives in |
+|---|---|
+| Raw is over 6 minutes: cut to 3 minutes or less. Cut the silent stretch. | his project, `cut-plan` |
+| No pauses at all for this video, no breaths: words back to back. | `cut-plan`, `pipeline/room/edl.py` |
+| Shutter sound with the flash, as before. | `sound-mix` |
+| Photograph style: pictures float in like photos in 3D (tilt, depth, a shadow), sometimes 2 or 3 stacked together. For an object he names, show it twice or more. | `pipeline/room/assemble.py` |
+| Copy the style of the sample videos he uploads with each job. | `study-reference` |
+| Be fast: render only the parts that change; plan once, edit in pieces. | `HANDOVER.md`, `pipeline/room/` |
+
+## Editing tips he was given (2026-12-02), for ideas
+
+Five editors a friend recommends studying: Steve Womack (shows how to make an effect from scratch),
+AEO Visuals (South Africa, YouTube: effects for vlogs and cinematic content), Patrick Key (YouTube:
+caption styles of every kind, real-estate style edits), Rubik ("king of cloning" edits, inspiration),
+Vivian the Digital Creator. When he asks for a named effect, look for how these do it.
+
+### Business video 1, his answers to the plan (2026-12-02)
+
+| Note | Now lives in |
+|---|---|
+| No speed-up for this video. Remove every pause instead: no breathing room anywhere. | `cut-plan`, his project |
+| The mic was far from his mouth: clean the sound harder (still his own voice). | `sound-mix`, `04b`/`04c` |
+| No white flash light on scene changes, at the start or anywhere: unnecessary. (The shutter sound alone is not the problem.) | `pipeline/room/assemble.py`, `vlog_render.py` |
+| Copy the caption style and the short sound effects of the new reference "What's going on with furniture these days" (and of "Great editing 01"); our short sounds are different from theirs. | `docs/CAPTION-IDEAS.md`, `sfx/` |
+| The Nollywood reaction clips inside the reference videos (Kagan's and his own) are free to reuse in Nigeria (his decision): cut every reaction out, name it, and add it to the clip library as a map any agent can pick from. | skill `reaction-clips`, `clips/CATALOGUE.md` |
+| Clean the white table top (spots) and the iPad stand's back in the business video, a little. | his project |
+| Canva is connected again: use it for the pictures. | his project |
+| He mentions StellaXafe at length: reuse the StellaXafe screen clip from the hospital vlog (in his client folder in Drive). | his project |
+| Cut list approved (11 keeps). Instead of cutting "monitor and maintain", play that slower section at 1.1 so the whole fits in 3 minutes. Speed can be used on a slow section only. | his project, `speed-change` |
+| His decision: use the American TV and film reaction inserts from the reference videos too ("Kagan is also not paying for it"). Risk told to him once: a platform can mute or remove a video for a well-known show's clip; keep each use short (under 1.5 s). | `clips/CATALOGUE.md` Library 2, skill `reaction-clips` |
+
+## Business video 1, notes on version 1 (2026-12-02)
+
+| Note | Now lives in |
+|---|---|
+| **The worst thing: a constant hiss ("CSH") under the whole video.** Find where it comes in, remove it, polish the voice properly and make it louder, background noise kept away. | `sound-mix`, his project `voice_final.wav` |
+| Captions covered his face: lower them. The big words spilled off the screen ("OPEN FOR CONTRACTS"): every caption must fit the width, break a long one into lines. | `pipeline/room/calm_captions.py`, `kinetic.py` |
+| Captions too small. Keep our animated captions (bigger, moving) and ADD the reference's idea: an emphatic word in its own bold style. A new idea never replaces the base look. Check his caption samples again. | `docs/CAPTION-IDEAS.md`, `transcript-captions` |
+| The short sounds were weak and slow ("begging"), not sharp, not cinematic. | `sfx/make_sfx.py`, `vlog_mix.py` |
+| The shutter sound and the flash are welcome when done well and not overused. | `sound-mix` |
+| Zooms that slide his picture from top to bottom made it feel slow. Keep the framing steady; change it with a quick punch. | `pipeline/vlog_render.py` (face shots) |
+| Speed 1.1 for this video. | his project |
+| Light on him, the background dimmer, following his shape as he moves (a spotlight look). | his project face cut |
+| Photo stacks overused: two or three times is enough. Mix it up: full-screen pictures, two pictures, a stack, a full-screen clip; zoom in and out, float. | `pipeline/vlog_render.py`, `vertical-edit` |
+| Pictures: give him prompts; he makes them in ChatGPT as collages (4 + 1 per set) and pastes them in the chat. No Drive needed for pictures. | `voiceover-edit/prompts.md`, `vertical-edit` |
+| The new snap sound sounded like "ta-ta-ta": wrong. Use the real camera shutter sound (as in his earlier videos and his references), with a flash, where a flash is worth it. Never the snap again. | `vlog_mix.py`, `sound-mix` |
+
+## Business video 1, notes on version 2 (2026-12-02)
+
+| Note | Now lives in |
+|---|---|
+| The sound is better but his voice must come out bolder: full, present, owning what it says, with no background noise. Still his own voice (EQ and compression only, no pitch or voice effect). | `sound-mix`, `pipeline/room/bold_voice.py` |
+| His head drifted down the screen during zooms (the gap between his head and the top of the frame grew). Never: every zoom is anchored on his eyes, which stay at the same height on screen through every zoom level and push-in. | `pipeline/vlog_render.py` face shots, his project |
+| He likes the spotlight (the room a little darker, the focus on him). But when he moves, a dash or band shows across the room: fix the mask, keep the look. | his project face cut, `pipeline/room/face_cut_clean.py` |
+| Clean the white table and the iPad (case and stand) more, carefully, so they look clean. **Keep that clean-up as a saved recipe: he will reuse the same desk in other videos.** | `pipeline/room/desk_clean.py` |
+| The StellaXafe screen showing a payment receipt is fine to show (a family payment, no issue). | his project |
+| The ChatGPT collages arrived (2 sets of 4): use them sparingly, mixed full screen and stack. | his project |
+
+## Business video 1, notes on version 3 (2026-12-02)
+
+| Note | Now lives in |
+|---|---|
+| The video is clean now. Left: places where he says "mm" / "um" or repeats himself, most of all in the StellaXafe part. Find them by listening, list them, cut them. | `cut-plan`, his project |
+| Captions: the pronoun "I" (and I'm, I've) must be a capital, and "AI" must stay "AI", even in the small lowercase style. Proper nouns keep their capitals. | `pipeline/room/calm_captions.py`, `kinetic.py` |
+| He likes the caption look now (the running caption plus the big marker word on the interesting parts). Keep it. | `docs/CAPTION-IDEAS.md` |
+| TikTok's saved background music sometimes fails him. Build a folder of background music that is free to use (licence checked) and a few nice sound effects that lift a video, in his Drive. | `sfx/`, `THIRD_PARTY.md`, his Drive |
+| Next: a Life video, the same steps. | `HANDOVER.md` |
+
+## Business video 1, voice A or B (2026-12-02)
+| Note | Now lives in |
+|---|---|
+| He did not notice the two voice samples and hears them as almost the same. Decision: keep A (no added warmth). What matters to him: no background noise, no awkward sound, every sound controlled, studio-level shutter and effects. Do not offer a warmth A/B again unless he asks. | `sound-mix`, `bold_voice.py` (WARM stays off) |
+
+## School vlog (voiceover video 3, 2026-12-03): his brief
+| Note | Now lives in |
+|---|---|
+| A school vlog: he spoke to the SS3 students at his former secondary school. Files in Drive folder "vlog": `Ufuoma Sch.mp4` (22 min, silent, 1080x1920), 11 photos (two are HEIF: convert), `Sapele 9.m4a` (12 min voice note with his own retakes). Keep him in charge of sound and cuts; he leaves layout and motion graphics to the agent. | `projects/school_01` |
+| Length: under 5 minutes, ideally 3 minutes or less (Instagram Reels and YouTube Shorts). Speed 1.2. | `speed-change`, this project |
+| Clean the sound better than the hospital vlog. Cut his own retakes and slips in the voice note ("who cut this", "let's take it again", the several takes of the last line): keep the last clean take. | `cut-plan`, `voiceover-edit` |
+| He wants real motion graphics, made by the agent in Remotion (animations and depictions of what he says), not only photos and captions. He said we had never used Remotion for the vlogs. | `pipeline/remotion`, `voiceover-edit` |
+| Sounds must VARY: soft swoosh on a move, camera shutter on a photo, a sharper shutter where it fits. Never the same sound all the time. | `vlog_mix.py`, `sound-mix` |
+| Give him prompts for 3 collages of 4 pictures (ChatGPT) for what he says. | `voiceover-edit/prompts.md` |
+| Once the first video is right we do not fully re-render: use the cached renderer. | `vlog_render.py` |
+| He offered to switch to Opus; the first full edit of a vlog is worth Opus. Tell him on the first line. | CLAUDE.md section 4 |
+| Photos carry GPS in their data: never publish a photo file as is; the render re-encodes, so it is stripped. Students are minors: blur every face that looks at the camera, softly (REVERSED by him the same day: never blur faces). | `privacy-blur` |
+
+### 2026-12-03, school vlog v1 (my own findings, no new note from Anthony yet)
+| Finding | Where it went |
+|---|---|
+| Face blur must keep Anthony clear and blur students: use `face_blur.py main` on clips where he is the subject, `all` on crowd clips. Check a sheet of frames after. | `pipeline/room/face_blur.py` |
+| Motion scenes that have their own text need captions off (`nocap`). | `pipeline/vlog_render.py`, `vlog_shots.py` |
+| Check every clip is long enough for its shot (ss + length). | `vlog_shots.py` |
+| The caption fonts live in `projects/*/work/*.ttf` (not in git): copy them into a new project's `work/`. | this note |
+
+## School vlog v1, his notes (2026-12-03)
+| Note | Now lives in |
+|---|---|
+| Make a skill that LOOPS until the video is right before he sees it, above all the sound. | `.claude/skills/quality-loop`, `pipeline/17_quality_check.py` |
+| The voice still has a disturbing background noise (he thinks the mic). Remove it properly. | `quality-loop`, `sound-mix`, `04b_clean_voice.py` |
+| Motion graphics are nice but TOO MUCH. Use them sparingly; mix them with pictures and real video sliding in. Where a picture tells it better (the two boys), use the picture. | `voiceover-edit` |
+| Never OPEN on a motion graphic. Open on a real picture or video of him with the students. | `voiceover-edit`, `vertical-edit` |
+| v1 cut too much: it skipped whole parts of the story. Length 3 to 5 minutes is fine; never over 5. Keep the story whole. | `cut-plan`, `voiceover-edit` |
+| He did not hear the sound effects. They must be audible, on pictures flipping and sliding in, fitting each moment. | `vlog_mix.py`, `sound-mix` |
+| Do NOT blur anybody's face (students included). He never asked for it. Reverses my earlier rule for this kind of video. | `privacy-blur`, `face_blur.py` header |
+| Show his real words on screen: "pornography", not "unsafe content". Do not soften what he said. | `voiceover-edit` |
+| Use the pictures he sends (collages) in the video. | `voiceover-edit` |
+| Business video 1 is already uploaded by him: nothing more to do on it. | `HANDOVER.md` |
+
+## School vlog v2, his notes (2026-12-03)
+| Note | Now lives in |
+|---|---|
+| Background noise is STILL easy to hear: the main issue. The voice must be clear. | `quality-loop` (noise under speech, not only pauses), the voice chain |
+| Some cuts are too tight: the start of a sentence does not come out, and it makes the sound feel inconsistent. | `cut-plan`, the project `edl.py`, `17_quality_check.py` (clipped starts, level jumps) |
+| Picture must match the words: "she" (a girl imagining A1) was shown with a boy. Match gender and subject. He can make a new picture from a prompt if needed. | `voiceover-edit` |
+| Speed: some sections are slower than others. Not one speed for all: 1.2 where he is normal, 1.3 where he is slow, so the pace feels even. The check must find slow sections itself. | `speed-change`, `17_quality_check.py` |
+| The quality check must be sophisticated enough to find these by itself (noise, clipped starts, uneven pace), without him naming the places. | `quality-loop` |
+| (agent, 2026-12-03) A check must be calibrated on the version he complained about: it must FAIL that one. The first "noise under speech" check scored v3 worse than v2 and was replaced. | `quality-loop` ("When a check is wrong") |
+
+## School vlog v3, his notes (2026-12-04)
+| Note | Now lives in |
+|---|---|
+| Background noise is STILL there, and the cleaning seems to have made the sound worse. Work on the sound first, one step at a time. Cause found: the fast compressors in `bold_voice.py` lifted the hiss band 18 dB against his voice. Now one slow compressor and a high shelf. | `bold_voice.py`, `17_quality_check.py` check 13, `sound-mix` |
+| Cut "telling them things" in the "advising kings and presidents" part. | project `keep.py` |
+| Cut the "it's for free" line there: it did not land (he meant imagination is free). | project `keep.py` |
+| Keep the example "advising people like President Trump", then go straight on. | project `keep.py` |
+| A caption was wrong at "organic nomenclature" ("understanding...", my wrong spelling fix). Every caption word must be checked against what he said. | `transcript-captions`, `make_caps.py`, check 15 |
+| Effects sounded like one whoosh only. Mix them by moment: a LOUD camera shutter he can hear, swipe, pop for things popping up, short ticks when several pictures show in a row, swoosh for something coming in, a short sound with every flash, a zoom sound where the picture zooms in. | `vlog_mix.py`, `sound-mix` |
+| The opening needs no flash: a more dramatic entry instead. | `voiceover-edit`, `vlog_shots.py` |
+| Open with a 1 to 2 s HOOK: a curious or controversial line he says later in the video, put at the very start, so people stay to understand it. | `voiceover-edit`, `short-cut`, `cut-plan` |
+| (2026-12-04, on v3b) The sound is better now (gentle finishing). | `bold_voice.py` |
+| "Advising" must be said once only in that part: keep the take "advising people like President Trump" (it came out better), cut the other "advising kings/presidents". Never keep two takes of one word close together. | project `keep.py`, `cut-plan` |
+| (2026-12-04) He said "feel pressured to abandon their dreams" (Whisper heard prejudged/prejudiced). When a word is unsure, ask him: he knows. | `make_caps.py` |

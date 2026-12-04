@@ -14,6 +14,7 @@
 #        Each video uses a different mix of these ideas on purpose (docs/CAPTION-IDEAS.md): the same look every time gets boring.
 # Fonts: Plus Jakarta Sans (brand), Instrument Serif Italic (SIL Open Font Licence, google/fonts).
 # ============================================================
+from caption_case import style as cap_case
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -141,14 +142,14 @@ class Kinetic:
                         if style in ('tilt', 'tilt2'): img = tilt_image(*img, 3.5 if style == 'tilt' else -3.5)
                     kind = 'key'
                 elif c in FEEL:
-                    img = word_image(t.lower(), F_FEEL, YELLOW if k % 2 == 0 else WHITE, glow=True); kind = 'feel'
+                    img = word_image(cap_case(t), F_FEEL, YELLOW if k % 2 == 0 else WHITE, glow=True); kind = 'feel'
                 elif c in STOP:
-                    img = word_image(t.lower(), F_SMALL, SILVER); kind = 'small'
+                    img = word_image(cap_case(t), F_SMALL, SILVER); kind = 'small'
                 else:
-                    img = word_image(t.lower(), F_MID, WHITE); kind = 'mid'
+                    img = word_image(cap_case(t), F_MID, WHITE); kind = 'mid'
                 items.append({'img': img, 's': w['s'], 'e': w['e'], 'kind': kind})
                 if karaoke and kind in ('small', 'mid'):                     # the same word in yellow, for the moment it is being said
-                    items[-1]['act'] = word_image(t.lower(), F_SMALL if kind == 'small' else F_MID, YELLOW)[0]
+                    items[-1]['act'] = word_image(cap_case(t), F_SMALL if kind == 'small' else F_MID, YELLOW)[0]
                 if kind == 'key': items[-1]['ucol'] = col; items[-1]['style'] = style if personality else 'pop'
             s._layout(items)
             s.ph.append({'items': items, 's': p[0]['s'] - 0.05, 'e': p[-1]['e'] + 0.35, 'top': items[0]['y'], 'dir': (0, -1, 1)[k % 3] if personality else 0})

@@ -44,6 +44,14 @@ Skill `privacy-blur`: list the private details, fill `project.json` `privacy`, `
    and look at them: hook, each layout change, steps, tips, the first frame (not white), the end
    card, his face centred in the circle, nothing over his mouth.
 
+### His desk and his head (business video 1, 2026-12-02)
+- At his desk (white table, purple iPad case, grey-lilac stand): run every frame through `pipeline/room/desk_clean.py` (`clean(frame)`)
+  before anything else. It is his saved recipe for this desk; reuse it, check 4 stills against the raw.
+- Face shots in `vlog_render.py`: track his eyes once (`python3 pipeline/room/face_track.py work/face_cut.mp4`) and give every face
+  shot `anchor={"track": "work/face_track.json", "ty": <his eye height in the wide shot>}`. The eyes then stay at one height at every
+  zoom level. Without it his head "floated down" the screen at each closer zoom (his note on v2).
+- Spotlight (room dimmer, him lit): no hard line anywhere in the mask; the desk is lit with a soft ramp, the mask follows him quickly.
+
 ## 5. Render, sound, check
 `bash ../../pipeline/finish_all.sh name.mp4` (run it in the background, about 35 minutes): render,
 sound effects and mix (skill `sound-mix`), then `12_check_final.py` listens to the finished video.

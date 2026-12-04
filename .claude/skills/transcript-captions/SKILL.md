@@ -39,3 +39,9 @@ feeling words; each word lands on its spoken time, the key word pops; the phrase
 Read `docs/CAPTION-IDEAS.md`. Each video uses our base plus ONE new idea from the bank (never the whole of one reference),
 and a different mix from the video before. Log the recipe and his note there. When he shares a caption video, study it
 (skill `study-reference`), pick its ONE best idea, add it to the bank, and use it next.
+
+## A spelling fix must be what he SAID (his note on the school vlog v3, 2026-12-04)
+The caption said "understanding" where he said "organic": my fix, not Whisper's mistake. `make_caps.py` writes every
+fix that turns a word into a different word, while both Whisper passes heard the original, to `work/caption_review.json`,
+and `17_quality_check.py` check 15 fails until each is heard again (the large Whisper model on that 4 s, fed as numpy)
+and either corrected or put in `FIX_OK`. If still unsure, ask him and say which word.

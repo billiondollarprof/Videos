@@ -185,3 +185,67 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
   (`karaoke=True`), from "30 Bricks on Caption".
 - **A handover that survives a wiped container**: `HANDOVER.md` rewritten; `pipeline/vlog_example/` holds the project steps.
 - **Lesson about his words:** "study this for the next videos" is not a request to re-render a posted video.
+
+## Business video 1, "Solving business problems" (2026-12-02), version 1 sent
+
+- A talking head (6:14 raw) cut to 3:04 with NO pauses at normal speed (one slow stretch at 1.1), by his approved cut list.
+- No-pause cut: every stretch quieter than -50 dB cut down to 0.05 s after a word and 0.08 s before the next (tighter
+  clipped soft S and F onsets: "StellaXafe" came out "Felate"). Whisper's word spans are not trusted for this (they run over silence).
+- His face video cut in one pass with the edit list (`pipeline/room/face_cut_clean.py`), flipped, the white table and the
+  iPad case and stand cleaned by colour only (blotches gone, his hands and body untouched).
+- The cached renderer now draws his face too (a `clip` shot of the cut face video, `ss` = shot start), plus two new things from
+  his references: `stack` shots (photos drop in tilted with white borders and shadows, 1 to 3 at a time, the same picture twice
+  for an object) and calm captions (`pipeline/room/calm_captions.py`: small white words at chest height, key phrases big in a
+  marker font). A `snap` sound measured from his references (0.14 s, about 7 kHz), no flash, no shutter.
+- Clip library 2: 42 reactions cut from his reference videos, mapped in `clips/CATALOGUE.md`.
+- Checks: 20 stills, 1 flagged word (a quoted "Okay," = real speech), 0 silences over 0.25 s, 90% word match, -13.3 LUFS, peaks -1.8 dB.
+- Canva: 5 pictures made, then the credits ran out again (`quota_exceeded`). Full size: put the media ids in a design
+  (create-design with references), then export-design as JPG; media.canva.com and export-download.canva.com must be allowed.
+
+## Business video 1, version 2 (2026-12-02)
+- The hiss is gone: the voice is rebuilt from the raw file with one noise reduction pass and no room bed (the bed was the hiss in v1).
+- Speed 1.1 across the whole video, no pauses: 2:49.
+- Captions sit at chest height, below his face; big marker words wrap and shrink to fit the width.
+- Spotlight: he stays as he is, the room is dimmed around his shape (MediaPipe mask, eroded and lightly blurred, so no halo).
+- Hard cuts with a short punch-in, a quicker flash, the real camera shutter sound used sparingly.
+- 3 photo stacks only, mixed with full-screen pictures.
+- Checks: 19 stills, 0 silences of 0.25 s or more, 2 "Okay" flags (both quoted speech, kept), 0.93 word match, -13.1 LUFS, peaks -2.0 dB.
+
+## Business video 1, version 3 (2026-12-02)
+- Head steady: his eyes are tracked (`room/face_track.py`) and every face zoom is anchored on them (`anchor` in `vlog_render.py`).
+- Spotlight without the hard line at desk height; the mask follows him faster (no trail).
+- Desk clean saved as a recipe (`room/desk_clean.py`): case stains gone, stand smoother, table whiter; shirt and hands untouched; 0.17 s a frame.
+- Bold voice finish (`room/bold_voice.py`): gate first, mud out, presence up, two compressors. A/B with added warmth sent for his choice.
+- His 8 ChatGPT collage pictures placed on their words; stacks down to 2.
+- Checks: 20 stills, 0 silences, 3 flags (two quoted "Okay", one "yeah" in an approved line), 0.90 word match, -13.1 LUFS, peaks -5.4 dB.
+
+## Business video 1, version 4 (2026-12-02)
+- Captions keep a capital "I" and "AI" (`room/caption_case.py`), in both caption styles.
+- 5 hums ("mm") and one repeated word cut by exact source time (`work/extra_cuts.json`, read by `edl.py`). Whisper does not write "mm" down, so they were found by sound: low-frequency-only stretches in the gaps between words.
+- Three original background tracks (`sfx/make_music.py`), because free-music sites are blocked from the container.
+- Checks: 16 stills, 0 silences of 0.25 s or more, 3 flags (two quoted "Okay", one "yeah" in an approved line), 0.90 word match, -13.1 LUFS, peaks -5.5 dB.
+
+## School vlog (voiceover video 3, 2026-12-03), version 1
+- First video with real Remotion motion graphics: nine scenes (title, quote, "imagination is free", grade steps, salary bars, chips, names, split, ending) rendered with his words and used as full-screen shots. A scene carries its own text, so captions are switched off on it (`nocap` in `vlog_shots.py`).
+- Students are minors: `face_blur.py` mode `main` blurs every face except the biggest track (Anthony); the whole track stays clear for its whole life. Sunglasses detection did not work on dark skin tones, so do not use it.
+- Sounds vary by moment (`SFX_STYLE = "varied"` in `vlog_mix.py`): air whoosh on a scene, camera shutter on a change of kind, sharp snap with a flash, soft swipe on clip to clip, a warm tick when the ending lands.
+- 12 minutes of voice cut to 2:56 at 1.2 times speed. 0 fillers, 0.95 word match, -13.2 LUFS, peak -3.5 dB.
+- Lesson for next time: a clip or scene shorter than its shot goes black. Check `ss + shot length` against the file before rendering (scenes are now padded with a held last frame).
+
+## School vlog version 2 (2026-12-03), after his notes on v1
+- New skill `quality-loop` and `pipeline/17_quality_check.py`: nothing is sent until it prints ALL PASS. It caught the effects
+  13 dB under the voice (the reason he did not hear them) before he saw this draft.
+- The noise: the polish step's room bed, lifted about 20 dB by the voice finishing. Now: full RNNoise + tracking denoise, no bed,
+  and a soft pause expander in `bold_voice.py`. Pause floor -63.6 dBFS.
+- The story kept whole: 4:54 (his limit 5:00). Opens on a real photo of him with the students. 5 motion scenes in 71 shots.
+  His 3 collages split into 12 pictures and used where they fit (the two boys, the girls, the A1 student).
+- No face blurred. "Pornography" on screen, his word.
+
+## School vlog version 3 (2026-12-03), after his notes on v2
+- Voice cleaned with DeepFilterNet3 (`pipeline/04d_deepfilter.py`, a speech-cleaning AI model) instead of RNNoise. The short gaps
+  between words now sit 57 dB under his speech (v2: 39). Pause floor -86 dBFS (v2: -64). His voice itself is not changed.
+- Cuts found from the sound, not Whisper's word edges (`edl.py` quiet_edge): 0 clipped starts or ends (v2's cut had 11).
+- Speed per sentence from his pace (`pipeline/pace.py`): 1.2, 1.25 or 1.3, so the slow parts no longer drag.
+- "She" is shown as a girl: the girl raising her hand from his collage, then the real student at her desk.
+- `17_quality_check.py` now finds the three things he had to name on v2 by itself: noise inside the talk (1b), clipped edges
+  (10), uneven level (11) and slow sentences (12). Each limit was calibrated so v2 FAILS and v3 passes.
