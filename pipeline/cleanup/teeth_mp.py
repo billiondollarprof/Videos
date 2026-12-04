@@ -33,7 +33,7 @@ def teeth_mask_from_polygon(frame_bgr, poly):
     big = np.zeros(((y1 - y0) * S, (x1 - x0) * S), np.uint8)
     cv2.fillPoly(big, [np.round((poly - [x0, y0]) * S).astype(np.int32)], 255)
     inside = cv2.resize(big, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
-    inside = cv2.erode(inside, np.ones((3, 3), np.uint8))                      # a pixel in from the lips, so no lip colour is touched
+    inside = cv2.erode(inside, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))        # two pixels in from the lips, so no lip colour is touched
     roi = frame_bgr[y0:y1, x0:x1]
     lab = cv2.cvtColor(cv2.GaussianBlur(roi, (0, 0), 0.6), cv2.COLOR_BGR2LAB).astype(np.float32)
     L, a, b = lab[..., 0], lab[..., 1], lab[..., 2]
@@ -41,6 +41,20 @@ def teeth_mask_from_polygon(frame_bgr, poly):
     if ins.sum() < 40: return None
     Lthr = max(105.0, float(np.percentile(L[ins], 40)))
     m = ((L > Lthr) & (a < 143) & ins).astype(np.float32)                      # bright and not red (the gums and tongue are red)
+    # the LOWER teeth sit in the shadow of the lower lip: darker and yellower. In the lower part of the opening a looser rule is used (his note,
+    # 2026-12-04: the bottom of the teeth is still not clean), but still not red, so the tongue and gums are never touched.
+    yy = np.arange(y1 - y0, dtype=np.float32)[:, None] * np.ones((1, x1 - x0), np.float32)
+    ys_in = yy[ins]; ycut = float(np.percentile(ys_in, 48))
+    lowzone = (yy > ycut) & ins
+    Llow = max(82.0, float(np.percentile(L[ins], 22)))
+    m_low = (lowzone & (L > Llow) & (a < 146) & ((b - 128) > 3)).astype(np.uint8)
+    # the loose rule counts only where it GROWS OUT OF teeth already found by the strict rule (at most 9 pixels): a bright patch on the lower lip is not
+    # connected to any tooth, so it is never whitened (the blob he saw in the first seconds, 2026-12-04)
+    grown = (m > 0).astype(np.uint8)
+    for _ in range(9):
+        grown = cv2.dilate(grown, np.ones((3, 3), np.uint8)) & np.maximum(m_low, (m > 0).astype(np.uint8))
+    m = np.maximum(m, grown.astype(np.float32))
     m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
     full = np.zeros((h, w), np.float32); full[y0:y1, x0:x1] = m * inside
     return full

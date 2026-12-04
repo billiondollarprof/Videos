@@ -15,7 +15,8 @@ sys.path.insert(0, "scripts")
 import teeth_lib as T
 
 W, H, FPS = 1080, 1920, 30
-SRC = "raw/groove.mp4"
+import os
+SRC = os.environ.get("GROOVE_SRC", "raw/groove.mp4")
 ALPHA = np.load("work/alpha.npy", mmap_mode="r")           # (frames, 960, 540) uint8
 
 def smooth01(x, a, b):
@@ -26,7 +27,9 @@ def smooth01(x, a, b):
 # v2: the mask is found in a turned copy, then only the MASK is turned back; the colour change is applied on the original pixels; the mask is
 # smoothed over time; a lost mouth fades out instead of snapping.
 import teeth_mp as TM
-_state = {"mask": None, "miss": 99}
+# The whitening fades IN when a mouth is first found and fades OUT when it is lost (about 6 frames): it never pops on or off. A pop was the
+# "shake" he saw in the first seconds (2026-12-04): the mouth is lost for a few frames when his head turns, and the effect snapped back on.
+_state = {"mask": None, "miss": 99, "gain": 0.0}
 def teeth_weight(frame, i):
     cur = None
     poly = TM.mouth_polygon(frame, t_ms=i * 1000.0 / FPS)             # the inner-lip outline from MediaPipe's Face Landmarker (video mode: it tracks)
@@ -35,11 +38,13 @@ def teeth_weight(frame, i):
         if m is not None and m.sum() >= 40: cur = m
     prev = _state["mask"]
     if cur is None:
-        if prev is None or _state["miss"] >= 6: _state["mask"] = None; _state["miss"] = 99; return None
-        _state["miss"] += 1; _state["mask"] = prev * 0.6; return _state["mask"]                  # a short miss: fade, do not snap
+        _state["gain"] = max(0.0, _state["gain"] - 0.2)
+        if prev is None or _state["miss"] >= 8 or _state["gain"] <= 0.0: _state["mask"] = None; _state["miss"] = 99; return None
+        _state["miss"] += 1; _state["mask"] = prev * 0.85; return _state["mask"] * _state["gain"]       # a short miss: fade, do not snap
     _state["miss"] = 0
-    _state["mask"] = cur if prev is None else 0.6 * cur + 0.4 * prev                              # steady over time
-    return _state["mask"]
+    _state["gain"] = min(1.0, _state["gain"] + 0.17)                  # fade in over about 6 frames
+    _state["mask"] = cur if prev is None else 0.55 * cur + 0.45 * prev                              # steady over time
+    return _state["mask"] * _state["gain"]
 
 def whiten_teeth(frame, i=0):
     mk = teeth_weight(frame, i)
@@ -53,8 +58,8 @@ def whiten_teeth(frame, i=0):
     yellow = smooth01(b, 124, 131)
     wgt = cv2.GaussianBlur(m, (0, 0), 0.8) * (0.08 + 0.92 * yellow)
     t = (np.arange(y1 - y0, dtype=np.float32)[:, None] - (ys.min() - y0)) / max(ys.max() - ys.min(), 1)       # 0 at the top of the teeth, 1 at the bottom
-    lift = 0.26 + 0.20 * smooth01(t, 0.35, 0.95) * np.ones((1, x1 - x0), np.float32)                         # the lower teeth are lifted more (his note)
-    b2 = 128 + (b - 128) * 0.45; a2 = 128 + (a - 128) * 0.85
+    lift = 0.26 + 0.34 * smooth01(t, 0.25, 0.90) * np.ones((1, x1 - x0), np.float32)                         # the lower teeth are lifted more (his note)
+    b2 = 128 + (b - 128) * (0.45 - 0.12 * smooth01(t, 0.3, 0.9)); a2 = 128 + (a - 128) * 0.85
     L2 = L + (255 - L) * lift * 0.8
     out = lab.copy()
     out[..., 0] = L * (1 - wgt) + L2 * wgt; out[..., 1] = a * (1 - wgt) + a2 * wgt; out[..., 2] = b * (1 - wgt) + b2 * wgt
