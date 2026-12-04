@@ -4,6 +4,7 @@
 #          SOUND  1. pause floor: the voice between words is quiet (median under -60 dBFS)   (his note 2026-12-03: "background noise")
 #                 1b. noise INSIDE the talk: the short gaps between words sit at least 50 dB under the speech
 #                     (v2 was 39: his note on v2 "still background noises... not very clear")
+#                 13. the finishing never lifts the hiss band (5 to 12 kHz) more than 3 dB against his voice (v3: 18 dB)
 #                 2. no hum: no tone sticking out of the pauses' spectrum (40 to 400 Hz)
 #                 3. loudness -15 to -13 LUFS, true peak at or under -1.5 dB, measured on the delivered file
 #                 4. effects he can HEAR: every effect's peak sits within 12 dB of the voice around it   (his note 2026-12-03)
@@ -74,6 +75,20 @@ gap = (~sp_) & left & right
 rel = float(np.median(rf[gap]) - np.median(rf[sp_])) if gap.any() else -99.0
 report("1b noise inside the talk", rel <= -50, f"short gaps sit {-rel:.1f} dB under the speech (want at least 50)",
        "clean the raw voice with 04d_deepfilter.py (not RNNoise), never add a room bed, keep the pause expander")
+
+# ---------- 13. The finishing never lifts the hiss ----------
+# His note on v3 (2026-12-04): "background noise still... it made the sound even worse". The finishing compressors had
+# lifted the 5 to 12 kHz band 18 dB against his voice. Here: the gap between his voice band (300 Hz to 3 kHz) and the
+# hiss band during speech, in the cut voice and in the final voice. The final may lose at most 3 dB of that gap.
+def hiss_gap(x):
+    x = x[:48000 * 120]; N = 4096; f = np.fft.rfftfreq(N, 1 / 48000)
+    fr = np.array([np.abs(np.fft.rfft(x[i:i + N] * np.hanning(N))) ** 2 for i in range(0, len(x) - N, N // 2)])
+    lv = 10 * np.log10(fr.sum(1) + 1e-12); S = fr[lv > np.percentile(lv, 60)].mean(0)
+    band = lambda lo, hi: 10 * np.log10(S[(f > lo) & (f < hi)].mean())
+    return band(300, 3000) - band(5000, 12000)
+g_cut, g_fin = hiss_gap(ref), hiss_gap(fin)
+report("13 hiss not lifted", g_cut - g_fin <= 3, f"hiss band {g_fin:.1f} dB under the voice (cut voice {g_cut:.1f}; may lose at most 3)",
+       "gentler compression in bold_voice.py (slow attack), or a high shelf after it; never fast heavy compression")
 
 # ---------- 3. Loudness ----------
 e = subprocess.run(["ffmpeg", "-i", FINAL, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr

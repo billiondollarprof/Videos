@@ -490,3 +490,15 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | Speed: some sections are slower than others. Not one speed for all: 1.2 where he is normal, 1.3 where he is slow, so the pace feels even. The check must find slow sections itself. | `speed-change`, `17_quality_check.py` |
 | The quality check must be sophisticated enough to find these by itself (noise, clipped starts, uneven pace), without him naming the places. | `quality-loop` |
 | (agent, 2026-12-03) A check must be calibrated on the version he complained about: it must FAIL that one. The first "noise under speech" check scored v3 worse than v2 and was replaced. | `quality-loop` ("When a check is wrong") |
+
+## School vlog v3, his notes (2026-12-04)
+| Note | Now lives in |
+|---|---|
+| Background noise is STILL there, and the cleaning seems to have made the sound worse. Work on the sound first, one step at a time. Cause found: the fast compressors in `bold_voice.py` lifted the hiss band 18 dB against his voice. Now one slow compressor and a high shelf. | `bold_voice.py`, `17_quality_check.py` check 13, `sound-mix` |
+| Cut "telling them things" in the "advising kings and presidents" part. | project `keep.py` |
+| Cut the "it's for free" line there: it did not land (he meant imagination is free). | project `keep.py` |
+| Keep the example "advising people like President Trump", then go straight on. | project `keep.py` |
+| A caption was wrong at "organic nomenclature" ("understanding..."). Every caption word must be checked against what he said. | `transcript-captions`, `make_caps.py` |
+| Effects sounded like one whoosh only. Mix them by moment: a LOUD camera shutter he can hear, swipe, pop for things popping up, short ticks when several pictures show in a row, swoosh for something coming in, a short sound with every flash, a zoom sound where the picture zooms in. | `vlog_mix.py`, `sound-mix` |
+| The opening needs no flash: a more dramatic entry instead. | `voiceover-edit`, `vlog_shots.py` |
+| Open with a 1 to 2 s HOOK: a curious or controversial line he says later in the video, put at the very start, so people stay to understand it. | `voiceover-edit`, `short-cut`, `cut-plan` |

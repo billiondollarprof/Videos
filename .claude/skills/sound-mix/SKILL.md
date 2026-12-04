@@ -9,6 +9,10 @@ description: Clean the voice, place sound effects on visible actions, mix, set l
 `python3 ../../pipeline/04d_deepfilter.py voice48k_raw.wav face48k_df.wav` (a speech-cleaning AI model). He said twice that the
 RNNoise voice still had background noise; DeepFilterNet left the short gaps between words 57 dB under the speech (RNNoise: 39).
 Then cut, then `bold_voice.py` with QUIET=1. No room bed. Then the skill `quality-loop`.
+**Never fast heavy compression** (his note on v3, 2026-12-04: "it made the sound even worse"): two compressors with a 4 ms
+attack lifted the hiss (5 to 12 kHz) 18 dB against his voice. One slow compressor (20 ms attack, 2.5:1) and a -4 dB high
+shelf at 5 kHz keep it where the recording has it. Check 13 fails if the finishing lifts it more than 3 dB.
+When he says the sound is worse, send a 15 s before and after of the voice alone, same stretch, same loudness.
 
 ## Voice, the older chain (before the cut: `python3 ../../pipeline/04b_clean_voice.py raw/face.mov`)
 `ffmpeg -i <face video> -vn -ac 1 -ar 48000 voice48k_raw.wav`, then clean it with
