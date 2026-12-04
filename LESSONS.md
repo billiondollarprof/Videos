@@ -371,3 +371,13 @@ Measured, not watched whole: 94 s, 576 x 1024, 188 words a minute, 7 pauses over
 | **Show the thing he talks about:** the fonts as a card on a dark grid, an editing app inside a phone on a dark grid, a "reply to comment" sticker as the hook. The low caption stays on the whole time. | Cutaways keep the low caption; use a dark grid backdrop for explainer screens. |
 | **Transitions are short and bright** (an orange light swirl between the face and a cutaway). | Light flashes, short. |
 | **His sound advice:** a soft ping or pop as each word lands "makes it satisfying". | Anthony disliked a pop on captions (2026-11-26): none, unless he asks. |
+
+
+## Clean-up of a short talking clip ("Groove"), 2026-12-04
+
+| Note | Now lives in |
+|---|---|
+| Asked: whiter teeth (the lower ones especially), a cleaner ceiling and wall, the broken side of the wall at the socket fixed, less noise. No captions, nothing added. | `pipeline/cleanup/` |
+| The background clean-up made the video look WORSE ("maybe there is no need for the cleaning"). Smoothing and lightening the whole background looks processed. Keep fixes local (marks, the fitting) and leave the rest of the room as filmed. | `pipeline/cleanup/process.py` (the global step is off) |
+| The teeth looked like a shaking blob around the mouth. Use an open-source landmark model for the mouth opening, never resample the picture, smooth the mask over time, and check consecutive frames for a shake before sending. | `pipeline/cleanup/teeth_mp.py` |
+| He asked why we do not download an open-source tool for this instead of building it. Do that first: search for a proven open-source model, try it on his clip, then build only the glue. | `HANDOVER.md` section 2 |
