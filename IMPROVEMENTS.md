@@ -249,3 +249,11 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
 - "She" is shown as a girl: the girl raising her hand from his collage, then the real student at her desk.
 - `17_quality_check.py` now finds the three things he had to name on v2 by itself: noise inside the talk (1b), clipped edges
   (10), uneven level (11) and slow sentences (12). Each limit was calibrated so v2 FAILS and v3 passes.
+
+## School vlog version 4 (2026-12-04), after his notes on v3
+- The hiss: the finishing compressors had lifted it 18 dB. One slow compressor and a high shelf now keep it where the
+  recording has it (he: "the sound is better now"). Check 13 guards it.
+- A hook first: his own line "...an addiction that I could not live without", a breath, then a dramatic entry (riser, deep hit, pull-back, no flash).
+- Effects follow the picture: 11 different sounds, 19 loud shutters, none over a quarter of the cues (check 14).
+- "Advising" said once (the Trump take he liked). "Telling them things" and "it's for free" cut.
+- Caption fixes are now checked against what Whisper heard twice (check 15): caught "pressured"; "organic" restored.
