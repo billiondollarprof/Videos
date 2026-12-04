@@ -9,6 +9,10 @@ Platforms limit shorts to 3 minutes, and he wants the shorts to pull people to h
 channel. The full video goes on YouTube as it is. The short is the finished video **trimmed at a
 hook**, plus a 5 second end card. Nothing is re-rendered except the end card (about 50 seconds).
 
+## 0. The opening hook is a different thing
+The long video itself now OPENS on a 1 to 2.5 s line of his (skill `cut-plan`, 4c). This section is about where the
+short STOPS.
+
 ## 1. Pick the hook (the cut point)
 1. Transcribe the finished video with the medium model (`01b_transcribe_fillers.py`), print the
    sentences with times, and read from about 1:00 to 2:30.

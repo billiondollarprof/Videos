@@ -33,7 +33,20 @@ Nothing goes to him until this loop ends with ALL PASS and the stills have been 
 | Clipped edges (10) | no cut where the sound goes on across it (loud 30 ms outside AND the cut not in a dip under -50 dB) | v2: "the beginning of the sentence did not come out" |
 | Even level (11) | every 3 s window within 4 LU (loudness units) of the median | v2: "the sound is inconsistent" |
 | Even pace (12) | no sentence under 80 percent of the median pace unless it already plays at his top speed 1.3 (those are listed: listen) | v2: "some places need 1.3" |
+| Hiss not lifted (13) | the finishing loses at most 3 dB of the gap between his voice band and 5 to 12 kHz | v3: fast compressors lifted the hiss 18 dB; he said "the sound got worse" |
+| Effects mixed (14) | 6 or more kinds, none over 35 percent of cues, 3 or more shutters | v3: "only the whoosh... no shutter" |
+| Caption fixes (15) | no spelling fix that turns a word into another word Whisper heard twice | v3: "understanding" where he said "organic" |
 | Words | 0 fillers, match at least 0.88 | `12_check_final.py` |
+
+The word check compares with `work/script.txt`: `make_caps.py` rewrites it every time (an old one made a false filler).
+A "filler" proven to be a mishearing (the raw take checked with large-v3 on that bit) goes in `work/heard_ok.json` with
+its time and proof; nothing else is excused. Slow sentences found by check 12 are written to `work/pace_fix.json` and
+`edl.py` plays them at 1.3 on the next build.
+
+## A whole round, start to finish (school vlog v4, about 35 minutes)
+`edl.py`, `cut_voice.py`, `QUIET=1 bold_voice.py`, the 16 kHz copy, `01b_transcribe_fillers.py` (medium), `make_caps.py`,
+`vlog_render.py` (cached), `vlog_mix.py`, `17_quality_check.py --listen`. A caption or shot change alone: only make_caps,
+render, mix, check. A sound change alone: only bold_voice, mix, check.
 
 ## The sound chain that passes (voiceover videos, v3 of the school vlog)
 1. `python3 pipeline/04d_deepfilter.py raw.wav face48k_df.wav` (DeepFilterNet3, a speech-cleaning AI model; first time:

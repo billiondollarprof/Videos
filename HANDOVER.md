@@ -1,4 +1,4 @@
-# HANDOVER: read this before you say anything to Anthony (updated 2026-12-01)
+# HANDOVER: read this before you say anything to Anthony (updated 2026-12-04)
 
 You are taking over a video-editing job part way through. Anthony has already approved many decisions.
 **Do not start again, do not re-ask what is answered here, do not re-plan what is approved.**
@@ -20,6 +20,8 @@ Google Doc in his **Video Editing** folder, "HANDOVER - read first (video editin
 | **Hospital vlog (voiceover video 2)** | **Done. Version 3 (2:45) is the one he posted. Do NOT re-render it.** Version 4 (same, with the walking caption highlight) was only a test, never posted. His later notes were about the NEXT videos. Section 4. |
 | **Room replace (a clean cutout when he puts a studio picture behind him)** | **Next job, not started.** He will send a short clip under his new lights. Plan: `docs/ROOM-REPLACE-PLAN.md`. Use Opus for it (he switches with `/model`). Section 5. |
 | Caption ideas | A bank and a log: `docs/CAPTION-IDEAS.md`. Section 6. |
+| Business video 1 | Done: he uploaded it himself (2026-12-03). |
+| **School vlog (voiceover video 3)** | **Done (2026-12-04): version 4 (4:49), he said "everything is done".** Files in `projects/school_01` (not in git). What made it work: `IMPROVEMENTS.md` (school vlog v1 to v4). The recipe for the next voiceover vlog: skill `voiceover-edit`, then `quality-loop` until ALL PASS. |
 
 Still open for him (remind him, once, kindly): **the Drive folders he shared "anyone with the link" for us are still to be set
 back to private.** A question to him that was never answered: the client's web app (built with Next.js) triggers a "known

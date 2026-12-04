@@ -517,3 +517,4 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | (2026-12-04, on v3b) The sound is better now (gentle finishing). | `bold_voice.py` |
 | "Advising" must be said once only in that part: keep the take "advising people like President Trump" (it came out better), cut the other "advising kings/presidents". Never keep two takes of one word close together. | project `keep.py`, `cut-plan` |
 | (2026-12-04) He said "feel pressured to abandon their dreams" (Whisper heard prejudged/prejudiced). When a word is unsure, ask him: he knows. | `make_caps.py` |
+| (2026-12-04) School vlog v4 approved: "everything is done". The recipe that got there: DeepFilterNet voice, gentle finishing, cuts from the sound, speed per sentence, a hook he picks, effects by moment, `quality-loop` until ALL PASS. | `voiceover-edit`, `quality-loop`, `IMPROVEMENTS.md` |

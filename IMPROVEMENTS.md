@@ -257,3 +257,6 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
 - Effects follow the picture: 11 different sounds, 19 loud shutters, none over a quarter of the cues (check 14).
 - "Advising" said once (the Trump take he liked). "Telling them things" and "it's for free" cut.
 - Caption fixes are now checked against what Whisper heard twice (check 15): caught "pressured"; "organic" restored.
+- Approved by him as done (2026-12-04). Start the next voiceover vlog from this version: `vlog_shots.py`, `edl.py`,
+  `cut_voice.py` and `make_caps.py` of `projects/school_01` are the templates (copy them; they are not in git, so the
+  skill `voiceover-edit` describes each part).

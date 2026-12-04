@@ -130,3 +130,8 @@ and a change redraws only the pieces it touches (a caption fix took 20 seconds, 
   sound doing everything.
 - **A word he says twice close together is said once.** Keep the take he likes (school vlog: "advising people like
   President Trump"), cut the other.
+
+## Start the next one from the approved school vlog (2026-12-04)
+Copy `pipeline/templates/voiceover_vlog/` (edit list, voice cut, captions) into the project's `scripts/`; read its README.
+Clean the voice with `04d_deepfilter.py`, finish it with `QUIET=1 bold_voice.py`, mix with `SFX_STYLE = "mixed"`, and go
+round `quality-loop` until ALL PASS before he sees anything.

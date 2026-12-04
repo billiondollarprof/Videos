@@ -53,6 +53,11 @@ Viewers leave in the first seconds, and he often restarts there.
 - Two kept stretches that touch are one stretch: never cut between two kept words.
 - `17_quality_check.py` check 10 must show 0 clipped edges.
 
+## 4c. The hook (his note on the school vlog v3, 2026-12-04)
+List 3 or 4 lines of his, 1 to 2.5 s each, that make a stranger curious (a confession, a provocation, a mystery), with
+their exact words and length, the strongest first. He picks. In `keep.py`: `HOOK=(first word, last word)`, `HOOK_GAP=0.5`.
+School vlog: he picked "...an addiction that I could not live without." over "Because your mind is small."
+
 ## 5. The list for Anthony
 Send a numbered list: time, the exact words, grouped (opening, sentences, fillers).
 Give the length it comes to at his speed (`project.json` `speed`, 1.1 now). He can say
