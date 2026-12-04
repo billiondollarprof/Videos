@@ -39,6 +39,7 @@ security problem" warning on build; we did not upgrade it because that changes h
   about 10 MB). A phone copy (`-crf 24`) of about 55 MB goes in the chat; the render itself is about 170 MB.
 - Never change his face, body or voice. A person is blurred only if they look at the camera, and the blur is soft.
 - **Look for a proven open-source tool first** (his note, 2026-12-04), try it on his clip, then build only the glue. Used so far: Robust Video Matting, RNNoise, MediaPipe Face Landmarker (teeth), Whisper, Remotion. Clean-up of a short clip: `pipeline/cleanup/README.md`.
+- A speech cleaner (DeepFilterNet) CUTS sung and hummed notes: after it, run `pipeline/cleanup/restore_tails.py` and check the long notes by level.
 - A global "clean" of a background looks processed: do local fixes only, and show him a still first.
 
 ## 3. Life video 1

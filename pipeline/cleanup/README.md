@@ -23,3 +23,13 @@ What the first attempt got wrong, and the rule it gave (also in `LESSONS.md`):
   length does not change. Find the jump as the biggest frame-to-frame change (`mean |frame - previous|`, here 39.6 against a median of 4.9). Afterwards the change per frame was
   8 to 15 for 10 frames, with no spike. Run it BEFORE `process.py` (set `GROOVE_SRC`).
 - **Lower teeth:** a looser rule in the lower half of the lip opening (still not red, so the tongue and gums are untouched) and a stronger lift there. No flat painting, so the gaps between teeth stay.
+
+## Version 4 fixes (2026-12-04)
+- **A speech cleaner cuts SUNG notes.** DeepFilterNet3 removed held notes by up to 60 dB (his voice stopped while his mouth was open). `restore_tails.py raw.wav deepfilter.wav rnnoise.wav out.wav`
+  blends the RNNoise-cleaned copy back wherever the raw sound has a voice and DeepFilterNet removed most of it (100 ms either side). Result: the sung notes are within about 1 dB of the
+  raw, the room stays about 59 dB under the voice. For a sung or hummed video ALWAYS run this after DeepFilterNet and check the long notes by level. Level and peaks are measured on the
+  delivered file in a loop (the first limiter changes the loudness, so the gain is found by measuring, not by arithmetic).
+- **A pop in the teeth whitening** (the "shake" in the first seconds): the mouth is lost for a few frames when his head turns and the effect snapped back on. It now fades in over about 6
+  frames and out over about 5. The loose rule for the lower teeth only counts where it grows out of teeth the strict rule already found (a bright patch on the lower lip is never whitened).
+  Biggest frame-to-frame change of the effect: 5562 px before, 2177 after.
+- **An ending**: end the file one second after the last word's decay (here 42.4 s) with a 150 ms audio fade.

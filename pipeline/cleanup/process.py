@@ -27,7 +27,9 @@ def smooth01(x, a, b):
 # v2: the mask is found in a turned copy, then only the MASK is turned back; the colour change is applied on the original pixels; the mask is
 # smoothed over time; a lost mouth fades out instead of snapping.
 import teeth_mp as TM
-_state = {"mask": None, "miss": 99}
+# The whitening fades IN when a mouth is first found and fades OUT when it is lost (about 6 frames): it never pops on or off. A pop was the
+# "shake" he saw in the first seconds (2026-12-04): the mouth is lost for a few frames when his head turns, and the effect snapped back on.
+_state = {"mask": None, "miss": 99, "gain": 0.0}
 def teeth_weight(frame, i):
     cur = None
     poly = TM.mouth_polygon(frame, t_ms=i * 1000.0 / FPS)             # the inner-lip outline from MediaPipe's Face Landmarker (video mode: it tracks)
@@ -36,11 +38,13 @@ def teeth_weight(frame, i):
         if m is not None and m.sum() >= 40: cur = m
     prev = _state["mask"]
     if cur is None:
-        if prev is None or _state["miss"] >= 6: _state["mask"] = None; _state["miss"] = 99; return None
-        _state["miss"] += 1; _state["mask"] = prev * 0.6; return _state["mask"]                  # a short miss: fade, do not snap
+        _state["gain"] = max(0.0, _state["gain"] - 0.2)
+        if prev is None or _state["miss"] >= 8 or _state["gain"] <= 0.0: _state["mask"] = None; _state["miss"] = 99; return None
+        _state["miss"] += 1; _state["mask"] = prev * 0.85; return _state["mask"] * _state["gain"]       # a short miss: fade, do not snap
     _state["miss"] = 0
-    _state["mask"] = cur if prev is None else 0.6 * cur + 0.4 * prev                              # steady over time
-    return _state["mask"]
+    _state["gain"] = min(1.0, _state["gain"] + 0.17)                  # fade in over about 6 frames
+    _state["mask"] = cur if prev is None else 0.55 * cur + 0.45 * prev                              # steady over time
+    return _state["mask"] * _state["gain"]
 
 def whiten_teeth(frame, i=0):
     mk = teeth_weight(frame, i)

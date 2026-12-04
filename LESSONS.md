@@ -526,3 +526,13 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | Version 2 looks okay. Still background noise: remove it entirely if possible without it sounding awkward; look for a better open-source noise remover. | `pipeline/04d_deepfilter.py` (already in the repo from the school vlog), `pipeline/cleanup/README.md` |
 | A cut he made before "Thank you, Jesus" shows: make it flow as if there was no cut. | `pipeline/cleanup/morph_cut.py` |
 | The bottom of the teeth is manageable but not clean: make it cleaner without a blob, a shadow or anything fake. The landmark method he liked stays. | `pipeline/cleanup/teeth_mp.py` (lower-teeth rule) |
+
+
+## Clean-up of a short talking clip ("Groove"), notes on version 3 (2026-12-04)
+
+| Note | Now lives in |
+|---|---|
+| In the first 5 to 10 seconds the teeth around the mouth look like a little blob or a shake. Check it. | `pipeline/cleanup/process.py` (fade in and out), `teeth_mp.py` (loose rule only grows out of teeth) |
+| The noise remover cut his SINGING off at the ends of notes while his mouth was still open ("my life, beautiful sea"). Keep the singing; every other thing stays the same. | `pipeline/cleanup/restore_tails.py` |
+| Cut the ending one second after "Thank you, Jesus". Do not leave it hanging. | `pipeline/cleanup/README.md` |
+| A rule for the future: a speech-cleaning model treats singing, humming and laughing as noise. Check long notes by level before sending, not only the room noise. | `HANDOVER.md` |
