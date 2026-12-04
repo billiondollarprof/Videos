@@ -15,7 +15,8 @@ sys.path.insert(0, "scripts")
 import teeth_lib as T
 
 W, H, FPS = 1080, 1920, 30
-SRC = "raw/groove.mp4"
+import os
+SRC = os.environ.get("GROOVE_SRC", "raw/groove.mp4")
 ALPHA = np.load("work/alpha.npy", mmap_mode="r")           # (frames, 960, 540) uint8
 
 def smooth01(x, a, b):
@@ -53,8 +54,8 @@ def whiten_teeth(frame, i=0):
     yellow = smooth01(b, 124, 131)
     wgt = cv2.GaussianBlur(m, (0, 0), 0.8) * (0.08 + 0.92 * yellow)
     t = (np.arange(y1 - y0, dtype=np.float32)[:, None] - (ys.min() - y0)) / max(ys.max() - ys.min(), 1)       # 0 at the top of the teeth, 1 at the bottom
-    lift = 0.26 + 0.20 * smooth01(t, 0.35, 0.95) * np.ones((1, x1 - x0), np.float32)                         # the lower teeth are lifted more (his note)
-    b2 = 128 + (b - 128) * 0.45; a2 = 128 + (a - 128) * 0.85
+    lift = 0.26 + 0.34 * smooth01(t, 0.25, 0.90) * np.ones((1, x1 - x0), np.float32)                         # the lower teeth are lifted more (his note)
+    b2 = 128 + (b - 128) * (0.45 - 0.12 * smooth01(t, 0.3, 0.9)); a2 = 128 + (a - 128) * 0.85
     L2 = L + (255 - L) * lift * 0.8
     out = lab.copy()
     out[..., 0] = L * (1 - wgt) + L2 * wgt; out[..., 1] = a * (1 - wgt) + a2 * wgt; out[..., 2] = b * (1 - wgt) + b2 * wgt

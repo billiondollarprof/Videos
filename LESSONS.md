@@ -517,3 +517,12 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | (2026-12-04, on v3b) The sound is better now (gentle finishing). | `bold_voice.py` |
 | "Advising" must be said once only in that part: keep the take "advising people like President Trump" (it came out better), cut the other "advising kings/presidents". Never keep two takes of one word close together. | project `keep.py`, `cut-plan` |
 | (2026-12-04) He said "feel pressured to abandon their dreams" (Whisper heard prejudged/prejudiced). When a word is unsure, ask him: he knows. | `make_caps.py` |
+
+
+## Clean-up of a short talking clip ("Groove"), notes on version 2 (2026-12-04)
+
+| Note | Now lives in |
+|---|---|
+| Version 2 looks okay. Still background noise: remove it entirely if possible without it sounding awkward; look for a better open-source noise remover. | `pipeline/04d_deepfilter.py` (already in the repo from the school vlog), `pipeline/cleanup/README.md` |
+| A cut he made before "Thank you, Jesus" shows: make it flow as if there was no cut. | `pipeline/cleanup/morph_cut.py` |
+| The bottom of the teeth is manageable but not clean: make it cleaner without a blob, a shadow or anything fake. The landmark method he liked stays. | `pipeline/cleanup/teeth_mp.py` (lower-teeth rule) |

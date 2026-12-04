@@ -41,6 +41,15 @@ def teeth_mask_from_polygon(frame_bgr, poly):
     if ins.sum() < 40: return None
     Lthr = max(105.0, float(np.percentile(L[ins], 40)))
     m = ((L > Lthr) & (a < 143) & ins).astype(np.float32)                      # bright and not red (the gums and tongue are red)
+    # the LOWER teeth sit in the shadow of the lower lip: darker and yellower. In the lower part of the opening a looser rule is used (his note,
+    # 2026-12-04: the bottom of the teeth is still not clean), but still not red, so the tongue and gums are never touched.
+    yy = np.arange(y1 - y0, dtype=np.float32)[:, None] * np.ones((1, x1 - x0), np.float32)
+    ys_in = yy[ins]; ycut = float(np.percentile(ys_in, 48))
+    lowzone = (yy > ycut) & ins
+    Llow = max(82.0, float(np.percentile(L[ins], 22)))
+    m_low = (lowzone & (L > Llow) & (a < 146) & ((b - 128) > 3)).astype(np.float32)
+    m = np.maximum(m, m_low)
     m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8))
     full = np.zeros((h, w), np.float32); full[y0:y1, x0:x1] = m * inside
     return full
