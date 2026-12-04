@@ -175,6 +175,7 @@ for c in caps:
 if cur: sents.append(cur)
 rates = [(s_[0]["s"], sum(syl(c["w"]) for c in s_) / max(sum(c["e"] - c["s"] for c in s_), 0.3), " ".join(c["w"] for c in s_[:6])) for s_ in sents if len(s_) >= 5]
 src_of = {s_[0]["s"]: [c.get("i") for c in s_ if c.get("i") is not None] for s_ in sents}
+mid_of = {s_[0]["s"]: s_[len(s_) // 2]["s"] for s_ in sents}      # the speed is read at the MIDDLE of a sentence (its first caption word can sit in the piece before)
 medr = float(np.median([r for _, r, _ in rates]))
 # the speed each sentence plays at (from the edit list): his ceiling is 1.3 (his note on v2: "some places need 1.3").
 # A sentence at 1.3 that still reads slow is an emphatic line (a punchline, the last line): listed for the listening pass,
@@ -184,7 +185,7 @@ def speed_at_t(t):
     for it in E12["items"]:
         if it.get("type") == "room" and it["t0"] <= t + 0.3 < it["t1"]: return it["speed"]
     return None
-slow = [(t, r, w, speed_at_t(t)) for t, r, w in rates if r < 0.8 * medr]
+slow = [(t, r, w, speed_at_t(mid_of.get(t, t))) for t, r, w in rates if r < 0.8 * medr]
 fail = [f"{t:.0f}s '{w}' ({r / medr:.0%} at {sp})" for t, r, w, sp in slow if sp is None or sp < TOP - 1e-6]
 top = [f"{t:.0f}s '{w}' ({r / medr:.0%})" for t, r, w, sp in slow if sp is not None and sp >= TOP - 1e-6]
 # the loop: write the slow sentences' source word numbers, one step faster, for edl.py to read on the next build
@@ -208,8 +209,18 @@ if "--listen" in sys.argv:
     out = subprocess.run([sys.executable, os.path.join(HERE, "12_check_final.py"), FINAL, "work/script.txt"], capture_output=True, text=True,
                          env={**os.environ, "HF_HUB_DISABLE_XET": "1"}).stdout
     tics = int(out.split(" filler")[0].split()[-1]) if " filler" in out else -1
+    # a flagged "filler" that is PROVEN to be Whisper mishearing a kept word (the raw sound checked, with the large model)
+    # is listed in work/heard_ok.json as {"t": seconds, "heard": "yeah", "is": "Today", "proof": "..."}; nothing else is excused.
+    # (school vlog v4: "Today I went back" heard as "So yeah, I went back"; the recording is silent until "Today")
+    ok_ = json.load(open("work/heard_ok.json")) if os.path.exists("work/heard_ok.json") else []
+    import re as _re
+    for l in out.splitlines():
+        mt = _re.match(r"\s*([0-9.]+)s tic\s.*\[(.*?)\]", l)
+        if mt and any(abs(float(mt.group(1)) - h["t"]) < 1.0 and h["heard"].lower() in mt.group(2).lower() for h in ok_): tics -= 1
     match = float(out.split("kept words:")[1].split()[0]) if "kept words:" in out else 0
-    report("9 words", tics == 0 and match >= 0.88, f"{tics} fillers, match {match:.2f}", "cut the listed tics by time")
+    where = [l.strip() for l in out.splitlines() if l.strip()[:1].isdigit() or "tic" in l.lower() or "filler" in l.lower()][:8]
+    report("9 words", tics == 0 and match >= 0.88, f"{tics} fillers, match {match:.2f}" + ("" if tics == 0 else ": " + " | ".join(where)),
+           "cut the listed tics by time")
 
 print("\nALL PASS" if all(res) else f"\n{res.count(False)} FAIL: fix, rebuild, run again (do not send)")
 sys.exit(0 if all(res) else 1)
