@@ -18,8 +18,21 @@ DEVICE = ("phone", "phonevid", "tv", "screen", "wide")
 
 # --- 1. Cues: (time, file, gain in dB) ---
 STYLE = getattr(m, "SFX_STYLE", "soft")             # "snap": business video 1 (his note 2026-12-02: no flash, the references' short snap)
-cues = [] if STYLE in ("snap", "shutter", "varied", "mixed") else [(0.10, S + "camera-shutter.wav", -17)]
+cues = [] if STYLE in ("snap", "shutter", "varied", "mixed", "calm") else [(0.10, S + "camera-shutter.wav", -17)]
 for i, sh in enumerate(SH):
+    if STYLE == "calm":
+        # Thanksgiving v2 (his note 2026-12-08: "too many sounds... a pew pew sound is a distraction. Only leave the one that
+        # transitions to images and the sound when you are showing motion graphics"). TWO sounds only, nothing else:
+        #   a picture or an app screen comes in -> the camera shutter, soft (-9)
+        #   a motion graphic comes in            -> the long air whoosh (-9)
+        # No hook hit, no riser, no zoom sound, no pops, no snaps, no hits on caption words, nothing on face shots.
+        mo_ = lambda x: x["kind"] == "clip" and x.get("file", "").startswith("motion/")
+        face_ = lambda x: x["kind"] == "clip" and "face_cut" in x.get("file", "")
+        if i == 0 or face_(sh): continue
+        if mo_(sh): cues.append((sh["t0"] + 0.02, S + "whoosh-air.wav", -9))
+        elif not face_(SH[i - 1]) and not mo_(SH[i - 1]) and SH[i - 1]["kind"] == sh["kind"]: continue   # a second picture in a row: no sound
+        else: cues.append((sh["t0"], S + "camera-shutter.wav", -9))
+        continue
     if STYLE == "mixed":
         # school vlog v4 (his note 2026-12-04: "the sound is mostly one sound effect, only the whoosh... I want the shutter
         # loud... different areas need different effects"). The sound follows what the PICTURE does:
@@ -82,7 +95,7 @@ for i, sh in enumerate(SH):
     if sh.get("flash") and i: cues.append((sh["t0"] + 0.05, S + "camera-shutter.wav", -19))
     for _, ti, tap in sh.get("screens", []):
         if tap: cues.append((ti - 0.30, S + "tap-soft.wav", -14))
-if STYLE not in ("snap", "shutter", "varied", "mixed"): cues += [(SH[-1]["t0"] + 0.6, S + "tick-warm.wav", -15)]
+if STYLE not in ("snap", "shutter", "varied", "mixed", "calm"): cues += [(SH[-1]["t0"] + 0.6, S + "tick-warm.wav", -15)]
 
 if STYLE == "mixed":                                  # the deep hit on each line that lands (the big caption words)
     for ci in getattr(m, "CAPTION_KEYS", {}): cues.append((m.CAPS[ci]["s"] - 0.02, S + "hit-soft.wav", -8))

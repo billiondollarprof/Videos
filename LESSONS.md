@@ -549,6 +549,6 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 |---|---|
 | Remove the sound cleaning: "the original sound was better". Leave his recorded sound as it is (only the cut and the loudness). | `vertical-edit`, `sound-mix`, project `cut_voice.py` |
 | Too many sounds; a "pew pew" one is a distraction. Keep ONLY the sound when a picture comes in and the sound when a motion graphic comes in. | `vlog_mix.py` (`SFX_STYLE = "calm"`), `sound-mix` |
-| The hospital platform (Rhema) must be shown clicked through for real: an agent did it before for a Rhema video. Check the repositories and record it. No client name on screen. | `vertical-edit` (app click-throughs) |
+| The hospital platform must be shown clicked through for real: an agent did it before for a video about it. Check the repositories and record it. No client name on screen. | `vertical-edit` (app click-throughs) |
 | The cutting felt like chaos or noise, maybe rushed or cutting words. A calm, reflective video is not rushed: cut only mistakes and long silences, keep his natural pace and breaths, normal speed. | `cut-plan`, `speed-change`, project `edl.py` |
 | Motion graphics should draw real objects (a phone in SVG, a house), not only text boxes. | `MotionRoot.tsx`, `vertical-edit` |

@@ -35,6 +35,16 @@ res = []
 def report(name, ok, detail, fix=""):
     res.append(ok); print(f"[{'PASS' if ok else 'FAIL'}] {name}: {detail}" + ("" if ok or not fix else f"\n        fix: {fix}"))
 
+# Thanksgiving v2 (his note 2026-12-08: "the original sound was better", "not rushed", "too many sounds"): a project can say
+# in work/keep.py VOICE_AS_RECORDED=True (no cleaning: checks 1, 1b and 13 only report) and PACE=False (his natural speed:
+# check 12 only reports, and writes no pace_fix). SFX_STYLE "calm" in vlog_shots.py: check 14 wants the two sounds only.
+_K = {}
+if os.path.exists("work/keep.py"): exec(open("work/keep.py").read(), _K)
+RAW = bool(_K.get("VOICE_AS_RECORDED")); CALM_PACE = _K.get("PACE", True) is False
+CALM_SFX = os.path.exists("vlog_shots.py") and 'SFX_STYLE = "calm"' in open("vlog_shots.py").read()
+def report_raw(name, ok, detail, fix=""):
+    report(name, ok or RAW, detail + (" (his recorded sound, not cleaned: report only)" if RAW and not ok else ""), fix)
+
 def load(fn, sr=48000):
     b = subprocess.run(["ffmpeg", "-v", "error", "-i", fn, "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True).stdout
     return np.frombuffer(b, np.float32)
@@ -56,7 +66,7 @@ while i < len(q):                                     # pauses: 120 ms or more o
 rf = levels(fin)
 pv = np.concatenate([rf[a:b] for a, b in spans if b < len(rf)]) if spans else np.array([-120.0])
 med = float(np.median(pv))
-report("1 pause floor", med <= -60, f"median {med:.1f} dBFS in {len(spans)} pauses (limit -60)",
+report_raw("1 pause floor", med <= -60, f"median {med:.1f} dBFS in {len(spans)} pauses (limit -60)",
        "clean harder before the cut (arnndn mix 1.0 + afftdn), never add a room bed, keep the pause expander in bold_voice.py")
 seg = np.concatenate([fin[a * 480:b * 480] for a, b in spans if b * 480 < len(fin)])[: 48000 * 20]
 if len(seg) > 4800:
@@ -75,7 +85,7 @@ left = np.convolve(sp_, np.r_[np.zeros(K), np.ones(K)], "same") > 0    # speech 
 right = np.convolve(sp_, np.r_[np.ones(K), np.zeros(K)], "same") > 0   # and in the 0.25 s after
 gap = (~sp_) & left & right
 rel = float(np.median(rf[gap]) - np.median(rf[sp_])) if gap.any() else -99.0
-report("1b noise inside the talk", rel <= -50, f"short gaps sit {-rel:.1f} dB under the speech (want at least 50)",
+report_raw("1b noise inside the talk", rel <= -50, f"short gaps sit {-rel:.1f} dB under the speech (want at least 50)",
        "clean the raw voice with 04d_deepfilter.py (not RNNoise), never add a room bed, keep the pause expander")
 
 # ---------- 13. The finishing never lifts the hiss ----------
@@ -89,7 +99,7 @@ def hiss_gap(x):
     band = lambda lo, hi: 10 * np.log10(S[(f > lo) & (f < hi)].mean())
     return band(300, 3000) - band(5000, 12000)
 g_cut, g_fin = hiss_gap(ref), hiss_gap(fin)
-report("13 hiss not lifted", g_cut - g_fin <= 3, f"hiss band {g_fin:.1f} dB under the voice (cut voice {g_cut:.1f}; may lose at most 3)",
+report_raw("13 hiss not lifted", g_cut - g_fin <= 3, f"hiss band {g_fin:.1f} dB under the voice (cut voice {g_cut:.1f}; may lose at most 3)",
        "gentler compression in bold_voice.py (slow attack), or a high shelf after it; never fast heavy compression")
 
 # ---------- 3. Loudness ----------
@@ -114,6 +124,7 @@ report("4 effects audible", len(cues) > 0 and not quiet, f"{len(cues)} effects, 
 from collections import Counter
 cnt = Counter(c["file"] for c in cues); top_f, top_n = cnt.most_common(1)[0] if cnt else ("none", 0)
 ok14 = len(cnt) >= 6 and top_n <= 0.35 * max(len(cues), 1) and cnt.get("camera-shutter.wav", 0) >= 3
+if CALM_SFX: ok14 = bool(cues) and set(cnt) <= {"camera-shutter.wav", "whoosh-air.wav"}   # calm: pictures and motion graphics only
 report("14 effects mixed", ok14, f"{len(cnt)} different sounds; most used {top_f} {top_n} of {len(cues)}; shutters {cnt.get('camera-shutter.wav', 0)}"
        " (want 6 or more kinds, none over 35 percent, 3 or more shutters)", "vlog_mix.py style 'mixed': the sound follows what the picture does")
 
@@ -199,6 +210,7 @@ fail = [f"{t:.0f}s '{w}' ({r / medr:.0%} at {sp})" for t, r, w, sp in slow if sp
 top = [f"{t:.0f}s '{w}' ({r / medr:.0%})" for t, r, w, sp in slow if sp is not None and sp >= TOP - 1e-6]
 # the loop: write the slow sentences' source word numbers, one step faster, for edl.py to read on the next build
 # (Whisper times a word differently on the raw take and on the cut, so the raw-take rule in edl.py can miss one)
+if CALM_PACE: fail, top = [], []                    # his natural speed: report only
 if fail:
     pf = json.load(open("work/pace_fix.json")) if os.path.exists("work/pace_fix.json") else {}
     for t, r, w, sp in slow:
