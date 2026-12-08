@@ -236,7 +236,7 @@ if "--listen" in sys.argv:
     ok_ = json.load(open("work/heard_ok.json")) if os.path.exists("work/heard_ok.json") else []
     import re as _re
     for l in out.splitlines():
-        mt = _re.match(r"\s*([0-9.]+)s tic\s.*\[(.*?)\]", l)
+        mt = _re.match(r"\s*([0-9.]+)s (?:tic|sound)\s.*\[(.*?)\]", l)   # v2: also a kept "sound" word he wrote in his own transcript ("Ah, man")
         if mt and any(abs(float(mt.group(1)) - h["t"]) < 1.0 and h["heard"].lower() in mt.group(2).lower() for h in ok_): tics -= 1
     match = float(out.split("kept words:")[1].split()[0]) if "kept words:" in out else 0
     where = [l.strip() for l in out.splitlines() if l.strip()[:1].isdigit() or "tic" in l.lower() or "filler" in l.lower()][:8]
