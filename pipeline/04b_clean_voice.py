@@ -21,7 +21,17 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MODEL = os.path.join(HERE, "..", "models", "sh.rnnn")
 if not os.path.exists(MODEL):
     sys.exit("STOP: models/sh.rnnn is missing. Run: bash pipeline/setup.sh")
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", SRC, "-vn", "-ac", "1", "-ar", "48000", "face48k_raw.wav"], check=True)
+# 1. Take the sound out WITHOUT clipping (Thanksgiving v2, 2026-12-08: he heard "background noise"; the cause was ours).
+#    A phone's AAC sound can hold peaks far above full scale (his Thanksgiving file: up to +14 dB, 5 percent of samples).
+#    Written straight to 16-bit WAV they are cut flat: a crackle on every loud word. So: find the true peak in float,
+#    lower the whole file to -1 dB peak (a level change only, never his tone), write 24-bit.
+_pk = subprocess.run(["ffmpeg", "-v", "info", "-i", SRC, "-vn", "-ac", "1", "-af", "astats=measure_overall=Peak_level:measure_perchannel=0", "-f", "null", "-"],
+                     capture_output=True, text=True).stderr
+import re as _re
+_peak = float(_re.findall(r"Peak level dB:\s*(-?[0-9.]+)", _pk)[-1])
+_gain = min(0.0, -1.0 - _peak)
+print(f"source peak {_peak:+.1f} dB; extracted at {_gain:+.1f} dB so nothing clips")
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", SRC, "-vn", "-ac", "1", "-ar", "48000", "-af", f"volume={_gain:.2f}dB", "-c:a", "pcm_s24le", "face48k_raw.wav"], check=True)
 if BOOSTED: subprocess.run([sys.executable, os.path.join(HERE, "04a_fix_boosted_start.py"), "pre", str(BOOSTED)], check=True)
 chain = (f"highpass=f=80,arnndn=m={MODEL}:mix=0.9,afftdn=nr=8:nf=-45,"
          "equalizer=f=200:t=q:w=1:g=-2,equalizer=f=3500:t=q:w=1.5:g=2.5,"

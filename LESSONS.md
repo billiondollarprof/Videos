@@ -553,3 +553,9 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | The cutting felt like chaos or noise, maybe rushed or cutting words. A calm, reflective video is not rushed: cut only mistakes and long silences, keep his natural pace and breaths, normal speed. | `cut-plan`, `speed-change`, project `edl.py` |
 | Motion graphics should draw real objects (a phone in SVG, a house), not only text boxes. | `MotionRoot.tsx`, `vertical-edit` |
 | (v2, found by me) Demo data in an app can hold names that look like real staff: read every name on screen and swap them for plainly made-up ones before recording. | `pipeline/app_clickthrough/README.md` |
+
+## Thanksgiving, his notes on version 2 (2026-12-08)
+| Note | Now lives in |
+|---|---|
+| The first "forget" did not come out whole. Cause: a cut by exact time sat on its soft "f" (and the word removed was "just", misheard as "best"; the join read "we don't get"). Before cutting a word that runs into the next one, let large-v3 AND medium read the join AND the uncut original: if the uncut original is a clean sentence, do not cut. A soft first sound (f, s, h, th) shows in the high band only, not in the loudness. | `cut-plan` 4b |
+| He still hears "background noise" and blames the mic. Found: the cause was OURS. His file peaks at +14 dB above full scale (AAC can hold that); taking the sound out to 16-bit cut 5 percent of the samples flat, a crackle on every loud word. Now the sound is lowered to -1 dB peak before it is written (24-bit). Level only, his voice unchanged. A before/after was sent. | `04b_clean_voice.py`, `sound-mix` FIRST |

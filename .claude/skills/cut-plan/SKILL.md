@@ -57,6 +57,10 @@ Viewers leave in the first seconds, and he often restarts there.
   instead: `CUTS=[(s, e), ...]` in `work/keep.py`. Find s and e from the loudness every 10 ms (each syllable is a burst), then
   PROVE the cut: join the candidate pieces in numpy and let large-v3 AND medium read them (try 2 or 3 candidates at once).
   Medium and large-v3 word times on a clip can both be 0.2 to 0.4 s off; the loudness is the truth.
+- **Prove a time cut against the uncut original too** (Thanksgiving v2, 2026-12-08: "the first 'forget' didn't come out").
+  Let both models read the joined pieces AND the same stretch uncut. If the uncut stretch is already a clean sentence, the
+  "word" may be a mishearing ("best" was really "just"): do not cut. A soft first sound (f, s, h, th) shows only in the high
+  band (above about 3 kHz), not in the loudness, so look at both bands every 10 ms before placing a cut next to it.
 - A "missing" word in `edl.py`'s list is usually Whisper stretching a word over a pause (its middle falls in the cut pause);
   the sound is kept. Check by ear (Whisper on the cut voice) before acting on it.
 - A word that turns the meaning upside down ("we don't forget" where he means "we forget") is cut by exact time too, and

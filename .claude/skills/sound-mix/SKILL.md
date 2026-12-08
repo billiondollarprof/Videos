@@ -8,7 +8,9 @@ description: Clean the voice, place sound effects on visible actions, mix, set l
 ## FIRST: ask what the recording needs (Thanksgiving v1, 2026-12-08: "the original sound was better")
 On a good clip-mic recording in a quiet room he prefers his sound AS RECORDED: no DeepFilterNet, no finishing chain.
 Cut it with 40 ms joins (`VOICE=face48k_raw.wav` for `cut_voice.py`), set `VOICE_AS_RECORDED=True` in `keep.py`, and let
-the mix only set the loudness. Clean only a noisy recording, and send him a 10 s before/after first.
+the mix only set the loudness. **Never clip on the way in** (Thanksgiving v2: his "background noise" was OUR clipping):
+a phone's AAC sound can peak far above full scale; `04b_clean_voice.py` now lowers it to -1 dB peak before writing a 24-bit
+WAV. Check any older `face48k_raw.wav`: more than a handful of samples at full scale means re-extract it. Clean only a noisy recording, and send him a 10 s before/after first.
 Effects for a calm talking video: `SFX_STYLE = "calm"`: ONLY a soft shutter when a picture or app screen comes in and the
 air whoosh when a motion graphic comes in. Nothing on face shots, captions or the hook. (His note: "too many sounds, a
 pew pew one is a distraction".)
