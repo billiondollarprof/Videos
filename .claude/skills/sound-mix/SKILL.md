@@ -5,6 +5,14 @@ description: Clean the voice, place sound effects on visible actions, mix, set l
 
 # Sound
 
+## FIRST: ask what the recording needs (Thanksgiving v1, 2026-12-08: "the original sound was better")
+On a good clip-mic recording in a quiet room he prefers his sound AS RECORDED: no DeepFilterNet, no finishing chain.
+Cut it with 40 ms joins (`VOICE=face48k_raw.wav` for `cut_voice.py`), set `VOICE_AS_RECORDED=True` in `keep.py`, and let
+the mix only set the loudness. Clean only a noisy recording, and send him a 10 s before/after first.
+Effects for a calm talking video: `SFX_STYLE = "calm"`: ONLY a soft shutter when a picture or app screen comes in and the
+air whoosh when a motion graphic comes in. Nothing on face shots, captions or the hook. (His note: "too many sounds, a
+pew pew one is a distraction".)
+
 ## Voice, first choice since the school vlog v3 (2026-12-03): DeepFilterNet3
 `python3 ../../pipeline/04d_deepfilter.py voice48k_raw.wav face48k_df.wav` (a speech-cleaning AI model). He said twice that the
 RNNoise voice still had background noise; DeepFilterNet left the short gaps between words 57 dB under the speech (RNNoise: 39).

@@ -62,6 +62,10 @@ Viewers leave in the first seconds, and he often restarts there.
 - A word that turns the meaning upside down ("we don't forget" where he means "we forget") is cut by exact time too, and
   the caption follows the cut.
 
+## 4b2. How much to cut (Thanksgiving v1, 2026-12-08: "maybe only cut off mistakes and silences... not to rush it")
+Match the cut to the video. A calm talk keeps every aside and breath; only mistakes, false starts, repeats he restarts,
+fillers and long silences go. Tight cutting is for tutorials and fast business talk.
+
 ## 4c. The hook (his note on the school vlog v3, 2026-12-04)
 List 3 or 4 lines of his, 1 to 2.5 s each, that make a stranger curious (a confession, a provocation, a mystery), with
 their exact words and length, the strongest first. He picks. In `keep.py`: `HOOK=(first word, last word)`, `HOOK_GAP=0.5`.

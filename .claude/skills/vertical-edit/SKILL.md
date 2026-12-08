@@ -52,6 +52,13 @@ Skill `privacy-blur`: list the private details, fill `project.json` `privacy`, `
   zoom level. Without it his head "floated down" the screen at each closer zoom (his note on v2).
 - Spotlight (room dimmer, him lit): no hard line anywhere in the mask; the desk is lit with a soft ramp, the mask follows him quickly.
 
+### Pace and look by the kind of video (Thanksgiving v1, 2026-12-08)
+- A calm, reflective talk (thanks, faith, a story) is NOT rushed: speed 1.0 (`SPEED=1.0`, `PACE=False` in `keep.py`), real
+  breaths (`PAUSES=(0.32,0.26,0.12,0.16)`), cut only mistakes, false starts, fillers and long silences. Keep his asides.
+- Motion graphics draw real objects in SVG (a phone, a house, devices, coins, a stopwatch, a shield) and move slowly
+  (`MotionRoot.tsx` scenes `Mind2`, `Prayed2`, `Three2`, `Coins2`, `Clock2`, `Shield2`). No bouncing text boxes.
+- His own apps are shown clicked through for real: `pipeline/app_clickthrough/README.md`.
+
 ## 5. Render, sound, check
 `bash ../../pipeline/finish_all.sh name.mp4` (run it in the background, about 35 minutes): render,
 sound effects and mix (skill `sound-mix`), then `12_check_final.py` listens to the finished video.
