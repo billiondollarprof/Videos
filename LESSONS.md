@@ -552,3 +552,4 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | The hospital platform must be shown clicked through for real: an agent did it before for a video about it. Check the repositories and record it. No client name on screen. | `vertical-edit` (app click-throughs) |
 | The cutting felt like chaos or noise, maybe rushed or cutting words. A calm, reflective video is not rushed: cut only mistakes and long silences, keep his natural pace and breaths, normal speed. | `cut-plan`, `speed-change`, project `edl.py` |
 | Motion graphics should draw real objects (a phone in SVG, a house), not only text boxes. | `MotionRoot.tsx`, `vertical-edit` |
+| (v2, found by me) Demo data in an app can hold names that look like real staff: read every name on screen and swap them for plainly made-up ones before recording. | `pipeline/app_clickthrough/README.md` |

@@ -271,3 +271,15 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
 - Three new motion scenes in `MotionRoot.tsx`, words as props: `Change` (before, struck through, after: cost, time, score),
   `Count` (0 to 3 softwares) and `Ticks` (prayers answered). Every scene is padded with its held last frame (check 5).
 - StellaXafe shown as its real screen recording at each mention, avoiding the greeting and the support queue (phone numbers).
+
+## Thanksgiving, version 2 (2026-12-08), after his notes on v1
+- His recorded sound, NOT cleaned: only the cut (40 ms joins), a slow level ride and one gain (`level_voice.py`). One soft
+  line lifted 2.5 dB by hand (check 11). Checks 1, 1b and 13 report only when `VOICE_AS_RECORDED=True` in `keep.py`.
+- Two sounds only (`SFX_STYLE="calm"`): a camera shutter when a picture or app screen comes in, an air whoosh when a motion
+  scene comes in. Nothing on face shots. 17 cues in 4:23.
+- Calm pace: speed 1.0, longer breaths (`PAUSES`), his asides kept; only mistakes, repeats and fillers cut. 3:24 became 4:23.
+- His own app clicked through for real: a local build of its repository with made-up data, a neutral "Demo Hospital"
+  brand, record numbers re-prefixed, staff names swapped for plainly made-up ones, a soft ring on each tap. Recorded as
+  3x screenshots joined with minterpolate (`pipeline/app_clickthrough/`), so it is sharp at full screen.
+- Motion scenes draw real objects in SVG (phone, house, head and thought cloud, laptop, tablet, coin stack, stopwatch,
+  shield with a filling ring): `Prayed2`, `Mind2`, `Three2`, `Coins2`, `Clock2`, `Shield2` in `MotionRoot.tsx`.
