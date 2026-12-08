@@ -260,3 +260,14 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
 - Approved by him as done (2026-12-04). Start the next voiceover vlog from this version: `vlog_shots.py`, `edl.py`,
   `cut_voice.py` and `make_caps.py` of `projects/school_01` are the templates (copy them; they are not in git, so the
   skill `voiceover-edit` describes each part).
+
+## Thanksgiving, version 1 (2026-12-08): the first video edited with every decision ours
+- A talking-head face video cut with the voiceover templates (`edl.py`, `cut_voice.py`, `make_caps.py`) plus a one-pass
+  `face_cut.py` (same edit list, so lips stay in sync) with the soft background. 5:19 raw to 3:24 at 1.1 (per-sentence up to 1.2).
+- Words he runs together are cut by exact source time (`CUTS` in `keep.py`) and each join is PROVEN by large-v3 and medium
+  reading the joined pieces: "we [best] forget", "us [because] especially", "the [the] speed", "[a slide,] a slide deck",
+  "my design [for the medical] for the [uh] hospital". Check 10 skips those proven joins.
+- A clear ending: the last shot runs on 1 s after "Jesus is Lord" (`TAIL`), from his real footage, not a frozen frame.
+- Three new motion scenes in `MotionRoot.tsx`, words as props: `Change` (before, struck through, after: cost, time, score),
+  `Count` (0 to 3 softwares) and `Ticks` (prayers answered). Every scene is padded with its held last frame (check 5).
+- StellaXafe shown as its real screen recording at each mention, avoiding the greeting and the support queue (phone numbers).

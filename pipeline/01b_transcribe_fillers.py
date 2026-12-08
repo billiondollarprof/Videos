@@ -22,4 +22,8 @@ for s in segs:
         words.append({"w": x.word.strip(), "s": round(x.start, 3), "e": round(x.end, 3), "p": round(x.probability, 3)})
     print(round(s.end), flush=True)
 json.dump({"words": words}, open(out, "w"))
+# Thanksgiving (2026-12-08): once, Whisper stopped after 33 s of a 204 s voice (another heavy job was running) and the captions
+# matched only 29 percent. A run that stops early is an error, never a result: run it again.
+if not words or words[-1]["e"] < 0.9 * len(audio) / 16000:
+    sys.exit(f"STOP: Whisper stopped at {words[-1]['e'] if words else 0:.0f} s of {len(audio) / 16000:.0f} s. Run it again.")
 print("FINISHED", len(words), flush=True)

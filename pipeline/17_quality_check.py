@@ -147,14 +147,23 @@ if os.path.exists("work/edl.json"):
     E = json.load(open("work/edl.json")); src_name = "face48k_df.wav" if os.path.exists("face48k_df.wav") else "face48k_polish.wav"
     srcv = load(src_name); ls = levels(srcv, 240)                       # 5 ms steps
     bad = []
+    # Thanksgiving (2026-12-08): edges cut by exact time inside words he runs together (keep.py CUTS) and joins listed in
+    # keep.py EARS (source times) were each PROVEN by large-v3 and medium reading the joined pieces (skill cut-plan 4b). Skip them.
+    K = {}
+    if os.path.exists("work/keep.py"): exec(open("work/keep.py").read(), K)
+    proven = [t for c in K.get("CUTS", []) for t in c] + list(K.get("EARS", []))
+    near = lambda t: any(abs(t - p) < 0.03 for p in proven)
     for it in E["items"]:
         if it.get("type") != "room": continue
         a = int(it["s"] * 200); b = int(it["e"] * 200)
+        if near(it["s"]): a = -1
+        if near(it["e"]): b = -1
         # clipped = sound goes on across the cut: loud in the 30 ms outside AND the cut itself is not in a dip.
         # (Where he runs straight into a removed retake there is no quiet, only a dip under -50 dB: a cut there is right.)
-        before = ls[max(a - 6, 0):a]; after = ls[b:b + 6]; at_a = ls[max(a - 1, 0):a + 1].max(); at_b = ls[max(b - 1, 0):b + 1].max()
-        if len(before) and before.max() > -45 and at_a > -50: bad.append(f'start {it["t0"]:.1f}s ({at_a:.0f} dB at the cut)')
-        if len(after) and after.max() > -45 and at_b > -50: bad.append(f'end {it["t1"]:.1f}s ({at_b:.0f} dB at the cut)')
+        before = ls[max(a - 6, 0):a] if a >= 0 else []; after = ls[b:b + 6] if b >= 0 else []
+        at_a = ls[max(a - 1, 0):a + 1].max() if a >= 0 else -99; at_b = ls[max(b - 1, 0):b + 1].max() if b >= 0 else -99
+        if a >= 0 and len(before) and before.max() > -45 and at_a > -50: bad.append(f'start {it["t0"]:.1f}s ({at_a:.0f} dB at the cut)')
+        if b >= 0 and len(after) and after.max() > -45 and at_b > -50: bad.append(f'end {it["t1"]:.1f}s ({at_b:.0f} dB at the cut)')
     report("10 no clipped words", not bad, f"{len(bad)} cut edges inside sound" + (": " + ", ".join(bad[:8]) if bad else ""),
            "move that edge to real quiet (edl.py quiet_edge) or keep the whole phrase")
 

@@ -208,6 +208,76 @@ const Ending: React.FC<{lines: string[]; last: string}> = ({lines, last}) => {
   );
 };
 
+
+// 10. Before and after (Thanksgiving, 2026-12-08): the old number pops in, a red line strikes it, an arrow,
+//     the new number slams in yellow and glows. dir 'down' = cheaper or faster, 'up' = a better score.
+const Change: React.FC<{head: string; from: string; to: string; sub: string; dir: string}> = ({head, from, to, sub, dir}) => {
+  const f = useCurrentFrame();
+  const a = pop(f, 4, 12); const strike = interpolate(f, [30, 42], [0, 100], {...clamp, easing: Easing.out(Easing.quad)});
+  const arrow = interpolate(f, [40, 54], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)}); const b = pop(f, 52, 9);
+  const glow = f > 52 ? 30 + 20 * Math.sin((f - 52) / 4) : 0;
+  return (
+    <AbsoluteFill style={{background: `linear-gradient(180deg, ${C.navyDeep}, ${C.navy} 75%, #16348f)`, alignItems: 'center'}}>
+      <Grain />
+      <div style={{marginTop: 250, fontFamily, fontWeight: 800, fontSize: 62, color: C.textDim, letterSpacing: 5, textAlign: 'center', width: 940}}>{head}</div>
+      <div style={{position: 'relative', marginTop: 120, opacity: a, transform: `scale(${0.6 + 0.4 * a})`}}>
+        <div style={{fontFamily, fontWeight: 800, fontSize: 190, color: C.white, opacity: 1 - 0.45 * (strike / 100), whiteSpace: 'nowrap'}}>{from}</div>
+        <div style={{position: 'absolute', left: -20, right: -20, top: '50%', height: 16, width: `calc(${strike}% + 40px)`, background: '#ff3b4a', borderRadius: 8, transform: 'rotate(-4deg)'}} />
+      </div>
+      <div style={{marginTop: 20, fontFamily, fontWeight: 800, fontSize: 150, color: C.blueSoft, opacity: arrow, transform: `translateY(${(1 - arrow) * -60}px)`}}>{dir === 'up' ? '\u2191' : '\u2193'}</div>
+      <div style={{marginTop: 10, fontFamily, fontWeight: 800, fontSize: 250, color: C.yellow, whiteSpace: 'nowrap', opacity: Math.min(1, b * 1.4),
+        transform: `scale(${1.6 - 0.6 * b})`, textShadow: `0 0 ${glow}px rgba(255,210,63,0.7)`}}>{to}</div>
+      <div style={{position: 'absolute', top: 1500, width: 920, textAlign: 'center', fontFamily, fontWeight: 800, fontSize: 70, lineHeight: 1.1, color: C.white,
+        opacity: interpolate(f, [70, 84], [0, 1], clamp), transform: `translateY(${(1 - pop(f, 70)) * 60}px)`}}>{sub}</div>
+    </AbsoluteFill>
+  );
+};
+
+// 11. A count in one year: the number rolls up from 0, then a tag for each thing pops in under it
+const Count: React.FC<{head: string; n: number; label: string; tags: string[]}> = ({head, n, label, tags}) => {
+  const f = useCurrentFrame();
+  const v = Math.round(interpolate(f, [10, 40], [0, n], {...clamp, easing: Easing.out(Easing.cubic)}));
+  const land = f >= 40 ? 1 + 0.1 * Math.sin((f - 40) / 2.5) * Math.exp(-(f - 40) / 10) : 1;
+  return (
+    <AbsoluteFill style={{background: `linear-gradient(160deg, ${C.navyDeep}, ${C.navy} 60%, #1f4fc2)`, alignItems: 'center'}}>
+      <Grain />
+      <div style={{marginTop: 260, fontFamily, fontWeight: 800, fontSize: 70, color: C.textDim, letterSpacing: 6}}>{head}</div>
+      <div style={{marginTop: 10, fontFamily, fontWeight: 800, fontSize: 420, lineHeight: 1, color: C.yellow, transform: `scale(${land})`}}>{v}</div>
+      <div style={{marginTop: 10, fontFamily, fontWeight: 800, fontSize: 84, color: C.white}}>{label}</div>
+      <div style={{marginTop: 90, display: 'flex', flexDirection: 'column', gap: 30, alignItems: 'center'}}>
+        {tags.map((t, i) => { const a = pop(f, 48 + i * 10, 12); return (
+          <div key={i} style={{opacity: a, transform: `translateX(${(1 - a) * (i % 2 ? 700 : -700)}px)`, background: C.white, color: C.navyDeep, borderRadius: 22,
+            padding: '20px 48px', fontFamily, fontWeight: 800, fontSize: 60, boxShadow: '0 16px 36px rgba(0,0,0,0.4)'}}>{t}</div>); })}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// 12. Prayers answered: each thing prayed for drops in, a green tick draws on it, then the line fades in
+const Ticks: React.FC<{title: string; items: string[]; line: string}> = ({title, items, line}) => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{background: `linear-gradient(180deg, #0a1030, ${C.navy})`, alignItems: 'center'}}>
+      <Grain />
+      <div style={{marginTop: 280, fontFamily, fontWeight: 800, fontSize: 84, color: C.white}}>{title}</div>
+      <div style={{marginTop: 130, display: 'flex', flexDirection: 'column', gap: 50, alignItems: 'stretch', width: 860}}>
+        {items.map((t, i) => {
+          const a = pop(f, 10 + i * 12, 12); const k = interpolate(f, [40 + i * 10, 50 + i * 10], [0, 1], clamp);
+          return (
+            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 36, opacity: a, transform: `translateY(${(1 - a) * -120}px)`, background: '#16224f',
+              border: `3px solid ${k > 0.5 ? '#2ecc71' : C.blueSoft}`, borderRadius: 26, padding: '26px 40px'}}>
+              <svg width="96" height="96" viewBox="0 0 96 96"><rect x="4" y="4" width="88" height="88" rx="18" fill="none" stroke={C.blueSoft} strokeWidth="6" />
+                <path d="M22 50 L42 68 L76 28" fill="none" stroke="#2ecc71" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="90" strokeDashoffset={90 * (1 - k)} /></svg>
+              <div style={{fontFamily, fontWeight: 800, fontSize: 78, color: C.white, whiteSpace: 'nowrap'}}>{t}</div>
+            </div>
+          );
+        })}
+      </div>
+      <div style={{position: 'absolute', top: 1420, width: 900, textAlign: 'center', fontFamily: MARKER, fontSize: 100, color: C.yellow, opacity: interpolate(f, [72, 88], [0, 1], clamp)}}>{line}</div>
+    </AbsoluteFill>
+  );
+};
+
 const DUR = 120;
 const Root: React.FC = () => (
   <>
@@ -219,6 +289,9 @@ const Root: React.FC = () => (
     <Composition id="Chips" component={Chips} durationInFrames={DUR + 30} fps={FPS} width={1080} height={1920} defaultProps={{title: 'It starts as curiosity', items: ['GAMBLING', 'BETTING', 'SUBSTANCES', 'PORN'], line: 'Do not trade your future for pleasure.'}} />
     <Composition id="Names" component={Names} durationInFrames={DUR + 30} fps={FPS} width={1080} height={1920} defaultProps={{title: 'WOMEN DOING EXTRAORDINARY THINGS', names: ['Ngozi Okonjo-Iweala', 'Chimamanda Adichie'], last: 'YOU'}} />
     <Composition id="Split" component={Split} durationInFrames={DUR} fps={FPS} width={1080} height={1920} defaultProps={{head: 'TWO BOYS, TWO REQUESTS', left: 'HELP TO GET HOME', right: 'MY NUMBER'}} />
+    <Composition id="Change" component={Change} durationInFrames={DUR} fps={FPS} width={1080} height={1920} defaultProps={{head: 'COST OF ONE SESSION', from: '$2-3', to: '< 1\u00a2', sub: 'I kept refining.', dir: 'down'}} />
+    <Composition id="Count" component={Count} durationInFrames={DUR} fps={FPS} width={1080} height={1920} defaultProps={{head: 'ONE YEAR LATER', n: 3, label: 'SOFTWARES BUILT', tags: ['An AI platform', 'A hospital system', 'A partner build']}} />
+    <Composition id="Ticks" component={Ticks} durationInFrames={DUR} fps={FPS} width={1080} height={1920} defaultProps={{title: 'WE PRAYED FOR', items: ['A new phone', 'A new apartment'], line: 'and we got it.'}} />
     <Composition id="Ending" component={Ending} durationInFrames={180} fps={FPS} width={1080} height={1920} defaultProps={{lines: ['Imagine greatness.', 'Work towards it.', 'Keep learning.'], last: 'The sky is just the starting point.'}} />
   </>
 );

@@ -3,7 +3,7 @@
 # Reads: words.json, face48k_df.wav.  Writes: work/edl.json (items with source and timeline times, words on the timeline)
 import json, subprocess, numpy as np, sys
 W=json.load(open('words.json'))['words']
-SP=1.2
+SP=1.1                                     # 1.1 for a face video (his choice), 1.2 for a voiceover; per-sentence pace adds up to 0.1
 exec(open('work/keep.py').read())          # KEEP=[(a,b), ...]  (see work/plan.py for the names)
 M=[]                                      # v3b: stretches that touch (b+1 == next a) are one stretch: no cut between kept words
 for a,b in KEEP:
@@ -73,6 +73,7 @@ HK=globals().get('HOOK')
 for a,b in ([HK] if HK else [])+KEEP:
     lo=max(W[a]['s']-0.40,(W[a-1]['s']+0.05) if a>0 else 0.0); hi=W[a]['s']+min(0.15,(W[a]['e']-W[a]['s'])/2)
     s=max(quiet_edge(W[a]['s'],-1,lo,hi),0)
+    s=globals().get('START',{}).get(a,s)        # v5: a start set by hand from the loudness (keep.py START={word: source time})
     lo=W[b]['e']-min(0.15,(W[b]['e']-W[b]['s'])/2); hi=min(W[b]['e']+0.40,(W[b+1]['e']-0.05) if b+1<len(W) else 1e9)
     e=quiet_edge(W[b]['e'],+1,lo,hi)
     q=db[int(s*100):int(e*100)]<SIL; segs=[]; cur=s; i=0
@@ -90,9 +91,22 @@ for a,b in ([HK] if HK else [])+KEEP:
     segs.append((cur,e))
     for p,q_ in segs:
         if q_-p>0.03: items.append({'type':'room','s':round(p,3),'e':round(q_,3),'speed':speed_at((p+q_)/2)})
+# v5 (Thanksgiving, 2026-12-08): CUTS by exact SOURCE time (CLAUDE.md Cutting 3a). His voice runs one word into the next
+# ("us because especially", "initially the the speed"), so a word cut can find no quiet and leaves the word in.
+# CUTS=[(s,e), ...] in work/keep.py removes exactly that stretch from every piece it touches. Times read from the
+# loudness every 10 ms and the large Whisper model, never from Whisper medium alone.
+for cs,ce in globals().get('CUTS',[]):
+    out=[]
+    for it in items:
+        if it['e']<=cs or it['s']>=ce: out.append(it); continue
+        if it['s']<cs-0.03: out.append(dict(it,e=round(cs,3)))
+        if it['e']>ce+0.03: out.append(dict(it,s=round(ce,3)))
+    items=out
 if HK:                                    # v4: the hook, then a breath of silence (type 'gap'), then the video
     n_hook=sum(1 for it in items if HK[0]<=next((k for k,w_ in enumerate(W) if it['s']<=(w_['s']+w_['e'])/2<it['e']),-1)<=HK[1])
     items.insert(n_hook,{'type':'gap','dur':HOOK_GAP,'speed':1.0,'s':0,'e':0})
+TAIL=globals().get('TAIL',0)                # v5: the last shot runs on a moment after his last word (a clear ending, never a cut-off)
+if TAIL: items[-1]['e']=round(min(items[-1]['e']+TAIL,len(x)/16000-0.1),3)
 tl=0; words=[]
 for it in items:
     it['t0']=round(tl,3)

@@ -52,6 +52,15 @@ Viewers leave in the first seconds, and he often restarts there.
 - Where he runs straight into a removed word (no quiet), cut at the deepest dip between the two.
 - Two kept stretches that touch are one stretch: never cut between two kept words.
 - `17_quality_check.py` check 10 must show 0 clipped edges.
+- **Words he runs together** (Thanksgiving, 2026-12-08: "us because especially", "initially the the speed", "a slide, a slide
+  deck"): a word cut finds no quiet and the word stays in. `edl.py` then lists it under "extra". Cut it by exact SOURCE time
+  instead: `CUTS=[(s, e), ...]` in `work/keep.py`. Find s and e from the loudness every 10 ms (each syllable is a burst), then
+  PROVE the cut: join the candidate pieces in numpy and let large-v3 AND medium read them (try 2 or 3 candidates at once).
+  Medium and large-v3 word times on a clip can both be 0.2 to 0.4 s off; the loudness is the truth.
+- A "missing" word in `edl.py`'s list is usually Whisper stretching a word over a pause (its middle falls in the cut pause);
+  the sound is kept. Check by ear (Whisper on the cut voice) before acting on it.
+- A word that turns the meaning upside down ("we don't forget" where he means "we forget") is cut by exact time too, and
+  the caption follows the cut.
 
 ## 4c. The hook (his note on the school vlog v3, 2026-12-04)
 List 3 or 4 lines of his, 1 to 2.5 s each, that make a stranger curious (a confession, a provocation, a mystery), with

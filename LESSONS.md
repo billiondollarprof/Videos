@@ -537,3 +537,9 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | The noise remover cut his SINGING off at the ends of notes while his mouth was still open ("my life, beautiful sea"). Keep the singing; every other thing stays the same. | `pipeline/cleanup/restore_tails.py` |
 | Cut the ending one second after "Thank you, Jesus". Do not leave it hanging. | `pipeline/cleanup/README.md` |
 | A rule for the future: a speech-cleaning model treats singing, humming and laughing as noise. Check long notes by level before sending, not only the room noise. | `HANDOVER.md` |
+
+## Thanksgiving video, his brief (2026-12-08)
+| Note | Now lives in |
+|---|---|
+| "Make all the decisions yourself": the cut, speed, captions, motion graphics, language, length. Loop until it looks and sounds nice. Volume is fine; clean and shape the sound a little. | `vertical-edit`, `quality-loop` |
+| When he talks about StellaXafe or the hospital software, show the real app being clicked through (screen recordings). No client name may show. | `vertical-edit`, `privacy-blur` |
