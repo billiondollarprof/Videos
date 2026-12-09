@@ -283,3 +283,10 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
   3x screenshots joined with minterpolate (`pipeline/app_clickthrough/`), so it is sharp at full screen.
 - Motion scenes draw real objects in SVG (phone, house, head and thought cloud, laptop, tablet, coin stack, stopwatch,
   shield with a filling ring): `Prayed2`, `Mind2`, `Three2`, `Coins2`, `Clock2`, `Shield2` in `MotionRoot.tsx`.
+
+## Thanksgiving, version 3 (2026-12-09), after his notes on v2
+- The "background noise" was ours: his phone file peaks +14 dB above full scale, and extracting it to 16-bit cut 5 percent
+  of the samples flat (a crackle on every loud word). `04b_clean_voice.py` now lowers it to -1 dB peak first (24-bit), and
+  `level_voice.py` works in float with a soft limiter at -1.5 dB. No compressor: it lifted the hiss band (check 13).
+  The hiss band now sits 30.6 dB under his voice (v2: 25.4, the clipping had added harsh highs).
+- "that we just forget" restored whole: the time cut removed "just" (misheard as "best") and the soft "f" of "forget".
