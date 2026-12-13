@@ -290,3 +290,12 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
   `level_voice.py` works in float with a soft limiter at -1.5 dB. No compressor: it lifted the hiss band (check 13).
   The hiss band now sits 30.6 dB under his voice (v2: 25.4, the clipping had added harsh highs).
 - "that we just forget" restored whole: the time cut removed "just" (misheard as "best") and the soft "f" of "forget".
+
+## Competence Over Gender, version 1 (2026-12-13): his own cut, our captions, grade and calm animation
+- A new composition, `pipeline/remotion/src/talk/TalkRoot.tsx`, builds the whole video over his own footage from one JSON:
+  slow zooms per sentence, 4 mirror flips, headroom lines on a navy pill, three corner scenes (his video glides to the
+  top-left, an SVG scene fills the rest: by nature, the gender/competence scale, Esther and Mordecai), and one-word-lit
+  captions low on the screen. He is never off the screen. No sound effects.
+- Grade "Natural" and his two named cuts ("eh", the repeated "between") in one ffmpeg pass on whole frames.
+- His phone file was 14 dB over full scale: brought to -14 LUFS with a soft limiter, so it no longer crackles.
+- Captions follow his transcript, with his line-by-line choices where the audio differs.

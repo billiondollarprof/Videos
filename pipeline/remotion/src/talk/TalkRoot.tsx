@@ -163,7 +163,7 @@ const SceneArt: React.FC<{s: Scene; t: number}> = ({s, t}) => {
             {[[220, T.left, C.textDim], [860, T.right, C.yellow]].map(([x, lab, col], i) => (
               <g key={i} transform={`rotate(${-ang} ${x} 1070)`}>
                 <path d={`M${x} 1070 L${+x - 90} 1210 M${x} 1070 L${+x + 90} 1210`} stroke={C.white} strokeWidth={4} />
-                <path d={`M${+x - 120} 1210 Q${x} 1215 ${+x + 120} 1210 Z`} fill={col as string} opacity={0.95} />
+                <path d={`M${+x - 120} 1210 Q${x} 1275 ${+x + 120} 1210 Z`} fill={col as string} opacity={0.95} />
                 <Label x={+x} y={1275} k={1} t={lab as string} size={46} color={col as string} w={360} />
               </g>
             ))}
@@ -183,7 +183,7 @@ const SceneArt: React.FC<{s: Scene; t: number}> = ({s, t}) => {
   }
   // esther: two roles, then together
   const tog = ease(t, s.at.together, s.at.together + 1.2);
-  const lx = 300 + 120 * tog, rx = 780 - 120 * tog;
+  const lx = 300 + 60 * tog, rx = 780 - 60 * tog;
   const lines = (txt: string, x: number, y: number, k: number) => <Label x={x} y={y} k={k} t={txt} size={38} w={400} color={C.textDim} />;
   return (
     <svg width={W} height={H} style={{position: 'absolute'}}>
