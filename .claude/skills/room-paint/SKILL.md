@@ -30,6 +30,9 @@ How it works, in one line each:
 - Robust Video Matting (RVM, see `THIRD_PARTY.md`) gives his soft matte.
 - The ceiling is found by colour, its grooves joined, then its edge is **two straight lines fitted to the visible
   wall junctions**, so his head hiding the corner cannot move the edge.
+- Each line is then **locked to the room**: every frame it is carried along with the camera's own motion
+  (measured from corners in the room, away from him) and only nudged by a fresh fit that agrees. A fresh guess
+  each frame made the line "blink" when he raised his head (room test 3).
 - The wall and curtain are smooth weights, filled in under his edge from the room just outside him.
 - The settings at the top of the script are the look: `WALL_PAINT`, `WALL_TINT`, `CEIL_WHITE`, `CEIL_SHADE`,
   `CEIL_DETAIL`, `CURTAIN_KEEP`, `VIGNETTE`, `LIFT`. The hue limits in step 6 and 7 are measured on his room
@@ -47,4 +50,6 @@ He will film on a tripod from now on (his note, 2026-12-13). Then:
 
 ## Shake check
 Compare frame-to-frame change in the room (away from him) in the output against the same in the raw video. The
-output must not change more than the raw does, especially in a band around his head.
+output must not change more than the raw does, especially in a band around his head. Then tile 2 seconds of
+frames where he moves his head most (`ffmpeg ... -vf "crop=...,scale=280:200,tile=6x6"`) and look: every line in
+the room must sit in the same place relative to the room in every tile.
