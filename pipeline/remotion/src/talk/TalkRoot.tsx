@@ -13,7 +13,7 @@
 //        did not make (every line on screen is his words); no sound here (his sound is muxed in afterwards, untouched).
 // ============================================================
 import React from 'react';
-import {AbsoluteFill, Composition, Easing, OffthreadVideo, interpolate, registerRoot, spring, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Composition, Easing, Img, OffthreadVideo, interpolate, registerRoot, spring, staticFile, useCurrentFrame} from 'remotion';
 import {C, fontFamily} from '../theme';
 
 const FPS = 30;
@@ -24,8 +24,8 @@ const pop = (f: number, at: number) => spring({frame: f - at, fps: FPS, config: 
 
 type Word = {w: string; s: number; e: number};
 type Shot = {t0: number; t1: number; z0: number; z1: number; fx: number; fy: number; mirror?: boolean};
-type Line = {t0: number; t1: number; small?: string; big: string};
-type Scene = {t0: number; t1: number; kind: 'nature' | 'scale' | 'esther'; at: Record<string, number>; text: Record<string, string>};
+type Line = {t0: number; t1: number; small?: string; big: string; img?: string};
+type Scene = {t0: number; t1: number; kind: 'nature' | 'scale' | 'esther' | 'photo'; img?: string; at: Record<string, number>; text: Record<string, string>};
 type Props = {video: string; seconds: number; words: Word[]; shots: Shot[]; lines: Line[]; scenes: Scene[]};
 
 // ---------- 1. The camera: zoom and mirror per shot, his face as the centre ----------
@@ -70,9 +70,16 @@ const Headroom: React.FC<{p: Props; t: number; f: number}> = ({p, t, f}) => {
     <div style={{position: 'absolute', top: 210, left: 0, width: W, display: 'flex', justifyContent: 'center', opacity: a, transform: `translateY(${up}px)`}}>
       <div style={{background: 'rgba(10,26,77,0.86)', borderRadius: 34, padding: '22px 44px 26px', maxWidth: 900, textAlign: 'center',
         boxShadow: '0 12px 40px rgba(5,11,36,0.35)', borderBottom: `5px solid ${C.yellow}`}}>
-        {l.small ? <div style={{fontFamily, fontWeight: 600, fontSize: 40, color: C.textDim, marginBottom: 6}}>{l.small}</div> : null}
-        <div style={{fontFamily, fontWeight: 800, fontSize: 64, lineHeight: 1.12, color: C.white}}
-          dangerouslySetInnerHTML={{__html: l.big.replace(/\*(.+?)\*/g, `<span style="color:${C.yellow}">$1</span>`)}} />
+        <div style={{display: 'flex', alignItems: 'center', gap: 30}}>
+          {l.img ? <Img src={staticFile(l.img)} style={{width: 230, height: 230, objectFit: 'cover', flexShrink: 0,
+            borderRadius: '115px 115px 14px 14px', border: `5px solid ${C.yellow}`,
+            transform: `scale(${1 + 0.05 * ease(t, l.t0, l.t1)})`}} /> : null}
+          <div style={{textAlign: l.img ? 'left' : 'center'}}>
+            {l.small ? <div style={{fontFamily, fontWeight: 600, fontSize: 40, color: C.textDim, marginBottom: 6}}>{l.small}</div> : null}
+            <div style={{fontFamily, fontWeight: 800, fontSize: l.img ? 56 : 64, lineHeight: 1.12, color: C.white}}
+              dangerouslySetInnerHTML={{__html: l.big.replace(/\*(.+?)\*/g, `<span style="color:${C.yellow}">$1</span>`)}} />
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -113,6 +120,26 @@ const Scroll: React.FC<{x: number; y: number; k: number; open: number}> = ({x, y
     <rect x={-104} y={60 * open} width={208} height={22} rx={11} fill={C.yellow} />
   </g>
 );
+// Ancient pieces (his note on v1: shapes in an ancient Jewish style): an arched frame like an old stone doorway,
+// a clay oil lamp, and a gold band of the step pattern found on old stonework.
+const Arch: React.FC<{x: number; y: number; w: number; h: number; k: number; src: string; t: number; t0: number}> = ({x, y, w, h, k, src, t, t0}) => (
+  <div style={{position: 'absolute', left: x, top: y + (1 - k) * 30, width: w, height: h, opacity: k, borderRadius: `${w / 2}px ${w / 2}px 18px 18px`,
+    overflow: 'hidden', border: `6px solid ${C.yellow}`, boxShadow: '0 18px 60px rgba(0,0,0,0.45)'}}>
+    <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.04 + 0.06 * Math.max(0, t - t0) / 8})`}} />
+  </div>
+);
+const Lamp: React.FC<{x: number; y: number; k: number; t: number}> = ({x, y, k, t}) => (
+  <g transform={`translate(${x},${y}) scale(${0.8 + 0.2 * k})`} opacity={k}>
+    <path d={`M14 -18 Q${22 + 3 * Math.sin(t * 7)} -44 ${18 + 2 * Math.sin(t * 5)} -58 Q8 -40 14 -18 Z`} fill="#FFC24B" />
+    <path d="M-70 0 Q-60 26 -10 28 Q40 28 52 4 L74 -6 Q60 -14 40 -8 Q10 -16 -30 -12 Q-62 -10 -70 0 Z" fill="#B8865A" stroke={C.yellow} strokeWidth={4} />
+    <ellipse cx={-14} cy={-10} rx={16} ry={5} fill="#5A3A20" />
+  </g>
+);
+const Band: React.FC<{x: number; y: number; w: number; k: number}> = ({x, y, w, k}) => {
+  const n = Math.floor(w / 36); let d = `M${x} ${y}`;
+  for (let i = 0; i < n; i++) { const a = x + i * 36; d += ` H${a + 12} V${y - 14} H${a + 24} V${y} H${a + 36}`; }
+  return <path d={d} stroke={C.yellow} strokeWidth={4} fill="none" strokeDasharray={w * 2} strokeDashoffset={w * 2 * (1 - k)} />;
+};
 const Label: React.FC<{x: number; y: number; k: number; t: string; size?: number; color?: string; w?: number}> = ({x, y, k, t, size = 44, color = C.white, w = 480}) => (
   <foreignObject x={x - w / 2} y={y} width={w} height={size * 4.6} opacity={k}>
     <div style={{fontFamily, fontWeight: 700, fontSize: size, lineHeight: 1.18, color, textAlign: 'center', transform: `translateY(${(1 - k) * 16}px)`}}>{t}</div>
@@ -179,6 +206,35 @@ const SceneArt: React.FC<{s: Scene; t: number}> = ({s, t}) => {
           );
         })}
       </svg>
+    );
+  }
+  if (s.kind === 'photo') {
+    // a picture in an arched frame beside his video; the heading and lines under them
+    const tog = s.at.together ? ease(t, s.at.together, s.at.together + 1.2) : 0;
+    const rolesK = s.at.roles ? A('roles') : 0;
+    const lx = 330 + 40 * tog, rx = 750 - 40 * tog;
+    return (
+      <AbsoluteFill>
+        <Arch x={500} y={190} w={540} h={746} k={A('img', 0.8)} src={s.img as string} t={t} t0={s.t0} />
+        <svg width={W} height={H} style={{position: 'absolute'}}>
+          <foreignObject x={60} y={975} width={960} height={140} opacity={A('head')}>
+            <div style={{fontFamily, fontWeight: 800, fontSize: 70, lineHeight: 1.1, color: C.white, textAlign: 'center'}}
+              dangerouslySetInnerHTML={{__html: T.head.replace(/\*(.+?)\*/g, `<span style="color:${C.yellow}">$1</span>`)}} />
+          </foreignObject>
+          <Band x={200} y={1112} w={680} k={A('head', 1.2)} />
+          {T.lamp ? <Lamp x={540} y={1430} k={A('lamp')} t={t} /> : null}
+          <Label x={540} y={1150} k={A('line') * (1 - rolesK)} t={T.line} size={52} w={940} color={C.textDim} />
+          {s.at.roles ? (
+            <g opacity={rolesK}>
+              <Label x={lx} y={1150} k={rolesK} t="Esther" size={52} color={C.yellow} w={360} />
+              <Label x={rx} y={1150} k={rolesK} t="Mordecai" size={52} color={C.yellow} w={360} />
+              <path d={`M${lx + 100} 1185 H${rx - 140}`} stroke={C.yellow} strokeWidth={6} strokeLinecap="round" opacity={tog} />
+              <Label x={540} y={1250} k={rolesK * (1 - tog)} t={T.roles} size={54} w={940} />
+              <Label x={540} y={1250} k={tog} t={T.together} size={54} w={940} color={C.yellow} />
+            </g>
+          ) : null}
+        </svg>
+      </AbsoluteFill>
     );
   }
   // esther: two roles, then together

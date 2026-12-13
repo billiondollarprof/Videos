@@ -299,3 +299,13 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
 - Grade "Natural" and his two named cuts ("eh", the repeated "between") in one ffmpeg pass on whole frames.
 - His phone file was 14 dB over full scale: brought to -14 LUFS with a soft limiter, so it no longer crackles.
 - Captions follow his transcript, with his line-by-line choices where the audio differs.
+
+## Competence Over Gender v2 (2026-12-13)
+- The Esther and Mordecai part now goes back and forth: corner with a picture (Esther fasted), full screen with a
+  picture in the headroom pill (the king's court), corner again (Mordecai), full screen (the sealed scroll).
+  No corner stretch sits half empty.
+- 4 realistic generated pictures (Canva), in arched frames like old stone doorways, with a gold step-pattern band
+  and a clay oil lamp: ancient shapes, not modern icons. Headroom pills can now carry a small picture (`img`).
+- Canva tip: when its design-generation credits run out, swap a picture into an existing design with
+  `edit-design` (update_fill on the page background) and export that page. Editing used no credits.
+- Not kept: repainting his room (4 tests). On a handheld video it looked fake. Shelved at his request.
