@@ -1,9 +1,13 @@
 ---
 name: room-paint
-description: Repaint Anthony's real room behind him in a video (white ceiling, ash wall, curtain in its own colours, room a little dimmer, him untouched and bright) so it looks freshly painted, never removed or replaced. Use when he asks for a cleaner room, a white ceiling, a different wall colour, or a studio look.
+description: SHELVED, use only if Anthony asks himself. Repaint Anthony's real room behind him in a video (white ceiling, ash wall, curtain in its own colours, room a little dimmer, him untouched and bright) so it looks freshly painted, never removed or replaced. Use when he asks for a cleaner room, a white ceiling, a different wall colour, or a studio look.
 ---
 
 # Room paint
+
+**SHELVED (his decision, 2026-12-13): do not use this unless Anthony asks for it himself.** After 4 tests on a
+handheld video he said it looked fake: "It's better it doesn't look clean than looking fake." His room stays as
+filmed. This file stays only as a record of what was tried.
 
 His words (2026-12-13): "It's paint you painted, it's not remove, not replace." The room keeps its own light,
 shading and texture. Only the colours change. He is never changed, apart from a small even brightness lift.

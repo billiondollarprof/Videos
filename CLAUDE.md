@@ -171,5 +171,5 @@ the skill in the same change and say so. Never skip a step.
 | Reaction clips: catalogue them once, drop a 1 to 2.5 s moment on the exact words | `reaction-clips` |
 | Learn from somebody else's video | `study-reference` |
 | Turn a note from Anthony into a rule | `lesson` |
-| Repaint his room (white ceiling, ash wall), him untouched; tripod and handheld | `room-paint` |
+| Repaint his room: SHELVED, only if he asks himself (it looked fake, 2026-12-13) | `room-paint` |
 | The loop before he sees anything: measure sound, picture, length, words; fix; repeat | `quality-loop` |
