@@ -568,3 +568,7 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | Animations: never take his video off the screen entirely. Use the headroom at the top, or shrink his video to a top corner, animate in the free space, then bring him back full. Animations in Remotion. | `vertical-edit` |
 | A calm video: few or no sound effects. | `sound-mix` |
 | Movement: subtle zoom in and out; now and then a mirror flip at a cut, never so often that it gets busy. | `vertical-edit` |
+| The grade: "use your judgment, like well-edited videos online". Chosen: Natural (face brightest, skin true, yellow wall and red shirt toned down a little). Show 3 looks on one still only when unsure. | `vertical-edit` |
+| Caption words where Whisper and his transcript differ: he decides line by line (he kept his own "Esther fasted", took the audio's "A woman", "she went", "When the king", "worth it"). Send the numbered list. | `transcript-captions` |
+| Even on a video he cut himself, a filler ("eh") and a repeated word ("between between") he names are cut by exact time, proven by large-v3 and medium, on whole frames. | `cut-plan` 4b |
+| (Found by me) His phone file came in at +0.3 LUFS with 13 percent of samples over full scale: brought down to -14 LUFS with a soft limiter (volume only), else it crackles on every phone. | `sound-mix` FIRST |

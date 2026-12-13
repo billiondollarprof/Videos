@@ -82,3 +82,14 @@ colour, a sound, a label. Collect his notes first, change them together, render 
 - An iPhone face video can have an uneven frame rate: `09_build_tracks.py` sets 30 fps first.
 - Small Whisper mishears his accent ("cool" for "full"). Check the finished video with the
   medium model before blaming a cut.
+
+## A video he already cut himself (Competence Over Gender, 2026-12-13)
+Captions, colour grade and calm animation only. No cutting (unless he names a filler or repeat), no speed change.
+1. Words: `01b_transcribe_fillers.py` (medium) and the same with large-v3; `02_align.py`; send him the numbered list of
+   places where his transcript and the audio differ; he decides each line.
+2. Grade and his named cuts in ONE ffmpeg pass (`select` on whole frames + the grade filter) into `work/base.mp4`. Grade
+   "a. Natural": `eq=gamma=1.16:contrast=1.06, huesaturation r -0.1, y -0.25, a gentle S curve`.
+3. Sound: cut with 8 ms crossfades in float; only bring it to -14 LUFS with a soft limiter if it is over full scale.
+4. `pipeline/remotion/src/talk/TalkRoot.tsx` draws the rest from one JSON (words, shots, headroom lines, corner scenes):
+   slow zooms per sentence, a few mirror flips, lines on a navy pill in the headroom, corner scenes where his video
+   glides to the top-left and an SVG scene fills the rest. He is never taken off the screen. No sound effects.
