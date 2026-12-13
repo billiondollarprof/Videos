@@ -559,3 +559,12 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 |---|---|
 | The first "forget" did not come out whole. Cause: a cut by exact time sat on its soft "f" (and the word removed was "just", misheard as "best"; the join read "we don't get"). Before cutting a word that runs into the next one, let large-v3 AND medium read the join AND the uncut original: if the uncut original is a clean sentence, do not cut. A soft first sound (f, s, h, th) shows in the high band only, not in the loudness. | `cut-plan` 4b |
 | He still hears "background noise" and blames the mic. Found: the cause was OURS. His file peaks at +14 dB above full scale (AAC can hold that); taking the sound out to 16-bit cut 5 percent of the samples flat, a crackle on every loud word. Now the sound is lowered to -1 dB peak before it is written (24-bit). Level only, his voice unchanged. A before/after was sent. | `04b_clean_voice.py`, `sound-mix` FIRST |
+
+## Competence Over Gender, his brief (2026-12-13)
+| Note | Now lives in |
+|---|---|
+| He may cut the silences himself. Then: no cutting, no speed change, and the sound is left alone (no cleaning, no level change beyond what the export needs). | `vertical-edit` (the kind of video) |
+| Colour grade his talking videos: a calm, natural grade (in the style of CapCut's film looks), skin kept true. | `vertical-edit` |
+| Animations: never take his video off the screen entirely. Use the headroom at the top, or shrink his video to a top corner, animate in the free space, then bring him back full. Animations in Remotion. | `vertical-edit` |
+| A calm video: few or no sound effects. | `sound-mix` |
+| Movement: subtle zoom in and out; now and then a mirror flip at a cut, never so often that it gets busy. | `vertical-edit` |
