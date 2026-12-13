@@ -24,8 +24,8 @@ torch.set_num_threads(4)
 ROOM_DIM = 0.62        # the whole room's light, against him
 WALL_GREY = 0.80       # the wall's brightness after it loses its yellow (before ROOM_DIM)
 WALL_TINT = np.array([1.00, 0.985, 0.955])   # BGR: ash with a hint of cool
-CEIL_WHITE = 0.97      # the ceiling's even white (before ROOM_DIM, lifted by CEIL_KEEP below)
-CEIL_KEEP = 0.86       # the ceiling's white, against him (a white ceiling, a touch under his brightness)
+CEIL_WHITE = 1.00      # the ceiling's even white (before ROOM_DIM, lifted by CEIL_KEEP below)
+CEIL_KEEP = 0.93       # the ceiling's white, against him (a white ceiling, a touch under his brightness)
 VIGNETTE = 0.38        # corners this much darker (room only)
 LIFT = 1.06            # him: a gentle brightness lift
 CURTAIN_KEEP = 0.88    # the curtain keeps its own colours, only gently dimmed (his note 2026-12-13)
@@ -92,7 +92,7 @@ with torch.no_grad():
         ceil = cv2.GaussianBlur(ceil, (0, 0), 1.2)                 # a crisp line, anti-aliased only
         if prev_c is not None: ceil = 0.3 * prev_c + 0.7 * ceil    # tiny steadying; the camera moves, so no lag
         prev_c = ceil
-        wall = smooth(Hh, 35, 39) * (1 - smooth(Hh, 62, 72)) * smooth(S, 0.26, 0.34) * smooth(V, 0.50, 0.62)
+        wall = smooth(Hh, 33, 37) * (1 - smooth(Hh, 62, 72)) * smooth(S, 0.18, 0.26) * (1 - curt)   # shadowed wall too: no yellow left
         wgt = np.stack([fill(wall * m), fill(curt)], -1)
         wgt = cv2.GaussianBlur(wgt, (0, 0), 3)
         if prev_w is not None: wgt = 0.6 * prev_w + 0.4 * wgt   # steady in time: no flicker
@@ -105,7 +105,8 @@ with torch.no_grad():
         Yb = cv2.GaussianBlur(Y, (0, 0), 40)[..., None]
         c_ceil = CEIL_WHITE * CEIL_KEEP * np.ones(3)                              # one even white, edge to edge
         c_room = x * CURTAIN_KEEP * VIG                                          # curtain and the rest: their own colours
-        c_wall = (Y / np.maximum(Yb, 1e-3)) ** 0.5 * Yb * WALL_GREY * WALL_TINT * ROOM_DIM * VIG
+        Yb2 = cv2.GaussianBlur(Y, (0, 0), 90)[..., None]
+        c_wall = (Y / np.maximum(Yb2, 1e-3)) ** 0.25 * Yb2 ** 0.7 * 0.66 ** 0.3 * WALL_GREY * WALL_TINT * ROOM_DIM * VIG
         rest = (1 - wall).clip(0, 1)
         room = (c_room * rest + c_wall * wall) * (1 - ceil) + c_ceil * ceil
         # 6. him: as filmed, a gentle lift; the edge is mixed by the same matte
