@@ -572,3 +572,11 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | Caption words where Whisper and his transcript differ: he decides line by line (he kept his own "Esther fasted", took the audio's "A woman", "she went", "When the king", "worth it"). Send the numbered list. | `transcript-captions` |
 | Even on a video he cut himself, a filler ("eh") and a repeated word ("between between") he names are cut by exact time, proven by large-v3 and medium, on whole frames. | `cut-plan` 4b |
 | (Found by me) His phone file came in at +0.3 LUFS with 13 percent of samples over full scale: brought down to -14 LUFS with a soft limiter (volume only), else it crackles on every phone. | `sound-mix` FIRST |
+
+## Competence Over Gender, his notes on version 1 (2026-12-13)
+| Note | Now lives in |
+|---|---|
+| He likes it calm. | `vertical-edit` (a video he cut himself) |
+| A corner scene must not hold the small screen for long with half the space empty (Esther: the right side stayed empty until Mordecai came). Go back and forth between full screen and the corner, each corner stretch only while its drawing is filling. | `TalkRoot.tsx`, `vertical-edit` |
+| Story moments can use a few (about 4) small generated pictures in a matching style (ancient, for a Bible story), and the drawn shapes should match the era (ancient Jewish and Persian shapes, not modern icons). | `vertical-edit` |
+| His room: wants a cleaner ceiling (a white POP ceiling, or the existing ceiling made one even pure white), an ash/grey wall instead of yellow, a darker curtain and background, him still bright, like a studio. Never an outline, rim or shadow round him. Asked for the research on how others replace backgrounds, once and for all. | `IMPROVEMENTS.md` background research |
