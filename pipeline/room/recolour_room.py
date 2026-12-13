@@ -2,7 +2,7 @@
 # RECOLOUR ROOM (Competence Over Gender v2, his note 2026-12-13): his OWN room, re-coloured in place, him untouched.
 # What : for every frame, Robust Video Matting finds him (a soft 0..1 matte, hair included). Only the room behind him
 #        changes: the ceiling becomes one even, clean white (plank lines and stains softened away), the yellow wall
-#        becomes ash grey, the curtain and the whole room go dimmer, darker towards the corners. He gets a small lift
+#        becomes ash grey, the curtain keeps its own colours (gently dimmed), the room darker towards the corners, darker towards the corners. He gets a small lift
 #        so he is the brightest thing in the frame.
 # Why  : the phone moves (up to 500 px in this video), so a pasted-in room would slide. Re-colouring the real room
 #        moves with the camera by itself. Nothing is pasted behind him, so no outline or rim can appear: his edge
@@ -25,10 +25,10 @@ ROOM_DIM = 0.62        # the whole room's light, against him
 WALL_GREY = 0.80       # the wall's brightness after it loses its yellow (before ROOM_DIM)
 WALL_TINT = np.array([1.00, 0.985, 0.955])   # BGR: ash with a hint of cool
 CEIL_WHITE = 0.97      # the ceiling's even white (before ROOM_DIM, lifted by CEIL_KEEP below)
-CEIL_DETAIL = 0.06     # how much of the plank lines and stains stay (0 none, 1 all)
 CEIL_KEEP = 0.86       # the ceiling's white, against him (a white ceiling, a touch under his brightness)
 VIGNETTE = 0.38        # corners this much darker (room only)
 LIFT = 1.06            # him: a gentle brightness lift
+CURTAIN_KEEP = 0.88    # the curtain keeps its own colours, only gently dimmed (his note 2026-12-13)
 EDGE_IN = 0.05         # matte values under this count as room
 
 def smooth(x, a, b):
@@ -48,7 +48,7 @@ args = ['ffmpeg', '-loglevel', 'error', '-ss', str(SS), '-i', SRC] + (['-t', str
 dec = subprocess.Popen(args, stdout=subprocess.PIPE)
 enc = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', '30',
                         '-i', '-', '-c:v', 'libx264', '-crf', '15', '-preset', 'fast', '-pix_fmt', 'yuv420p', OUT], stdin=subprocess.PIPE)
-prev_w = None; n = 0
+prev_w = None; prev_c = None; n = 0
 with torch.no_grad():
     while True:
         b = dec.stdout.read(W * H * 3)
@@ -65,33 +65,49 @@ with torch.no_grad():
         hsv = cv2.cvtColor(f, cv2.COLOR_BGR2HSV).astype(np.float32)
         S, V = hsv[..., 1] / 255, hsv[..., 2] / 255
         Hh = hsv[..., 0] * 2                         # degrees
-        # 4. region weights, all smooth (measured on this room: ceiling hue about 30, wall about 42, curtain dark)
-        ceil = (1 - smooth(Hh, 35, 39)) * smooth(V, 0.42, 0.55) * (1 - smooth(S, 0.36, 0.46))
-        wall = smooth(Hh, 35, 39) * (1 - smooth(Hh, 62, 72)) * smooth(S, 0.26, 0.34) * smooth(V, 0.55, 0.68)
-        # room-only pixels: away from his edge band. The weights and the room's light near him are filled in from
-        # the room just outside (never from his edge pixels: the red shirt's edge looked like ceiling and made a glow)
+        # 4. regions (measured on this room: ceiling hue about 30, wall about 42, curtain dark and patterned)
+        #    curtain: wherever the room is dark on average (the wall and ceiling are light)
+        curt = 1 - smooth(cv2.blur(V, (41, 41)), 0.38, 0.46)
+        # room-only pixels: away from his edge band. Weights near him are filled in from the room just outside
+        # (never from his edge pixels: the red shirt's edge looked like ceiling and made a glow)
         m = (cv2.dilate((a[..., 0] > 0.02).astype(np.uint8), np.ones((17, 17), np.uint8)) == 0).astype(np.float32)
-        K = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31))
-        ceil = cv2.morphologyEx((ceil * m).astype(np.float32), cv2.MORPH_CLOSE, K)   # thin dark grooves count as ceiling
         mb = cv2.GaussianBlur(m, (0, 0), 14) + 1e-4
         fill = lambda z: cv2.GaussianBlur(z * m, (0, 0), 14) / mb
-        wgt = np.stack([fill(ceil), fill(wall * m)], -1)
-        wgt = cv2.GaussianBlur(wgt, (0, 0), 4)
+        #    ceiling: the ceiling is one flat surface, so in the picture it is a convex shape with straight edges.
+        #    Take its pixels by colour, join the plank grooves, keep the big pieces, then take their convex hull:
+        #    that reaches every corner and the wall line exactly, with no dark band or smudge at the junction.
+        raw = ((Hh < 35.5) & (S < 0.46) & (V > 0.30) & (m > 0) & (curt < 0.5)).astype(np.uint8)
+        raw = cv2.morphologyEx(raw, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31)))
+        raw = cv2.morphologyEx(raw, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
+        nlab, lab, st, _ = cv2.connectedComponentsWithStats(raw)
+        big = np.isin(lab, [i for i in range(1, nlab) if st[i, 4] > 0.01 * raw.size]).astype(np.uint8)
+        hull = np.zeros_like(big)
+        pts = cv2.findNonZero(big)
+        if pts is not None: cv2.fillConvexPoly(hull, cv2.convexHull(pts), 1)
+        #    the white trim along the junction belongs to the ceiling too (a pale strip just outside the hull)
+        near = cv2.dilate(hull, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41)))
+        trim = (near > 0) & (S < 0.30) & (V > 0.70) & (m > 0)
+        ceil = np.maximum(hull, trim).astype(np.float32)
+        ceil = cv2.morphologyEx(ceil, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
+        ceil = cv2.GaussianBlur(ceil, (0, 0), 1.2)                 # a crisp line, anti-aliased only
+        if prev_c is not None: ceil = 0.3 * prev_c + 0.7 * ceil    # tiny steadying; the camera moves, so no lag
+        prev_c = ceil
+        wall = smooth(Hh, 35, 39) * (1 - smooth(Hh, 62, 72)) * smooth(S, 0.26, 0.34) * smooth(V, 0.50, 0.62)
+        wgt = np.stack([fill(wall * m), fill(curt)], -1)
+        wgt = cv2.GaussianBlur(wgt, (0, 0), 3)
         if prev_w is not None: wgt = 0.6 * prev_w + 0.4 * wgt   # steady in time: no flicker
         prev_w = wgt
-        ceil, wall = wgt[..., 0:1], wgt[..., 1:2]
+        wall, curt = wgt[..., 0:1] * (1 - wgt[..., 1:2]), wgt[..., 1:2]
+        ceil = ceil[..., None]
         # 5. the new room
         Y0 = 0.114 * x[..., 0] + 0.587 * x[..., 1] + 0.299 * x[..., 2]
         Y = (Y0 * m + fill(Y0) * (1 - m))[..., None]
         Yb = cv2.GaussianBlur(Y, (0, 0), 40)[..., None]
-        # the ceiling's own light, averaged over ceiling pixels only (no wall or him mixed in): one even white
-        cw = ceil[..., 0] + 1e-4
-        Yc = (cv2.GaussianBlur(Y[..., 0] * cw, (0, 0), 60) / cv2.GaussianBlur(cw, (0, 0), 60))[..., None]
-        c_ceil = np.clip(CEIL_WHITE * (Yc / 0.66) ** 0.3 + CEIL_DETAIL * (Y - Yc), 0, 1) * np.ones(3)
-        c_room = (Y * np.ones(3) * 0.8 + x * 0.2) * ROOM_DIM * 0.75               # curtain and the rest: dim, nearly colourless
-        c_wall = (Y / np.maximum(Yb, 1e-3)) ** 0.5 * Yb * WALL_GREY * WALL_TINT * ROOM_DIM
-        rest = (1 - wall - ceil).clip(0, 1)
-        room = (c_room * rest + c_wall * wall + c_ceil * ceil * CEIL_KEEP) * VIG
+        c_ceil = CEIL_WHITE * CEIL_KEEP * np.ones(3)                              # one even white, edge to edge
+        c_room = x * CURTAIN_KEEP * VIG                                          # curtain and the rest: their own colours
+        c_wall = (Y / np.maximum(Yb, 1e-3)) ** 0.5 * Yb * WALL_GREY * WALL_TINT * ROOM_DIM * VIG
+        rest = (1 - wall).clip(0, 1)
+        room = (c_room * rest + c_wall * wall) * (1 - ceil) + c_ceil * ceil
         # 6. him: as filmed, a gentle lift; the edge is mixed by the same matte
         him = np.where(a > 0.97, x, fg)                          # solid: as filmed; edge: un-mixed colour
         out = a * np.clip(him * LIFT, 0, 1) + (1 - a) * room
