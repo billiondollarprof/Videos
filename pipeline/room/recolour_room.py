@@ -8,9 +8,11 @@
 #        moves with the camera by itself. Nothing is pasted behind him, so no outline or rim can appear.
 # Use  : python3 recolour_room.py in.mp4 out.mp4 [start_s] [seconds]   (writes video only; sound is muxed later)
 # Never: never change his face, skin, body or shirt (matte > 0.97 is left as filmed, apart from the even lift);
-#        never let anything near him move when he moves: the ceiling's edge comes from two straight lines fitted to
+#        never let anything near him move when he moves: the ceiling's edge is two straight lines, fitted to
 #        the visible wall junctions (his head hides part of the corner; guessing it from what is visible made the
-#        ceiling "shake" in test 2), and nothing in the room is measured from pixels that touch him.
+#        ceiling "shake" in test 2), then carried along with the camera's own motion so they stay locked to the
+#        room while his head hides them (a fresh guess each frame made the line "blink" in test 3), and nothing
+#        in the room is measured from pixels that touch him.
 # ============================================================
 import sys, subprocess, numpy as np, torch, cv2, os
 
@@ -42,28 +44,48 @@ ELL = lambda k: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))
 
 # --- 2. The ceiling's edge: straight lines fitted to the visible junctions ---
 def ceiling_lines(big, near_him):
-    """Fit one straight line to each visible edge of the ceiling where it meets a wall. Returns [(nx, ny, c)],
-    the ceiling side being nx*x + ny*y < c. Edge points next to him or the frame border are not used."""
+    """Fit one straight line to each visible edge of the ceiling where it meets a wall. Returns {group: (nx, ny, c)},
+    the ceiling side being nx*x + ny*y < c. Group 0 is the right-hand wall junction, group 1 the left-hand one.
+    Edge points next to him or the frame border are not used. A group with too few points is left out."""
     g = cv2.GaussianBlur(big.astype(np.float32), (0, 0), 4)
     gy, gx = np.gradient(g)
     edge = (cv2.morphologyEx(big, cv2.MORPH_GRADIENT, ELL(3)) > 0) & ~near_him
     edge[:8, :] = edge[-8:, :] = False; edge[:, :8] = edge[:, -8:] = False
     ys, xs = np.nonzero(edge)
-    if len(xs) < 60: return []
+    out = {}
+    if len(xs) < 150: return out
     nx, ny = -gx[ys, xs], -gy[ys, xs]                   # outward normal (away from the ceiling)
     ang = np.degrees(np.arctan2(ny, nx))
-    lines = []
-    for lo, hi in ((-20, 75), (75, 170)):              # the right-hand wall junction, the left-hand one
+    for gi, (lo, hi) in enumerate(((-20, 75), (75, 170))):
         k = (ang >= lo) & (ang < hi)
-        if k.sum() < 60: continue
+        if k.sum() < 150: continue                     # too little of this edge is visible: do not trust it
         P = np.stack([xs[k], ys[k]], 1).astype(np.float32)
         vx, vy, x0, y0 = cv2.fitLine(P, cv2.DIST_HUBER, 0, 0.01, 0.01).ravel()
         n = np.array([vy, -vx])
         if n @ np.array([nx[k].mean(), ny[k].mean()]) < 0: n = -n   # point out of the ceiling
         res = np.abs(P @ n - (n @ [x0, y0]))
-        if np.median(res) > 6: continue                # not a straight edge: do not trust it
-        lines.append((n[0], n[1], n @ [x0, y0]))
-    return lines
+        if np.median(res) > 4: continue                # not a straight edge: do not trust it
+        out[gi] = (n[0], n[1], float(n @ [x0, y0]), P.mean(0))
+    return out
+
+def camera_motion(g0, g1, mask):
+    """How the room moved between two frames (a similarity: shift, turn, zoom), from corners in the room only."""
+    p0 = cv2.goodFeaturesToTrack(g0, 400, 0.01, 12, mask=mask)
+    if p0 is None or len(p0) < 12: return None
+    p1, ok, _ = cv2.calcOpticalFlowPyrLK(g0, g1, p0, None, winSize=(21, 21), maxLevel=3)
+    ok = ok.ravel() == 1
+    if ok.sum() < 12: return None
+    M, inl = cv2.estimateAffinePartial2D(p0[ok], p1[ok], method=cv2.RANSAC, ransacReprojThreshold=2.0)
+    return M
+
+def move_line(line, M):
+    """Carry a line (n . p = c) along with the camera motion M (p' = L p + t)."""
+    nx_, ny_, c_ = line
+    L, t = M[:, :2], M[:, 2]
+    n2 = np.linalg.inv(L).T @ np.array([nx_, ny_])
+    c2 = c_ + n2 @ t
+    k = np.linalg.norm(n2)
+    return (n2[0] / k, n2[1] / k, c2 / k)
 
 # --- 3. The matte model (RVM, GPL-3.0, see THIRD_PARTY.md) ---
 model = torch.jit.load(os.path.join(HERE, '..', '..', 'models', 'rvm_mobilenetv3.torchscript')).eval()
@@ -74,7 +96,7 @@ args = ['ffmpeg', '-loglevel', 'error', '-ss', str(SS), '-i', SRC] + (['-t', str
 dec = subprocess.Popen(args, stdout=subprocess.PIPE)
 enc = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', '30',
                         '-i', '-', '-c:v', 'libx264', '-crf', '15', '-preset', 'fast', '-pix_fmt', 'yuv420p', OUT], stdin=subprocess.PIPE)
-prev_w = None; prev_lines = []; n = 0
+prev_w = None; prev_gray = None; tracked = {}; n = 0
 with torch.no_grad():
     while True:
         b = dec.stdout.read(W * H * 3)
@@ -109,21 +131,34 @@ with torch.no_grad():
         nlab, lab, st, _ = cv2.connectedComponentsWithStats(raw)
         big = np.isin(lab, [i for i in range(1, nlab) if st[i, 4] > 0.01 * raw.size]).astype(np.uint8)
         near_him = cv2.dilate(hm, ELL(61)) > 0
-        lines = ceiling_lines(big, near_him) if big.sum() > 0 else []
-        if len(lines) < len(prev_lines) and big.sum() > 0.05 * big.size: lines = lines or prev_lines
-        if prev_lines and len(lines) == len(prev_lines):          # a light steadying of each line
-            lines = [tuple(0.35 * np.array(p) + 0.65 * np.array(q)) for p, q in zip(prev_lines, lines)]
-        prev_lines = lines
-        if big.sum() == 0:
+        # 6b. lock each ceiling line to the room: carry last frame's line with the camera's motion, then nudge it
+        #     towards this frame's fit only when the fit agrees. When his head hides a line, it keeps its place.
+        #     (Fitting fresh each frame made the left line jump on and off when he raised his head: room test 3.)
+        gray = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
+        if prev_gray is not None and tracked:
+            M = camera_motion(prev_gray, gray, ((m > 0) & ~near_him).astype(np.uint8) * 255)
+            if M is not None: tracked = {k: move_line(v, M) for k, v in tracked.items()}
+        prev_gray = gray
+        fits = ceiling_lines(big, near_him) if big.sum() > 0 else {}
+        for gi, (nx_, ny_, c_, ctr) in fits.items():
+            if gi not in tracked:
+                tracked[gi] = (nx_, ny_, c_); continue
+            px, py, pc = tracked[gi]
+            if np.degrees(np.arccos(np.clip(px * nx_ + py * ny_, -1, 1))) > 3: continue   # disagrees: ignore
+            if abs(px * ctr[0] + py * ctr[1] - pc) > 12: continue                            # disagrees: ignore
+            q = 0.25                                                                     # a gentle nudge
+            v = np.array([px, py]) * (1 - q) + np.array([nx_, ny_]) * q; v /= np.linalg.norm(v)
+            tracked[gi] = (v[0], v[1], pc * (1 - q) + c_ * q)
+        if big.sum() == 0 and not tracked:
             ceil = np.zeros((H, W), np.float32)
+        elif len(tracked) == 2:
+            ceil = np.ones((H, W), np.float32)                                   # the ceiling is above both lines
         else:
-            # inside every fitted line, and inside the hull of the ceiling pixels for the sides no line covers
             pts = cv2.findNonZero(big); hull = np.zeros_like(big)
-            cv2.fillConvexPoly(hull, cv2.convexHull(pts), 1)
-            ceil = cv2.dilate(hull, ELL(61)).astype(np.float32) if lines else hull.astype(np.float32)
-            for nx_, ny_, c_ in lines:
-                ceil *= np.clip(0.5 - (nx_ * xx + ny_ * yy - c_) / 1.5, 0, 1)   # a crisp, anti-aliased straight edge
-            if not lines: ceil = cv2.GaussianBlur(ceil, (0, 0), 1.2)
+            if pts is not None: cv2.fillConvexPoly(hull, cv2.convexHull(pts), 1)
+            ceil = cv2.GaussianBlur(hull.astype(np.float32), (0, 0), 1.2)
+        for nx_, ny_, c_ in tracked.values():
+            ceil = ceil * np.clip(0.5 - (nx_ * xx + ny_ * yy - c_) / 1.5, 0, 1)   # a crisp, anti-aliased straight edge
         ceil = ceil[..., None]
         # 7. the wall and the curtain (smooth weights, filled under his edge, steady in time)
         wall = smooth(Hh, 33, 37) * (1 - smooth(Hh, 62, 72)) * smooth(S, 0.18, 0.26) * (1 - curt)
@@ -140,6 +175,10 @@ with torch.no_grad():
         c_ceil = np.clip(CEIL_WHITE * (Yc / ref) ** CEIL_SHADE + CEIL_DETAIL * (Yv - Yc), 0, 1) * np.ones(3)
         c_wall = Yv * WALL_PAINT * WALL_TINT * VIG
         c_room = xr * CURTAIN_KEEP * VIG
+        hsr = cv2.cvtColor((np.clip(xr, 0, 1) * 255).astype(np.uint8), cv2.COLOR_BGR2HSV).astype(np.float32)
+        wallpix = smooth(hsr[..., 0] * 2, 33, 37) * (1 - smooth(hsr[..., 0] * 2, 62, 72)) * smooth(hsr[..., 1] / 255, 0.2, 0.28) \
+                  * smooth(hsr[..., 2] / 255, 0.50, 0.58) * (1 - smooth(curt[..., 0], 0.75, 0.95))
+        c_room = c_room * (1 - wallpix[..., None]) + c_wall * wallpix[..., None]   # no yellow strip at the curtain's top
         room = (c_room * (1 - wall) + c_wall * wall) * (1 - ceil) + c_ceil * ceil
         # 9. him: as filmed, a gentle lift; the edge is mixed by the same matte
         him = np.where(a > 0.97, x, fg)
