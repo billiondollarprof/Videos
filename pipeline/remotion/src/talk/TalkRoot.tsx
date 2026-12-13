@@ -211,6 +211,8 @@ const SceneArt: React.FC<{s: Scene; t: number}> = ({s, t}) => {
   if (s.kind === 'photo') {
     // a picture in an arched frame beside his video; the heading and lines under them
     const tog = s.at.together ? ease(t, s.at.together, s.at.together + 1.2) : 0;
+    const out1 = s.at.together ? ease(t, s.at.together, s.at.together + 0.45) : 0;          // the old line leaves first
+    const in2 = s.at.together ? ease(t, s.at.together + 0.5, s.at.together + 1.0) : 0;      // then the new one comes in
     const rolesK = s.at.roles ? A('roles') : 0;
     const lx = 330 + 40 * tog, rx = 750 - 40 * tog;
     return (
@@ -229,8 +231,8 @@ const SceneArt: React.FC<{s: Scene; t: number}> = ({s, t}) => {
               <Label x={lx} y={1150} k={rolesK} t="Esther" size={52} color={C.yellow} w={360} />
               <Label x={rx} y={1150} k={rolesK} t="Mordecai" size={52} color={C.yellow} w={360} />
               <path d={`M${lx + 100} 1185 H${rx - 140}`} stroke={C.yellow} strokeWidth={6} strokeLinecap="round" opacity={tog} />
-              <Label x={540} y={1250} k={rolesK * (1 - tog)} t={T.roles} size={54} w={940} />
-              <Label x={540} y={1250} k={tog} t={T.together} size={54} w={940} color={C.yellow} />
+              <Label x={540} y={1250} k={rolesK * (1 - out1)} t={T.roles} size={54} w={940} />
+              <Label x={540} y={1250} k={in2} t={T.together} size={54} w={940} color={C.yellow} />
             </g>
           ) : null}
         </svg>
