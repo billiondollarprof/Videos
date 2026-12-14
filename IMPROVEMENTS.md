@@ -309,3 +309,12 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
 - Canva tip: when its design-generation credits run out, swap a picture into an existing design with
   `edit-design` (update_fill on the page background) and export that page. Editing used no credits.
 - Not kept: repainting his room (4 tests). On a handheld video it looked fake. Shelved at his request.
+
+## Competence Over Gender v3 (2026-12-14)
+- His ceiling idea: the whiter peeled patches brought down to one clean brown (`pipeline/room/even_ceiling.py`),
+  measured once for the whole video. The brown behind his head barely changes, so nothing flickers. Only big
+  stretches of ceiling count, so the shine on his face is never touched (the first try tinted his nose green).
+  About 12 minutes for a 2 minute video, with no matting model.
+- `pipeline/remotion/patch_render.sh`: re-renders only the changed seconds. 3 seconds took 2 min 20 s instead of a
+  20 minute full render. Tested: every frame lines up with the full render (0.3 average difference, re-saving only)
+  and the frame count stays 4036.

@@ -14,7 +14,7 @@ set -euo pipefail
 ENTRY=$1; COMP=$2; PROPS=$3; OLD=$4; NEW=$5; shift 5
 FPS=30
 TMP=$(mktemp -d)
-N=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 "$OLD")
+N=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 "$OLD" | tr -dc 0-9)
 echo "old video: $N frames"
 
 # 1. render each changed range (a little wider, 0.5 s each side, so every fade is complete)
@@ -46,7 +46,7 @@ subprocess.run(['ffmpeg', '-loglevel', 'error', '-y'] + inputs + ['-filter_compl
 EOF
 
 # 3. the frame count must match exactly, or the sound would drift
-M=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 "$NEW")
+M=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 "$NEW" | tr -dc 0-9)
 rm -rf "$TMP"
 if [ "$M" != "$N" ]; then echo "FRAME COUNT CHANGED: $N -> $M. Do a full render." >&2; exit 1; fi
 echo "patched: $NEW ($M frames, same as before)"
