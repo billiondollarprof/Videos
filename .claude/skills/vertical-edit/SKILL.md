@@ -72,6 +72,11 @@ exactly what was checked and what was not.
 
 ## 7. His notes
 Skill `lesson` for every note: write it in `LESSONS.md`, put the rule where it belongs, then fix.
+**Render time makes editing hard for him (2026-12-14).** A note that touches a few seconds of the Remotion layer:
+`bash pipeline/remotion/patch_render.sh <entry> <Comp> <props> old_silent.mp4 new_silent.mp4 <start> <end> ...`
+re-renders only those seconds (about 2 minutes) and checks the frame count; mux the sound once afterwards. A change
+to the footage under everything (grade, cut, ceiling) still needs the full render: start it at once in the
+background and send him stills of the change while it runs.
 **Do not re-render the long video for a small note.** Most notes touch one layer: a caption
 colour, a sound, a label. Collect his notes first, change them together, render once.
 
