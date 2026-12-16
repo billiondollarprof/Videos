@@ -20,3 +20,9 @@ illustrative video and motion graphics coming in between the talk. Free, no cred
 3. Make the pictures (FLUX), the motion scenes (Remotion), download the stock clips.
 4. Render with `vlog_render.py` (cached, all cores), mix with `vlog_mix.py`, run the checks in `quality-loop`.
 Cost: no money. Machine time for 3 minutes of video with about 12 scenes: roughly 30 minutes.
+
+## What the reference video ("Bad Habits", 117 s) teaches
+- Style A, story scenes: illustrated pictures, slow camera push-ins, colour grade shifts, falling snow. Free route: FLUX pictures plus push-ins and particles in `vlog_render.py` or Remotion. The characters will not move their limbs.
+- Style B, explainer: black background, one stick figure, one icon per idea, icons pop in on the word. Free route: Remotion SVG scenes. No AI needed. This is the best match for free.
+- Captions: one word at a time, yellow for key words. We already have `karaoke` and word timings.
+- Pace: a new picture or a new icon about every 1 to 3 seconds.
