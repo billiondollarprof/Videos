@@ -43,3 +43,9 @@ Thumbnail: "STOP DELETING EMAILS!" + envelope with a red "9,700" badge + "DO THI
 earlier version said "CLAUDE DOES IT FREE"). Video title options (the title carries the answer):
 "Stop Deleting Emails by Hand: Use Claude Instead (Free)"; "How to Clean Your Gmail with Claude";
 "Let Claude Clean Your Gmail Inbox for You (Free Plan)".
+
+## Log (newest last)
+
+Each time this skill is improved, add one dated line: what went wrong, and what changed.
+
+- 2026-12-21: log started. Earlier changes are in the git history of this folder.

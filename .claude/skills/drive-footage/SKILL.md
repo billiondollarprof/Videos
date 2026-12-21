@@ -26,3 +26,9 @@ video. So the connector only **finds** the files, and `curl` downloads them.
 
 ## Sending the finished video back
 A file sent in the chat (SendUserFile) reaches his phone. Keep it under about 150 MB.
+
+## Log (newest last)
+
+Each time this skill is improved, add one dated line: what went wrong, and what changed.
+
+- 2026-12-21: log started. Earlier changes are in the git history of this folder.

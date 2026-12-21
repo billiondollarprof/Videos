@@ -55,3 +55,9 @@ below -1.5 dB (measured on the encoded file), and prints the result.
 
 ## Not done yet (asked for later)
 - A "subscribe and ring the bell" animation on the end card. He said skip it for now.
+
+## Log (newest last)
+
+Each time this skill is improved, add one dated line: what went wrong, and what changed.
+
+- 2026-12-21: log started. Earlier changes are in the git history of this folder.

@@ -15,3 +15,9 @@ description: Line up a screen recording with a face recording of the same sessio
 4. Cross-check with the words: the time of his cue words in `aligned_words.json`
    should be within 0.2 s of `screen_offset`.
 5. Stop if a match is under 0.6. The files may not be the same session.
+
+## Log (newest last)
+
+Each time this skill is improved, add one dated line: what went wrong, and what changed.
+
+- 2026-12-21: log started. Earlier changes are in the git history of this folder.

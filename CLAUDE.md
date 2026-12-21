@@ -153,6 +153,8 @@ Labelled, numbered sections inside. Written for the slowest engineer in the room
 Skills live in `.claude/skills/`. **Anything done more than twice becomes a skill.**
 When a skill fails, it stops at the failing step and says which. Fix the cause, or fix
 the skill in the same change and say so. Never skip a step.
+Every skill ends with a Log (newest last): each improvement adds one dated line,
+what went wrong and what changed (Anthony, 2026-12-21).
 
 | Job | Skill |
 |---|---|

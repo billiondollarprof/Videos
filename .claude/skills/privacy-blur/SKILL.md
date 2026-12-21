@@ -35,3 +35,9 @@ from it (on video 1: "About 9,700 promotions", the real number Claude gave him).
 ## Faces (his rule, 2026-12-03)
 Never blur a face unless he asks, students included ("Don't blur anybody's face. I didn't ask you for that.").
 `face_blur.py` mode `none` still strips the photo's GPS and blurs names written on walls (`RECTS`).
+
+## Log (newest last)
+
+Each time this skill is improved, add one dated line: what went wrong, and what changed.
+
+- 2026-12-21: log started. Earlier changes are in the git history of this folder.

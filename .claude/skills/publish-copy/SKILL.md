@@ -46,3 +46,9 @@ YouTube: search Anthony Nwobosi. #Claude #Gmail #AI #Productivity"
 
 ## 5. Check
 No em dashes, British English, no number or claim that is not in the video, chapters in order.
+
+## Log (newest last)
+
+Each time this skill is improved, add one dated line: what went wrong, and what changed.
+
+- 2026-12-21: log started. Earlier changes are in the git history of this folder.

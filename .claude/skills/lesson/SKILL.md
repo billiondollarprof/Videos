@@ -17,3 +17,9 @@ editing playbook).
 3. Fix the video.
 4. Tell him in one line: what changed in the video, and which rule or skill now holds it.
 5. Commit with a message naming the note.
+
+## Log (newest last)
+
+Each time this skill is improved, add one dated line: what went wrong, and what changed.
+
+- 2026-12-21: log started. Earlier changes are in the git history of this folder.

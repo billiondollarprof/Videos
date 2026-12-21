@@ -103,3 +103,9 @@ Give the length it comes to at his speed (`project.json` `speed`, 1.1 now). He c
    It transcribes the finished video with the medium model and lists every tic still in it,
    silences inside the talk, and the word match. Anything listed becomes a time cut; rebuild.
    A small-model transcript is not enough: it hears "cool" for "full" and hides real faults.
+
+## Log (newest last)
+
+Each time this skill is improved, add one dated line: what went wrong, and what changed.
+
+- 2026-12-21: log started. Earlier changes are in the git history of this folder.

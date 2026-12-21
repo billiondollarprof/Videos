@@ -45,3 +45,9 @@ not taken. Find them fast: a stretch whose colours differ from the host's usual 
 to `pipeline/16_cut_clip_library.py` and run it. Crop the reference's own burned-in caption off when the clip is used.
 Find inserts: sample the reference at 5 frames a second, compare each frame's colour histogram with the median frame
 (Bhattacharyya distance over the median + 0.18), keep stretches of 0.6 s or longer, one contact sheet per stretch.
+
+## Log (newest last)
+
+Each time this skill is improved, add one dated line: what went wrong, and what changed.
+
+- 2026-12-21: log started. Earlier changes are in the git history of this folder.

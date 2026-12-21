@@ -31,3 +31,9 @@ Cheap means: never watch it whole. Measure it, and look at a few grids of stills
 209 words a minute with no dead air. A bold claim as the first sentence. Within 30 s:
 "this video isn't about me... a roadmap for you". Music under the voice from the start.
 Ends by pointing to another video.
+
+## Log (newest last)
+
+Each time this skill is improved, add one dated line: what went wrong, and what changed.
+
+- 2026-12-21: log started. Earlier changes are in the git history of this folder.

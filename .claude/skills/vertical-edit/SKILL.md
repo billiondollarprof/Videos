@@ -98,3 +98,9 @@ Captions, colour grade and calm animation only. No cutting (unless he names a fi
 4. `pipeline/remotion/src/talk/TalkRoot.tsx` draws the rest from one JSON (words, shots, headroom lines, corner scenes):
    slow zooms per sentence, a few mirror flips, lines on a navy pill in the headroom, corner scenes where his video
    glides to the top-left and an SVG scene fills the rest. He is never taken off the screen. No sound effects.
+
+## Log (newest last)
+
+Each time this skill is improved, add one dated line: what went wrong, and what changed.
+
+- 2026-12-21: log started. Earlier changes are in the git history of this folder.

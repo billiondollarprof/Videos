@@ -70,3 +70,9 @@ at full scale. Clipping cannot be undone (declipping filters do not rebuild a wa
 of his own recording (within 6 dB). Check: the voiced average, the pauses and the top of the 3 to 9 kHz band of the clip
 against the rest. Tell him the distortion is in the recording and can only be made less noticeable.
 Never put a pop sound on captions.
+
+## Log (newest last)
+
+Each time this skill is improved, add one dated line: what went wrong, and what changed.
+
+- 2026-12-21: log started. Earlier changes are in the git history of this folder.

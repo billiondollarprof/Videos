@@ -36,3 +36,9 @@ Cheap on purpose: no new transcription, no new cut list. Only the build steps ru
 Speed is applied in the same pass as the cuts (`setpts` on the picture, `atempo` on the
 voice, which keeps the pitch). Speeding the finished video instead would re-encode it
 twice and let the sound effects drift off their moments.
+
+## Log (newest last)
+
+Each time this skill is improved, add one dated line: what went wrong, and what changed.
+
+- 2026-12-21: log started. Earlier changes are in the git history of this folder.

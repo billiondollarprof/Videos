@@ -45,3 +45,9 @@ The caption said "understanding" where he said "organic": my fix, not Whisper's 
 fix that turns a word into a different word, while both Whisper passes heard the original, to `work/caption_review.json`,
 and `17_quality_check.py` check 15 fails until each is heard again (the large Whisper model on that 4 s, fed as numpy)
 and either corrected or put in `FIX_OK`. If still unsure, ask him and say which word.
+
+## Log (newest last)
+
+Each time this skill is improved, add one dated line: what went wrong, and what changed.
+
+- 2026-12-21: log started. Earlier changes are in the git history of this folder.

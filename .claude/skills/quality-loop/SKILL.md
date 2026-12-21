@@ -63,3 +63,9 @@ render, mix, check. A sound change alone: only bold_voice, mix, check.
 A check that passes a video he then calls bad is the check's fault. Calibrate it on the version he complained about (it must
 FAIL that one) and the fixed one (it must PASS), write both numbers in the script header, and say so in LESSONS.md.
 Example: check 1b first ran DeepFilterNet over the final voice and scored the cleaner v3 WORSE than v2; it was replaced.
+
+## Log (newest last)
+
+Each time this skill is improved, add one dated line: what went wrong, and what changed.
+
+- 2026-12-21: log started. Earlier changes are in the git history of this folder.

@@ -57,3 +57,9 @@ Compare frame-to-frame change in the room (away from him) in the output against 
 output must not change more than the raw does, especially in a band around his head. Then tile 2 seconds of
 frames where he moves his head most (`ffmpeg ... -vf "crop=...,scale=280:200,tile=6x6"`) and look: every line in
 the room must sit in the same place relative to the room in every tile.
+
+## Log (newest last)
+
+Each time this skill is improved, add one dated line: what went wrong, and what changed.
+
+- 2026-12-21: log started. Earlier changes are in the git history of this folder.

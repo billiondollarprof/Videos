@@ -135,3 +135,9 @@ and a change redraws only the pieces it touches (a caption fix took 20 seconds, 
 Copy `pipeline/templates/voiceover_vlog/` (edit list, voice cut, captions) into the project's `scripts/`; read its README.
 Clean the voice with `04d_deepfilter.py`, finish it with `QUIET=1 bold_voice.py`, mix with `SFX_STYLE = "mixed"`, and go
 round `quality-loop` until ALL PASS before he sees anything.
+
+## Log (newest last)
+
+Each time this skill is improved, add one dated line: what went wrong, and what changed.
+
+- 2026-12-21: log started. Earlier changes are in the git history of this folder.
