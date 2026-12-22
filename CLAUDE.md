@@ -29,6 +29,14 @@ which git ignores. Finished videos go to Google Drive, never here.
 - **The one exception:** anything that would put a false claim, a private detail or
   someone else's copyright in front of the public. Say so plainly and wait.
 
+## 2a. How we work (his answers, 2026-12-22)
+
+1. One review round before he sees a draft he will post (fresh reviewer on the frames).
+2. Long job: one line of plan first, then short updates at big steps.
+3. Big job: time, model tier and effort level first, then wait for his yes.
+4. Tiny faults in the same file: fix and say after. Bigger extras: list at the end. Never his footage, face or voice.
+5. Check what changed once. Do not redo what passed.
+
 ## 3. His hardware
 
 Anthony has a **phone and an iPad, no laptop**. He cannot run anything. He watches
