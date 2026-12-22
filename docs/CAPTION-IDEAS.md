@@ -31,4 +31,5 @@ Low on the screen (never over a face), a soft dark scrim, outline, ordinary word
 | Life video 1 | base | low, not over the face; more style |
 | Hospital vlog v1 to v3 | base + personality | "more personality"; **v3 is the one he posted** |
 | Hospital vlog v4 (a test, never posted) | base + personality + karaoke | he said the study was for the NEXT videos, not for a re-render |
+| Just start v1 (2026-12-22) | karaoke (spoken word yellow), 1 to 3 words, plus drawings on the wall | waiting for his note |
 | **Next video** | base + karaoke (or another banked idea) | pick one new idea, log it |

@@ -318,3 +318,9 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
 - `pipeline/remotion/patch_render.sh`: re-renders only the changed seconds. 3 seconds took 2 min 20 s instead of a
   20 minute full render. Tested: every frame lines up with the full render (0.3 average difference, re-saving only)
   and the frame count stays 4036.
+
+## Just start, version 1 (2026-12-22)
+- Marker drawings on his real wall, with a stick man in his red shirt who acts out the story (`pipeline/wall_drawings/`).
+- Two takes become one story: framing and light matched, so the change of take is hard to see.
+- His real apps on a split screen, him below: the typed request, the question, the finished Word file, in step with his words.
+- 5 minute full render instead of about 40.

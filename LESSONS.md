@@ -599,3 +599,11 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | Where he searches for a word out loud ("that column... is it a cell? No. The row"), keep only the right one: here it is "row" (one member per row; it turns from red to green when the message is sent). | `cut-plan` 3 |
 | In his transcript, "amuses", never "abuses". | captions |
 | Plan approved (2026-12-22): order hook, start, learning, mess, turn, now, close; about 4 minutes at 1.1; both takes flipped so the shirt reads correctly; "I reached out" is the true version, "they reached out to me" is cut. The wall stays as filmed. Drawings go on the empty wall beside him. | his project |
+
+## Just start, version 1 (2026-12-22)
+- A fresh reviewer found what I had passed: drawings touching his face when he leans in, a naira sign that read as "NO",
+  an app screen left blank for 10 seconds, endings gone in half a second. Now `render.py free` measures his face through the
+  whole scene, and every payoff is checked for how long it stays.
+- Colour matching two takes: a full match greyed his face. A third of the way, as plain light, is enough.
+- A tic that runs into the word before it stays in. Never risk clipping a word to remove a "yeah".
+- His apps are filmed from their practice screens with made-up names, in a copy, never the live app or a client name.
