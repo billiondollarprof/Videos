@@ -598,3 +598,4 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | No breath between phrases: words back to back. But never cut into a word ("make sure not to cut out any place where my word is"). | `cut-plan` 4b, `quality-loop` check 10 |
 | Where he searches for a word out loud ("that column... is it a cell? No. The row"), keep only the right one: here it is "row" (one member per row; it turns from red to green when the message is sent). | `cut-plan` 3 |
 | In his transcript, "amuses", never "abuses". | captions |
+| Plan approved (2026-12-22): order hook, start, learning, mess, turn, now, close; about 4 minutes at 1.1; both takes flipped so the shirt reads correctly; "I reached out" is the true version, "they reached out to me" is cut. The wall stays as filmed. Drawings go on the empty wall beside him. | his project |
