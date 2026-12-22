@@ -324,3 +324,4 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
 - Two takes become one story: framing and light matched, so the change of take is hard to see.
 - His real apps on a split screen, him below: the typed request, the question, the finished Word file, in step with his words.
 - 5 minute full render instead of about 40.
+- **Approved at version 1, no changes.** The best so far for a story told to the camera: start here.

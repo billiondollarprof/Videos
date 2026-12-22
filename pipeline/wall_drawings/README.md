@@ -15,3 +15,6 @@ Run inside `projects/<name>/work/` (git ignores it). Raw takes are `../raw/v1.mp
 
 Never: leave a finished drawing up under about 1 second, or use lettering under 32 pixels.
 Run 2 large listening jobs at most beside nothing else: 4 beside an app build ran out of memory.
+
+Why it works (his words, 2026-12-22): "the attention grabber". Draw the scene he is describing, not a symbol for it,
+let it draw itself while he says it, and keep the same stick man all through the story.

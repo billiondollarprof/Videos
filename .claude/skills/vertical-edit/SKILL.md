@@ -98,3 +98,9 @@ Captions, colour grade and calm animation only. No cutting (unless he names a fi
 4. `pipeline/remotion/src/talk/TalkRoot.tsx` draws the rest from one JSON (words, shots, headroom lines, corner scenes):
    slow zooms per sentence, a few mirror flips, lines on a navy pill in the headroom, corner scenes where his video
    glides to the top-left and an SVG scene fills the rest. He is never taken off the screen. No sound effects.
+
+## A story told to the camera, steady phone, empty wall beside him
+
+Use the marker drawings: `pipeline/wall_drawings/README.md` has the steps. He approved it at version 1 (2026-12-22) and
+called the drawings "the attention grabber". Each drawing acts out what he is saying, while he says it, and never touches
+his face. Have a fresh reviewer look at the frames before he sees it.

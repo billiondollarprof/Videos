@@ -607,3 +607,6 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 - Colour matching two takes: a full match greyed his face. A third of the way, as plain light, is enough.
 - A tic that runs into the word before it stays in. Never risk clipping a word to remove a "yeah".
 - His apps are filmed from their practice screens with made-up names, in a copy, never the live app or a client name.
+- **His verdict (2026-12-22): version 1 approved as it is, the first time a version 1 needed no changes.** "The drawing is the
+  attention grabber... it's kind of giving you the proper imagination of the scenario that is being played out." The drawings
+  work because they draw themselves while he talks and act out the exact thing he is saying.
