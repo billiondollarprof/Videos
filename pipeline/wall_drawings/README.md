@@ -20,3 +20,9 @@ Run 2 large listening jobs at most beside nothing else: 4 beside an app build ra
 
 Why it works (his words, 2026-12-22): "the attention grabber". Draw the scene he is describing, not a symbol for it,
 let it draw itself while he says it, and keep the same stick man all through the story.
+
+## The painted rough wall (2026-12-23)
+Phone on a stand, camera still. `plate.py` builds the empty room from the footage, `wallpaint.py` paints it once (krokro, clean table), `base.py`
+cuts him out whole and puts him over it. Model: `rvm_mobilenetv3_fp32.onnx` from the RobustVideoMatting v1.0.0 release, in `models/`.
+The shapes of the table and the iPad at the top of `wallpaint.py` are measured for one framing: measure them again for a new one.
+About 4 frames a second with 4 parts at once. Render the picture once, then lay drawings and captions on top.

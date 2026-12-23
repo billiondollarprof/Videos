@@ -636,3 +636,13 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | When he raised his hand, his palm had blue patches (0:39 to 0:41), "almost unreal". Cause: the coloured light finds the wall by its colour. His palm is much paler than his face, so it was taken for wall. We checked the face and the wall, and never a frame with a raised hand. | `look.py` header, skill `vertical-edit` |
 | Next time there is any coloured light: cut the whole person out first (body, arms, hands), so the light can only land behind him. Then look at EVERY raised hand, palm open, beside the frame without the light. Never deliver without that. | same |
 | The posted video is not re-edited. | |
+
+## "Perfect the way I am" (his story, three takes), his brief (2026-12-23)
+| Note | Now lives in |
+|---|---|
+| Three takes of one story: take the best parts of each and build one whole video. V3 carries the story, V1 and V2 start better. No breath, no silence, no repeats, same shape as "Just start". | `cut-plan`, his project |
+| The painted wall on "Just start" was too smooth, "almost looking like a board". A painted wall needs krokro (rough cast: small stones in the plaster), like his real yellow wall. | `pipeline/wall_drawings/wallpaint.py` |
+| Check the hands whenever light or colour is added. Now the wall is a separate picture behind a full cut-out of him, so its colour cannot reach his skin. | `pipeline/wall_drawings/base.py` |
+| Soft light and smoothness on the face. | `base.py` (`soft`) |
+| Clean the table every time. A cracked switch or fan regulator on the wall: remove it, or replace it with a new one. | `vertical-edit` |
+| (Found by me) A colour rule for "old wall between arm and body" also matched his palms. Show the mask on 60 or more moments before trusting it. Real gaps match the empty room evenly; palms do not. | `pipeline/wall_drawings/gapfix.py` |
