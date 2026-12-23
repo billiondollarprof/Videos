@@ -332,3 +332,12 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
 - Full render in under 4 minutes.
 - What the reviewer caught: the best picture came at 4 seconds, now 1.5. A joke needs its ending on screen before the page turns.
 - He watched version 2 and closed it: "We are done with that."
+
+## Movement, version 2 (2026-12-23)
+- Every word whole: short stops inside a phrase are left alone, and the final voice is read back by a tool that is not shown the script.
+- Captions follow his chin, so they are never on his mouth.
+
+## Ahead ahead (2026-12-23)
+- A dark night recording made even from start to end: brightness, skin colour and grain. His own curtain stays, with soft blue and purple light on it.
+- 51 drawings above his head, one for each thing he says, none used before.
+- 5:23 of talking cut to 2:46.

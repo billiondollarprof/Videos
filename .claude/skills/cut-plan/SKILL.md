@@ -105,6 +105,7 @@ Give the length it comes to at his speed (`project.json` `speed`, 1.1 now). He c
    A small-model transcript is not enough: it hears "cool" for "full" and hides real faults.
 
 - **Measure levels on a float WAV** (`-c:a pcm_f32le`), not a 16 bit one: the quiet parts measure wrong on whole numbers (2026-12-23).
+- **A loud phone recording can go far over full scale and still be whole.** Decode it as decimals first and turn it down after. Going straight to whole numbers breaks it (2026-12-23).
 
 - **Never clip a word** (Anthony, 2026-12-23: "there are places where you cut off my word"). This wins over the pause caps above.
   1. A gap under 0.18 s inside a phrase is never shortened. It is the tongue stopping the air before t, k, p or d.

@@ -38,3 +38,9 @@ Model: `rvm_mobilenetv3_fp32.onnx` from the RobustVideoMatting v1.0.0 release, i
 - Words on a drawing are his own words. Nothing he did not say.
 - Keep big words 20 px or more from the edge of the screen, with the slow zoom counted in.
 - Whole words: after `cut.py`, list every raw word the cut leaves out, and every sound left out within 0.35 s of a kept piece. Then run `hear_blind.py` **before** the long render.
+
+## When his face fills the frame, or it was filmed at night
+- `base_night.py` in place of `base.py`: keeps his own background, evens out a recording that gets darker, puts soft light on it.
+- Drawings go in one band above his head (760 wide by 310 high, placed at 84, 84, scale 1.2). Dim the top of the background all through, never him.
+- `chin.py` measures chin and forehead 5 times a second. Use it for the caption height and to check the band is free.
+- `mapw.py` moves word times from the raw recording onto the cut, by overlap. Going by the middle of a word lost the first word of a phrase.

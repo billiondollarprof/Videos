@@ -663,3 +663,15 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | (Found by the reviewer) Bright wall in the small gap between arm and body looks like a hole in him. Low in the frame, put that gap in shadow. | `pipeline/wall_drawings/README.md` |
 | (Found by the reviewer) A drawing said "while you sleep", which he never said. Words on a drawing are his words, or they stay off. | `pipeline/wall_drawings/README.md` |
 | He watched version 1: "It's good, but there are places where you cut off my word" (2026-12-23). A "to" ran into the next word, and "their" was gone. Short stops inside a phrase had been squeezed, soft last letters dropped, and my check knew the script so it did not notice. | `CLAUDE.md` 2b, `cut-plan`, `pipeline/wall_drawings/cut.py`, `hear_blind.py` |
+
+## "Ahead ahead" (2026-12-23), filmed at night in front of his own curtain
+
+| Note | Now lives in |
+|---|---|
+| No point changing the background: the curtain is his, new that night. Introduce the lighting, soften the light on his face, "let the light not be too much on my face". | `pipeline/wall_drawings/base_night.py` |
+| Cut silences, repeats and the places where his words are mumbled. He expected under 3 minutes. | `cut-plan` |
+| (Found by me) A phone filming at night gets darker and redder minute by minute. Measure his face every 40 seconds and give every moment the brightness and colour of the start. Then his skin is the same brown all through. | `base_night.py` (`gain`, `colour`) |
+| (Found by me) The cut-out took bright curtain leaves for him, so coloured light would have blinked there. A leaf is yellow-green, skin is red-brown: test the colour, and never test his face. | `base_night.py` (`leaf`) |
+| (Found by me) Coloured light left a purple line on the edge of a white vest. Bright, colourless cloth keeps its own edge. | `base_night.py` |
+| (Found by me) When his face fills the frame, the drawings go above his head and the top of the background is dimmed all through, so white lines read on a busy pattern. | `pipeline/wall_drawings/README.md` |
+| (Found by me) His phone recorded far over full scale. Decoded as decimals the sound was whole. Never decode a loud file to whole numbers first. | `cut-plan` |
