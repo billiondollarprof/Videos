@@ -5,12 +5,15 @@ import sketch;from scenes import *
 FPS=30;F1=ImageFont.truetype('PJS.ttf',60)
 try:F1.set_variation_by_axes([800])
 except Exception:pass
+F2=ImageFont.truetype('PJS.ttf',36);F2.set_variation_by_axes([800])
 # --- captions: one short line at a time in a white pill, the word being said gets a marker swipe under it
 def lines():
-    o=[];cur=[]
+    o=[];cur=[];Q=[False]
     for k,w in enumerate(CAP):
         cur.append(w);nx=CAP[k+1] if k+1<len(CAP) else None;n=len(' '.join(x['w'] for x in cur))
-        if nx is None or nx['i']!=w['i'] or re.search(r'[.,?!]"?$',w['w']) and n>5 or n+1+len(nx['w'])>(30 if nx['w']=='AI,' else 25) or nx['s']-w['e']>.45:o.append(cur);cur=[]
+        w['q']=Q[0]=(Q[0] and True) or w['w'].startswith('"');
+        if re.search(r'"[.,]?$',w['w']):Q[0]=False
+        if nx is None or nx['i']!=w['i'] or nx['w'].startswith('"') or w['w'].endswith('"') or re.search(r'[.,?!]"?$',w['w']) and n>5 or n+1+len(nx['w'])>(30 if nx['w']=='AI,' else 25) or nx['s']-w['e']>.45:o.append(cur);cur=[]
     return o
 LN=lines();MARK=((255,201,40),(143,211,255),(255,150,180),(150,235,175))
 def caption(im,t):
@@ -19,13 +22,15 @@ def caption(im,t):
         if a<=t<b:break
     else:return im
     ws=[F1.getlength(x['w']) for x in l];sp=F1.getlength(' ')*1.25;tw=sum(ws)+sp*(len(l)-1);k=back(pr(t,a,.16));PW,PH=int(tw+92),124;P=Image.new('RGBA',(PW+20,PH+20));d=ImageDraw.Draw(P)
-    d.rounded_rectangle((14,16,PW+10,PH+12),34,fill=(27,29,58,255));d.rounded_rectangle((6,6,PW,PH),34,fill=(255,253,246,255),outline=(27,29,58,255),width=6);x=6+(PW-6-tw)/2
+    d.rounded_rectangle((14,16,PW+10,PH+12),34,fill=(27,29,58,255));d.rounded_rectangle((6,6,PW,PH),34,fill=(255,238,190,255) if l[0]['q'] else (255,253,246,255),outline=(27,29,58,255),width=6);x=6+(PW-6-tw)/2
     for q,(wd,wl) in enumerate(zip(l,ws)):
         u=(t-wd['s'])/.12
         if u>0 and (q+1==len(l) or t<l[q+1]['s']):d.rounded_rectangle((x-7,34,x-7+(wl+14)*min(u,1),PH-22),12,fill=MARK[wd['i']%4]+(255,))
         d.text((x,65),wd['w'],font=F1,fill=(27,29,58,255),anchor='lm');x+=wl+sp
+    if l[0]['q']:                                   # his own words: a small name tag and a cream pill
+        O=Image.new('RGBA',(P.width,P.height+44));O.paste(P,(0,44));e=ImageDraw.Draw(O);TG='The contract' if l[0]['i']==13 else 'Anthony';tw2=F2.getlength(TG);e.rounded_rectangle((26,12,26+tw2+44,66),16,fill=(229,38,63,255),outline=(27,29,58,255),width=5);e.text((48,38),TG,font=F2,fill=(255,253,246,255),anchor='lm');P=O
     if k<.999 or k>1.001:P=P.resize((max(int(P.width*(.75+.25*k)),2),max(int(P.height*(.75+.25*k)),2)),Image.LANCZOS)
-    im.paste(P,(540-P.width//2,1520-P.height//2),P);return im
+    im.paste(P,(540-P.width//2,int(1592-P.height)),P);return im
 def draw(n,t):
     s=SC[n];d=Pen(s['bg']);d.boil=int(t*7)+n*50;s['f'](d,t);return d.done()
 # --- page changes: ink = a hole opens on the next page, wipe = a marker rubs the next page in, page = the page turns over

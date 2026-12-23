@@ -2,14 +2,15 @@
 import glob,json,re,sys,difflib,numpy as np,soundfile as sf
 from faster_whisper import WhisperModel
 from lines import L
+SPD=float(sys.argv[1]) if len(sys.argv)>1 else 1.1
 PICK=json.load(open('pick.json')) if glob.glob('pick.json') else {}
-GAP={0:.38,1:.32,2:.34,3:.30,4:.42,5:.42,6:.22,7:.42,8:.42,9:.45,10:.48,11:.38,12:.30,13:.5,14:.34,15:.55,16:.55,17:.45,18:.5,19:0}
+GAP={0:.34,1:.28,2:.28,3:.28,4:.34,5:.32,6:.2,7:.34,8:.34,9:.36,10:.36,11:.3,12:.26,13:.45,14:.2,15:.5,16:.4,17:.4,18:.35,19:.4,20:.45,21:0}
 nm=lambda s:re.sub(r'[^a-z0-9]','',s.lower());m=WhisperModel('small.en',device='cpu',compute_type='int8',cpu_threads=4);T=.25;out=[];seg=[];words=[];sr=24000;out.append(np.zeros(int(T*sr)))
 for i,(txt,_) in enumerate(L):
-    a,sr=sf.read(f"tts/s{i:02d}_{PICK.get(str(i),7)}.wav");sf.write('_t.wav',a,sr);import subprocess;subprocess.run(['ffmpeg','-y','-v','error','-i','_t.wav','-af','atempo=1.1','_u.wav']);a,sr=sf.read('_u.wav');e=np.convolve(np.abs(a),np.ones(480)/480,'same');k=np.where(e>.006)[0];s0=max(k[0]-int(.04*sr),0);s1=min(k[-1]+int(.10*sr),len(a));a=a[s0:s1].copy()
+    a,sr=sf.read(f"tts/s{i:02d}_{PICK.get(str(i),7)}.wav");sf.write('_t.wav',a,sr);import subprocess;rate=len(txt.split())*sr/len(a);spd=min(max(3.2/rate,.94),1.12) if len(txt.split())>3 else 1;subprocess.run(['ffmpeg','-y','-v','error','-i','_t.wav','-af',f'atempo={spd}','_u.wav']);a,sr=sf.read('_u.wav');e=np.convolve(np.abs(a),np.ones(480)/480,'same');k=np.where(e>.006)[0];s0=max(k[0]-int(.04*sr),0);s1=min(k[-1]+int(.10*sr),len(a));a=a[s0:s1].copy()
     r=np.sqrt(np.mean(a[np.abs(a)>.02]**2));a*=.12/r;f=int(.01*sr);a[:f]*=np.linspace(0,1,f);a[-f*4:]*=np.linspace(1,0,f*4)
     import librosa;w16=librosa.resample(a.astype(np.float32),orig_sr=sr,target_sr=16000);S,_=m.transcribe(w16,word_timestamps=True,language='en',initial_prompt='StellaXafe AI. Amara. Claude.');H=[(w.word.strip(),w.start,w.end) for s in S for w in s.words]
-    txt=txt.replace('Stella Xafe','StellaXafe').replace('as, AI','as "AI').replace('Engineer.','Engineer."') if i in(12,13) else txt;R=txt.split();h=[nm(x[0]) for x in H];rr=[nm(x) for x in R];t=[None]*len(R)
+    txt=txt.replace('Stellax Safe','StellaXafe').replace('as, "AI','as "AI');R=txt.split();h=[nm(x[0]) for x in H];rr=[nm(x) for x in R];t=[None]*len(R)
     for op,a0,a1,b0,b1 in difflib.SequenceMatcher(None,rr,h,autojunk=False).get_opcodes():
         if op=='equal':
             for q in range(a1-a0):t[a0+q]=H[b0+q][1:]

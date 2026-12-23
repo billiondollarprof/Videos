@@ -627,6 +627,8 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | He likes the drawings best of all: "I like those drawings, those sketching, the way you would do it. Make it engaging, colourful, nice." | skill `sketch-story`, `pipeline/sketch_story/` |
 | Voiceover that is not his, and music in the background. | `voice.py`, `mix.py` |
 | Under 3 minutes. | one line per picture, speech at 1.1 |
+| Version 1: an AI voice saying "I" does not work, everybody knows it is AI. Make it a story ABOUT Anthony, quoting him, then advice for somebody just starting out. "You never truly know what you're capable of doing until you start." | skill `sketch-story`, step 1 |
+| Version 1: the voice was too slow and flat. He wants nuance (the rise and fall of a real speaker). | skill `sketch-story`, step 2 |
 
 ## A mistake we missed on "Just start" version 2, already posted (his note, 2026-12-23)
 | Note | Now lives in |
