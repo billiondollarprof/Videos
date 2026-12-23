@@ -2,7 +2,7 @@
 # use: render.py still 12.3 40.5 ...   |   render.py part <from frame> <to frame> <out.mp4>
 import cv2,json,sys,math,subprocess,numpy as np,functools,os
 from PIL import Image,ImageDraw,ImageFont
-import marker as M, scenes as S
+import marker as M, scenes as S, look as K2
 from keep import SPEED,K
 cv2.setNumThreads(1);FPS=30;W,H=1080,1920;TAIL=1.1
 E=json.load(open('edl.json'));P=E['P'];CAP=S.CAP;DUR=E['dur']/SPEED+TAIL;N=int(DUR*FPS)
@@ -17,7 +17,7 @@ class Src:
             ok=s.c[v].grab();s.at[v]+=1
             if not ok:break
         ok,s.im[v]=s.c[v].retrieve();return s.im[v]
-SRC=Src()
+SRC=Src();LOOK=os.environ.get('LOOK','purple');TABLE=os.environ.get('TABLE','white');TAB=K2.grade_lut('natural')
 def where(t):                                   # finished time -> (part, take, source seconds)
     ct=t*SPEED;L=E['dur'];ct=ct if ct<L else L+(ct-L)*.42;i=max(int(np.searchsorted(PT,ct+1e-6))-1,0);p=P[i];return p['n'],p['v'],p['s']+ct-p['t']
 # --- 2. make V2's colours sit with V1's (measured on the wall, both takes)
@@ -43,6 +43,7 @@ def film_at(t):
         if f['a']<=t<f['b']:return f
 def base(t,film=None):
     n,v,x=where(t);im=SRC.get(v,int(round(x*30)))
+    if v=='v1' and LOOK:im=np.ascontiguousarray(K2.table(im[:,::-1],TABLE)[:,::-1])
     k=(t-T0[n])/max(T1[n]-T0[n],.5);k=min(max(k,0),1.15);z=1+.035*k if n%2==0 else 1.035-.035*k
     if v=='v2':w=864/z;h=1536/z;x0=0;y0=0
     else:w=W/z;h=H/z;x0=0;y0=(H-h)*.1
@@ -55,13 +56,13 @@ def base(t,film=None):
 FT=860;FH=H-FT
 # --- 4. the drawing
 PEN=M.Pen()
-def wall(im,t,v,z):
+def wall(im,t,v,z,ref):
     s=scene_at(t)
     if not s:return
     ox=34 if v=='v1' else 14;k=max(min(1.2 if v=='v1' else 1.0,(FREE.get(s['name'],999)-30-ox)/368),.74);PEN.place(ox,165 if v=='v1' else 180,k*z);PEN.clear(int(t*6));PEN.al=min(1,(s['b']-t)/.12)
     s['f'](PEN,t)
     if not PEN.a.any():return
-    sm=cv2.GaussianBlur(cv2.resize(im[:1300],(270,325),interpolation=cv2.INTER_AREA),(0,0),1.5).astype(np.int16)
+    sm=cv2.GaussianBlur(cv2.resize(ref[:1300],(270,325),interpolation=cv2.INTER_AREA),(0,0),1.5).astype(np.int16)
     m=((sm[...,2]-sm[...,1]>30)|(sm.max(2)<40)).astype(np.uint8);m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((5,5),np.uint8))
     a=cv2.resize(PEN.a,(270,325))
     if (m&(a>0)).sum()>12:                        # he leans across it: the drawing passes behind him
@@ -124,21 +125,35 @@ def caption(im,t,y):
     q=G[i];nx=GS[i+1] if i+1<len(G) else 1e9
     if t>min(q[-1]['e']+.3,nx):return
     j=max([k for k,w in enumerate(q) if w['s']<=t+.03] or [0]);c,a,s=cap(i,j,0);r=im[y:y+130].astype(np.float32);r*=1-s;im[y:y+130]=(r*(1-a)+c*a).astype(np.uint8)
+# --- 7. the look (look.py): grade, coloured light on the wall, lips and shine. LOOK='' gives the plain picture
+LM=None;FACE={'p':None,'k':0.}
+def dress(im):
+    global LM
+    if not LOOK:return im
+    if LM is None:LM=K2.landmarker(os.environ.get('FACE_MODEL','face_landmarker.task'))
+    p=K2.points(LM,im)
+    if p is not None:                             # the touch-up fades in and out, so it never pops when he turns away
+        FACE['p']=p;FACE['k']=min(1,FACE['k']+.25)
+    else:FACE['k']=max(0,FACE['k']-.25)
+    if FACE['p'] is not None and FACE['k']>0 and p is not None:im=K2.lips(K2.skin(im,p,FACE['k']),p,FACE['k'])
+    return K2.light(K2.apply_lut(im,TAB),LOOK) if LOOK!='natural' else K2.apply_lut(im,TAB)
 def frame(n):
     t=n/FPS;f=film_at(t)
     if f:
-        b,v,_,z=base(t,True);im=np.vstack([film(t,f),b]);cv2.line(im,(0,FT),(W,FT),(63,210,255),6);caption(im,t,FT+14)
+        b,v,_,z=base(t,True);b=dress(b);im=np.vstack([film(t,f),b]);cv2.line(im,(0,FT),(W,FT),(63,210,255),6);caption(im,t,FT+14)
     else:
-        im,v,_,z=base(t);wall(im,t,v,z);caption(im,t,1385)
+        ref,v,_,z=base(t);im=dress(ref);im=im.copy() if im is ref else im;wall(im,t,v,z,ref);caption(im,t,1385)
     return im
 if __name__=='__main__':
     if sys.argv[1]=='free':json.dump(free(),open('free.json','w'))
     elif sys.argv[1]=='still':
+        FACE['k']=1.
         r=[cv2.resize(frame(int(float(x)*FPS)),(360,640),interpolation=cv2.INTER_AREA) for x in sys.argv[3:]]
         while len(r)%8:r.append(np.zeros_like(r[0]))
         cv2.imwrite(sys.argv[2],np.vstack([np.hstack(r[i:i+8]) for i in range(0,len(r),8)]),[1,88])
     else:
         a,b,o=int(sys.argv[2]),min(int(sys.argv[3]),N),sys.argv[4]
         ff=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r {FPS} -i - -an -c:v libx264 -preset veryfast -crf 17 -threads 1 -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -vf scale=out_color_matrix=bt709 {o}'.split(),stdin=subprocess.PIPE)
+        if LOOK:FACE['k']=1.                    # each part starts in the middle of the video: no fade in there
         for n in range(a,b):ff.stdin.write(frame(n).tobytes())
         ff.stdin.close();sys.exit(ff.wait())

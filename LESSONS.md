@@ -619,3 +619,4 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | Lips look too dark, face may need a light clean: automatic only, never by hand. The lips are warmed, the shine is calmed. Skin tone and face shape are never changed. | `look.py` |
 | Rendering that takes up to an hour is discouraging. | short tests first, then one full render |
 | He is open to music in the file when TikTok has nothing good. | waiting for his track |
+| He chose look C (2026-12-23): blue light turning purple on the wall, white table, warmed lips. Set with `LOOK=purple TABLE=white`. The whole video was compared with version 1 frame by frame: no blinking on the wall or face (`blink.py`). | `render.py`, `look.py`, `blink.py` |
