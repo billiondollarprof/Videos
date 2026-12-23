@@ -5,7 +5,7 @@ his real apps on a split screen, low captions with the spoken word in yellow. No
 a 4 minute video renders in about 5 minutes.
 
 Run inside `projects/<name>/work/` (git ignores it). Raw takes are `../raw/v1.mp4` and `v2.mp4`.
-1. `keep.py`: the kept ranges `K=[(part, take, start, end)]`, `D` (tiny sounds to drop), `GAP`, `SPEED`. Written by hand per video.
+1. `keep.py`: the kept ranges `K=[(part, take, start, end)]`, `D` (tiny sounds to drop), `PAUSE`, `LEAD`, `TAIL`, `SPEED`. Written by hand per video.
 2. `cut.py`: snaps every edge to a quiet dip, takes the gaps out, writes `edl.json` and `voice_cut.wav`.
 3. `listen.py large-v3 2`: reads the cut back. Fix `keep.py` until every part reads whole. Save as `words_raw.json` with `edl_words.json`.
 4. `kept_lines.txt`: his spelling, one line per kept part. `capwords.py` gives every word its time, even after a later trim.
@@ -37,3 +37,4 @@ Model: `rvm_mobilenetv3_fp32.onnx` from the RobustVideoMatting v1.0.0 release, i
 - A small gap between arm and body, low in the frame: put it in shadow, not bright wall. Bright wall there looks like a hole.
 - Words on a drawing are his own words. Nothing he did not say.
 - Keep big words 20 px or more from the edge of the screen, with the slow zoom counted in.
+- Whole words: after `cut.py`, list every raw word the cut leaves out, and every sound left out within 0.35 s of a kept piece. Then run `hear_blind.py` **before** the long render.

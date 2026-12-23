@@ -67,6 +67,8 @@ Vertical first: **1080 x 1920, 30 fps**, for TikTok, Shorts and Reels.
    Keep a small share of each natural pause: at most 0.06 s inside a sentence, 0.18 s between
    sentences, 0.30 s while he types, 0.8 s for a long wait while the screen is busy. A still
    screen never gets a long pause. Never fast-forward with a label on screen.
+2b. **Never clip a word** (his note, 2026-12-23). A gap under 0.18 s inside a phrase is part of the word
+   (the stop before t, k, p, d): leave it. Leave 0.09 s after a word, so a soft last t or d stays.
 3. Keep the last clean take of a repeated line, unless Anthony picks the other.
 3a. **Cut tics by exact time**, not only by word number: his voice runs on from one word
    into the next, and a word cut can leave the tic's sound in (video 1, version 3).

@@ -105,3 +105,10 @@ Give the length it comes to at his speed (`project.json` `speed`, 1.1 now). He c
    A small-model transcript is not enough: it hears "cool" for "full" and hides real faults.
 
 - **Measure levels on a float WAV** (`-c:a pcm_f32le`), not a 16 bit one: the quiet parts measure wrong on whole numbers (2026-12-23).
+
+- **Never clip a word** (Anthony, 2026-12-23: "there are places where you cut off my word"). This wins over the pause caps above.
+  1. A gap under 0.18 s inside a phrase is never shortened. It is the tongue stopping the air before t, k, p or d.
+  2. Leave 0.05 s before a word and 0.09 s after it. A soft t or d can come 0.1 s after the vowel.
+  3. A short quiet sound within 0.18 s of a word belongs to that word. It is not a breath.
+  4. Check "eh" against the raw sound before cutting it: once it was the word "their".
+  5. List what the cut leaves out, then read the voice back with no script given (`pipeline/wall_drawings/hear_blind.py`). A check that knows the script fills the missing word in by itself.
