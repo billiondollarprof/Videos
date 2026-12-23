@@ -12,6 +12,7 @@ Scripts: `pipeline/sketch_story/` (README has the order). Work in `projects/<nam
    - Ask for "relaxed, low, natural" on every line. Words like "amused" or "laughing" lift the pitch and it sounds like another person.
      Run `listen.py voice_raw.wav p`: a line far above the others (over about 180 when the rest sit near 140) is recorded again.
    - Write names the way he says them: "Stellax Safe" for StellaXafe. The caption keeps the real spelling.
+   - The voice sometimes invents a laugh. `timing.py` cuts it, and cuts any gap over 0.6 s. Read the final `listen.py` list for "haha".
 3. **Draw what the sentence does, not the word.** Fix one leak and the next bursts. The bridge appears only under a moving foot.
    One idea per picture, a new paper colour each time, something moving all the time, and the drawing lands on the word.
 4. **Check stills of every scene at 3 moments**: words off the edge, an arm across his mouth, a sign behind his head, words on top of words.

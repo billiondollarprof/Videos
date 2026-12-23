@@ -20,6 +20,14 @@ for i,(txt,_) in enumerate(L):
     D=len(a)/sr
     for q in range(len(R)):
         if t[q] is None:p=t[q-1][1] if q else 0;t[q]=(p,p+.05)
+    # invented laughs and long gaps are cut: 0.08 s before the first word, 0.5 s at most between words, 0.25 s after the last
+    cuts=[(0,max(t[0][0]-.08,0))]+[(p[1]+.25,n_[0]-.25) for p,n_ in zip(t,t[1:]) if n_[0]-p[1]>.6]+[(t[-1][1]+.25,D)];cuts=[(x,y) for x,y in cuts if y-x>.04]
+    fd=int(.012*sr);P=[];at=0
+    for x,y in cuts+[(D,D)]:
+        z=a[int(at*sr):int(x*sr)].copy()
+        if len(z)>2*fd:z[:fd]*=np.linspace(0,1,fd);z[-fd:]*=np.linspace(1,0,fd)
+        P.append(z);at=y
+    a=np.concatenate(P);mv=lambda v:v-sum(min(max(v-x,0),y-x) for x,y in cuts);t=[(mv(x),mv(y)) for x,y in t];D=len(a)/sr
     for q,x in enumerate(R):words.append(dict(i=i,w=x,s=round(T+t[q][0],3),e=round(T+min(t[q][1],D),3)))
     seg.append((round(T,3),round(T+D,3)));out.append(a);g=GAP[i];out.append(np.zeros(int(g*sr)));T+=len(a)/sr+int(g*sr)/sr
 END=T+1.6;out.append(np.zeros(int(1.6*sr)));sf.write('voice_raw.wav',np.concatenate(out),sr);json.dump(dict(seg=seg,words=words,end=round(END,3)),open('tim.json','w'));print('END',END)
