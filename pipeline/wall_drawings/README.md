@@ -32,3 +32,8 @@ body, for every frame); `gsheet.py` (the 40 moments where that mask jumps most: 
 is ragged or there for one frame, and is thrown out. When unsure, leave a sliver of old wall: a hole in a hand is worse.
 His black chair behind the shoulder is kept whole (`base.py`): half cut out, it looks like a torn patch.
 Model: `rvm_mobilenetv3_fp32.onnx` from the RobustVideoMatting v1.0.0 release, in `models/`.
+
+## Learnt on "Movement" (2026-12-23)
+- A small gap between arm and body, low in the frame: put it in shadow, not bright wall. Bright wall there looks like a hole.
+- Words on a drawing are his own words. Nothing he did not say.
+- Keep big words 20 px or more from the edge of the screen, with the slow zoom counted in.

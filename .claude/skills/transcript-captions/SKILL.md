@@ -45,3 +45,5 @@ The caption said "understanding" where he said "organic": my fix, not Whisper's 
 fix that turns a word into a different word, while both Whisper passes heard the original, to `work/caption_review.json`,
 and `17_quality_check.py` check 15 fails until each is heard again (the large Whisper model on that 4 s, fed as numpy)
 and either corrected or put in `FIX_OK`. If still unsure, ask him and say which word.
+
+- **He leans towards the camera** (2026-12-23): measure his chin over the whole video (face landmarks) and keep the captions under the lowest point of each stretch, so they never cover his mouth.

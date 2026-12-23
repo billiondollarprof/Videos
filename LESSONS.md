@@ -659,3 +659,6 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | (Found by me) At a desk the old colour rule marked the white table as "gap". One bright wedge at the bottom, against a dark sleeve, has its own rule. | `pipeline/wall_drawings/gap3.py` |
 | (Found by me) Measure sound levels on a float WAV (one that keeps decimals). On whole numbers the quiet parts measured wrong. | `cut-plan` |
 | (Found by me) A Drive file that is private downloads as a small sign-in page. Check the size and the type before starting. | `drive-footage` |
+| (Found by me) He leans in, so a caption at a fixed height landed on his mouth. Measure his chin through the whole video and set the caption height under it before the last layer. | `transcript-captions` |
+| (Found by the reviewer) Bright wall in the small gap between arm and body looks like a hole in him. Low in the frame, put that gap in shadow. | `pipeline/wall_drawings/README.md` |
+| (Found by the reviewer) A drawing said "while you sleep", which he never said. Words on a drawing are his words, or they stay off. | `pipeline/wall_drawings/README.md` |
