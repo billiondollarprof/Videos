@@ -610,3 +610,12 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 - **His verdict (2026-12-22): version 1 approved as it is, the first time a version 1 needed no changes.** "The drawing is the
   attention grabber... it's kind of giving you the proper imagination of the scenario that is being played out." The drawings
   work because they draw themselves while he talks and act out the exact thing he is saying.
+
+## "Just start", his notes after watching version 1 again (2026-12-23)
+| Note | Now lives in |
+|---|---|
+| The table beside him looks dirty: make it pure white, or wood. The camera never moves, so the table is repainted in a fixed shape and only its grey pixels change. | `pipeline/wall_drawings/look.py` |
+| Always colour grade. He asked for a little blue light, or blue to purple, on the room. Three looks were sent as a short moving test before any full render. | `look.py` |
+| Lips look too dark, face may need a light clean: automatic only, never by hand. The lips are warmed, the shine is calmed. Skin tone and face shape are never changed. | `look.py` |
+| Rendering that takes up to an hour is discouraging. | short tests first, then one full render |
+| He is open to music in the file when TikTok has nothing good. | waiting for his track |
