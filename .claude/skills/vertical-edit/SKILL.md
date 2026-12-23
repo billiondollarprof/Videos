@@ -101,6 +101,8 @@ Captions, colour grade and calm animation only. No cutting (unless he names a fi
 
 ## A story told to the camera, steady phone, empty wall beside him
 
+At a desk: whiten the table every time, and take a switch or fan regulator off the wall (`pipeline/wall_drawings/remove_switch.py`). Gaps between arm and body there: `gap3.py`.
+
 Use the marker drawings: `pipeline/wall_drawings/README.md` has the steps. He approved it at version 1 (2026-12-22) and
 called the drawings "the attention grabber". Each drawing acts out what he is saying, while he says it, and never touches
 his face. Have a fresh reviewer look at the frames before he sees it.

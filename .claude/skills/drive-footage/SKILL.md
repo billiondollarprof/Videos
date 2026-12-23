@@ -26,3 +26,5 @@ video. So the connector only **finds** the files, and `curl` downloads them.
 
 ## Sending the finished video back
 A file sent in the chat (SendUserFile) reaches his phone. Keep it under about 150 MB.
+
+- **Check what came down** (2026-12-23): `ffprobe` it before anything else. A file under about 1 MB is usually the Google sign-in page, which means the file is private. Ask Anthony to share that file as Viewer.

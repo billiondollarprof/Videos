@@ -103,3 +103,5 @@ Give the length it comes to at his speed (`project.json` `speed`, 1.1 now). He c
    It transcribes the finished video with the medium model and lists every tic still in it,
    silences inside the talk, and the word match. Anything listed becomes a time cut; rebuild.
    A small-model transcript is not enough: it hears "cool" for "full" and hides real faults.
+
+- **Measure levels on a float WAV** (`-c:a pcm_f32le`), not a 16 bit one: the quiet parts measure wrong on whole numbers (2026-12-23).

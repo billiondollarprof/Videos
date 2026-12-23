@@ -649,3 +649,13 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | (Found by me) Put a still from the last approved video beside the new one before rendering: the new light was too bright, and that is only seen side by side. | `pipeline/wall_drawings/README.md` |
 | (Found by the reviewer) A thing behind him that is half cut out (his chair) looks like a torn patch. Keep it whole or take it out whole. | `pipeline/wall_drawings/base.py` |
 | (Found by the reviewer) No empty wall for more than 2 seconds just before the main proof; words of a drawing must clear his head while he says them. | `pipeline/wall_drawings/README.md` |
+
+## "Movement" (a story told at his desk, one take), his brief (2026-12-23)
+| Note | Now lives in |
+|---|---|
+| Use what was made better on the last video. Whiten the table every time. | `vertical-edit` |
+| The switch and the fan regulator on the wall: "keep the wall bare", or whichever looks better. Taken off, with his own wall in their place. | `pipeline/wall_drawings/remove_switch.py` |
+| (Found by me) A plain copy of the wall over the switch showed as a faint lighter box. Spread the light in from the edges first, then check with the contrast pushed up. | `remove_switch.py` |
+| (Found by me) At a desk the old colour rule marked the white table as "gap". One bright wedge at the bottom, against a dark sleeve, has its own rule. | `pipeline/wall_drawings/gap3.py` |
+| (Found by me) Measure sound levels on a float WAV (one that keeps decimals). On whole numbers the quiet parts measured wrong. | `cut-plan` |
+| (Found by me) A Drive file that is private downloads as a small sign-in page. Check the size and the type before starting. | `drive-footage` |
