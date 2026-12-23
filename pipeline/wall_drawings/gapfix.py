@@ -24,8 +24,24 @@ def gap2(e):                                            # the same, measured aga
         if s[i,4]<900:continue
         k=l==i
         if q[k].mean(1).std()>6.5 or q[k].std(0).max()>8:continue
+        if s[i,1]+s[i,3]<k.shape[0]-3:                     # not open at the bottom: only believed when dark shirt or arm is round it, never a bright hand
+            u=k.astype(np.uint8);r=(cv2.dilate(u,np.ones((41,41)))>0)&(cv2.dilate(u,np.ones((17,17)))==0)
+            if np.percentile(e[Y0:,X0:X1][r].max(1),70)>105:continue
         if out is None:out=np.zeros(e.shape[:2],np.uint8)
         out[Y0:,X0:X1][k]=1
     return out
 def both(e):
     a,b=gap(e),gap2(e);return a if b is None else b if a is None else a|b
+_b=both
+def both(e):                                            # then spread to the edges of the same gap; a spread that runs on (a palm) is thrown away
+    s=_b(e)
+    if s is None:return None
+    p,ok=_P;Y0,X0,X1=1500,120,500;q=cv2.GaussianBlur(e[Y0:,X0:X1],(0,0),1.2);z=slice(100,500);gn=np.clip(np.median(e[z,60:1000:7].reshape(-1,3),0)/np.median(p[z,60:1000:7].reshape(-1,3),0),.8,1.25)
+    d=q-p[Y0:,X0:X1]*gn;m=((np.abs(d).max(2)<42)&(d.max(2)-d.min(2)<26)&(ok[Y0:,X0:X1]>0)&(q.max(2)>88)).astype(np.uint8);a=s[Y0:,X0:X1].copy();b=a.copy();A=int(a.sum())
+    for i in range(16):
+        c=cv2.dilate(b,np.ones((5,5),np.uint8))&(m|b)
+        if c.sum()==b.sum():break
+        b=c
+    else:return s
+    if b.sum()-A>max(.6*A,1500):return s
+    s=s.copy();s[Y0:,X0:X1]=b;return s

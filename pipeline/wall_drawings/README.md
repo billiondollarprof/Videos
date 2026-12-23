@@ -21,8 +21,14 @@ Run 2 large listening jobs at most beside nothing else: 4 beside an app build ra
 Why it works (his words, 2026-12-22): "the attention grabber". Draw the scene he is describing, not a symbol for it,
 let it draw itself while he says it, and keep the same stick man all through the story.
 
-## The painted rough wall (2026-12-23)
-Phone on a stand, camera still. `plate.py` builds the empty room from the footage, `wallpaint.py` paints it once (krokro, clean table), `base.py`
-cuts him out whole and puts him over it. Model: `rvm_mobilenetv3_fp32.onnx` from the RobustVideoMatting v1.0.0 release, in `models/`.
-The shapes of the table and the iPad at the top of `wallpaint.py` are measured for one framing: measure them again for a new one.
-About 4 frames a second with 4 parts at once. Render the picture once, then lay drawings and captions on top.
+## His own wall behind a full cut-out (2026-12-23)
+Phone on a stand, camera still. He is cut out whole and laid back over **his own filmed wall**, so the coloured light cannot reach his skin.
+No painted wall: he saw one with a rough-cast texture and said it looked fake.
+1. `plate.py`: the empty room, from the footage. 2. `room.py`: the light on the wall, the clean table, the iPad. Its table and iPad corners are
+measured for one framing: measure them again for a new one. 3. `base.py part`: the picture and the cut-out mask, once (about 27 minutes for 2:50, 4 parts at once).
+4. `render_cutout.py`: zooms, drawings (they pass behind him by the mask), captions. About 5 minutes, so drawings can change without step 3.
+Before step 3, in this order: a still beside the last approved video; `gaps.py 0` to `gaps.py 3` at once, then `gaps.py join` (the old wall between arm and
+body, for every frame); `gsheet.py` (the 40 moments where that mask jumps most: **look at every hand**). A real gap lasts and is one solid piece. A match on a palm
+is ragged or there for one frame, and is thrown out. When unsure, leave a sliver of old wall: a hole in a hand is worse.
+His black chair behind the shoulder is kept whole (`base.py`): half cut out, it looks like a torn patch.
+Model: `rvm_mobilenetv3_fp32.onnx` from the RobustVideoMatting v1.0.0 release, in `models/`.

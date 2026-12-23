@@ -641,8 +641,11 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | Note | Now lives in |
 |---|---|
 | Three takes of one story: take the best parts of each and build one whole video. V3 carries the story, V1 and V2 start better. No breath, no silence, no repeats, same shape as "Just start". | `cut-plan`, his project |
-| The painted wall on "Just start" was too smooth, "almost looking like a board". A painted wall needs krokro (rough cast: small stones in the plaster), like his real yellow wall. | `pipeline/wall_drawings/wallpaint.py` |
+| He asked for krokro (rough cast) on the wall, saw the painted one and said: "It looks fake, just make it like the previous video. No krokro and don't forget the table" (2026-12-23). So: **never paint a new wall.** His real wall as filmed, blue light turning purple on it, dimmed as on "Just start", and the table wiped to clean white. | `pipeline/wall_drawings/room.py` |
 | Check the hands whenever light or colour is added. Now the wall is a separate picture behind a full cut-out of him, so its colour cannot reach his skin. | `pipeline/wall_drawings/base.py` |
 | Soft light and smoothness on the face. | `base.py` (`soft`) |
 | Clean the table every time. A cracked switch or fan regulator on the wall: remove it, or replace it with a new one. | `vertical-edit` |
-| (Found by me) A colour rule for "old wall between arm and body" also matched his palms. Show the mask on 60 or more moments before trusting it. Real gaps match the empty room evenly; palms do not. | `pipeline/wall_drawings/gapfix.py` |
+| (Found by me) A colour rule for "old wall between arm and body" also matched his palms, twice. Look at the moments where the mask jumps most (`gsheet.py`), not only at an even spread. | `pipeline/wall_drawings/gaps.py` |
+| (Found by me) Put a still from the last approved video beside the new one before rendering: the new light was too bright, and that is only seen side by side. | `pipeline/wall_drawings/README.md` |
+| (Found by the reviewer) A thing behind him that is half cut out (his chair) looks like a torn patch. Keep it whole or take it out whole. | `pipeline/wall_drawings/base.py` |
+| (Found by the reviewer) No empty wall for more than 2 seconds just before the main proof; words of a drawing must clear his head while he says them. | `pipeline/wall_drawings/README.md` |

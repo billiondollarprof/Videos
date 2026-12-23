@@ -331,4 +331,4 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
 - Three kinds of page change (ink hole, marker rub, page turn) instead of plain cuts. Captions in a white pill with a marker swipe.
 - Full render in under 4 minutes.
 - What the reviewer caught: the best picture came at 4 seconds, now 1.5. A joke needs its ending on screen before the page turns.
-- Not yet watched by him.
+- He watched version 2 and closed it: "We are done with that."
