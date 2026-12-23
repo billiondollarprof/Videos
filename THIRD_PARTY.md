@@ -29,3 +29,11 @@ Our own sounds in `sfx/` (whooshes, taps, tick, paper, camera shutter) are made 
 Original background tracks synthesised by our own script (sine and noise, no samples, no copied melody): no licence needed.
 Free-music sites (Pixabay, Free Music Archive, Freesound, Internet Archive) are blocked from the cloud container, so
 downloading licensed music is not possible here; Anthony can add tracks from them himself.
+
+## City Sunshine (sketch story 1, 2026-12-23)
+- What: background music, by Kevin MacLeod, from his public domain site FreePD.com (closed December 2025).
+- From: the saved copy at huggingface.co/datasets/Youmiel/FreePD-Data. Not stored in this repo.
+- Licence: public domain (CC0) as published on FreePD. Some other artists on that site use CC BY elsewhere, so prefer Kevin MacLeod's tracks.
+
+## Qwen3-TTS 1.7B CustomVoice, speaker Ryan (sketch story 1, 2026-12-23)
+- What: the made voice. From: huggingface.co/Qwen. Licence: Apache 2.0. Runs on our own machine.

@@ -1,0 +1,25 @@
+# WHAT: joins the recorded lines into one voice track and gives every script word a time. NEVER: invent a word the script does not have.
+import glob,json,re,sys,difflib,numpy as np,soundfile as sf
+from faster_whisper import WhisperModel
+from lines import L
+PICK=json.load(open('pick.json')) if glob.glob('pick.json') else {}
+GAP={0:.38,1:.32,2:.34,3:.30,4:.42,5:.42,6:.22,7:.42,8:.42,9:.45,10:.48,11:.38,12:.30,13:.5,14:.34,15:.55,16:.55,17:.45,18:.5,19:0}
+nm=lambda s:re.sub(r'[^a-z0-9]','',s.lower());m=WhisperModel('small.en',device='cpu',compute_type='int8',cpu_threads=4);T=.25;out=[];seg=[];words=[];sr=24000;out.append(np.zeros(int(T*sr)))
+for i,(txt,_) in enumerate(L):
+    a,sr=sf.read(f"tts/s{i:02d}_{PICK.get(str(i),7)}.wav");sf.write('_t.wav',a,sr);import subprocess;subprocess.run(['ffmpeg','-y','-v','error','-i','_t.wav','-af','atempo=1.1','_u.wav']);a,sr=sf.read('_u.wav');e=np.convolve(np.abs(a),np.ones(480)/480,'same');k=np.where(e>.006)[0];s0=max(k[0]-int(.04*sr),0);s1=min(k[-1]+int(.10*sr),len(a));a=a[s0:s1].copy()
+    r=np.sqrt(np.mean(a[np.abs(a)>.02]**2));a*=.12/r;f=int(.01*sr);a[:f]*=np.linspace(0,1,f);a[-f*4:]*=np.linspace(1,0,f*4)
+    import librosa;w16=librosa.resample(a.astype(np.float32),orig_sr=sr,target_sr=16000);S,_=m.transcribe(w16,word_timestamps=True,language='en',initial_prompt='StellaXafe AI. Amara. Claude.');H=[(w.word.strip(),w.start,w.end) for s in S for w in s.words]
+    txt=txt.replace('Stella Xafe','StellaXafe').replace('as, AI','as "AI').replace('Engineer.','Engineer."') if i in(12,13) else txt;R=txt.split();h=[nm(x[0]) for x in H];rr=[nm(x) for x in R];t=[None]*len(R)
+    for op,a0,a1,b0,b1 in difflib.SequenceMatcher(None,rr,h,autojunk=False).get_opcodes():
+        if op=='equal':
+            for q in range(a1-a0):t[a0+q]=H[b0+q][1:]
+        elif op=='replace':
+            x0,x1=H[b0][1],H[b1-1][2]
+            for q in range(a1-a0):t[a0+q]=(x0+(x1-x0)*q/(a1-a0),x0+(x1-x0)*(q+1)/(a1-a0))
+        if op!='equal':print(i,op,R[a0:a1],'heard',[x[0] for x in H[b0:b1]])
+    D=len(a)/sr
+    for q in range(len(R)):
+        if t[q] is None:p=t[q-1][1] if q else 0;t[q]=(p,p+.05)
+    for q,x in enumerate(R):words.append(dict(i=i,w=x,s=round(T+t[q][0],3),e=round(T+min(t[q][1],D),3)))
+    seg.append((round(T,3),round(T+D,3)));out.append(a);g=GAP[i];out.append(np.zeros(int(g*sr)));T+=len(a)/sr+int(g*sr)/sr
+END=T+1.6;out.append(np.zeros(int(1.6*sr)));sf.write('voice_raw.wav',np.concatenate(out),sr);json.dump(dict(seg=seg,words=words,end=round(END,3)),open('tim.json','w'));print('END',END)

@@ -620,3 +620,17 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | Rendering that takes up to an hour is discouraging. | short tests first, then one full render |
 | He is open to music in the file when TikTok has nothing good. | waiting for his track |
 | He chose look C (2026-12-23): blue light turning purple on the wall, white table, warmed lips. Set with `LOOK=purple TABLE=white`. The whole video was compared with version 1 frame by frame: no blinking on the wall or face (`blink.py`). | `render.py`, `look.py`, `blink.py` |
+
+## The first sketch story, from a written script (2026-12-23)
+| Note | Now lives in |
+|---|---|
+| He likes the drawings best of all: "I like those drawings, those sketching, the way you would do it. Make it engaging, colourful, nice." | skill `sketch-story`, `pipeline/sketch_story/` |
+| Voiceover that is not his, and music in the background. | `voice.py`, `mix.py` |
+| Under 3 minutes. | one line per picture, speech at 1.1 |
+
+## A mistake we missed on "Just start" version 2, already posted (his note, 2026-12-23)
+| Note | Now lives in |
+|---|---|
+| When he raised his hand, his palm had blue patches (0:39 to 0:41), "almost unreal". Cause: the coloured light finds the wall by its colour. His palm is much paler than his face, so it was taken for wall. We checked the face and the wall, and never a frame with a raised hand. | `look.py` header, skill `vertical-edit` |
+| Next time there is any coloured light: cut the whole person out first (body, arms, hands), so the light can only land behind him. Then look at EVERY raised hand, palm open, beside the frame without the light. Never deliver without that. | same |
+| The posted video is not re-edited. | |

@@ -104,3 +104,7 @@ Captions, colour grade and calm animation only. No cutting (unless he names a fi
 Use the marker drawings: `pipeline/wall_drawings/README.md` has the steps. He approved it at version 1 (2026-12-22) and
 called the drawings "the attention grabber". Each drawing acts out what he is saying, while he says it, and never touches
 his face. Have a fresh reviewer look at the frames before he sees it.
+
+**Coloured light: check his hands (2026-12-23, a fault that got posted).** The blue landed on his open palm. Light goes only behind a full
+person cut-out, never on a wall found by colour alone. Before delivery, list every moment a hand goes up and look at each one, palm open,
+next to the ungraded frame. Face, lips, palms, nails and forearms must keep their own colour.

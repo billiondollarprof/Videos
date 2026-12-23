@@ -4,6 +4,8 @@
 #                 are left alone. The room's own light and his arm's shadow stay on the new surface.
 #        grade  = one colour table made once from a formula: skin colours are protected, the wall and shadows carry the look.
 #        face   = MediaPipe Face Landmarker (free, Google) finds the lips on every frame. The colour there is warmed a little.
+# FAULT KNOWN (2026-12-23): light() finds the wall by colour, and his open palm is pale enough to be taken for wall, so it goes blue.
+#        Before using it again: take a person cut-out (body, arms, hands) out of the mask, then look at every raised hand.
 # Never: never changes the shape of his face, never lightens his skin tone, never repaints the wall.
 import cv2,numpy as np
 # --- 1. table (flipped take 1, 1080 x 1920)

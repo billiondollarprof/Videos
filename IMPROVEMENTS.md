@@ -325,3 +325,10 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
 - His real apps on a split screen, him below: the typed request, the question, the finished Word file, in step with his words.
 - 5 minute full render instead of about 40.
 - **Approved at version 1, no changes.** The best so far for a story told to the camera: start here.
+
+## The first sketch story (2026-12-23)
+- Full screen, all drawn: 20 pictures on coloured paper, each one acting out its sentence, and a made voice that is not his.
+- Three kinds of page change (ink hole, marker rub, page turn) instead of plain cuts. Captions in a white pill with a marker swipe.
+- Full render in under 4 minutes.
+- What the reviewer caught: the best picture came at 4 seconds, now 1.5. A joke needs its ending on screen before the page turns.
+- Not yet watched by him.
