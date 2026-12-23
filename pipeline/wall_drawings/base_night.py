@@ -2,8 +2,6 @@
 # 1 the slow darkening of the recording is taken out  2 a soft light lifts the shadows on his face, never the shine
 # 3 behind him the curtain goes a little darker, with blue light turning purple (through a full cut-out, so no colour can reach his skin)
 # Never: lightens his skin tone past what a small lamp would do, changes his face, repaints the curtain.
-# Per video: TT, FF, FB are measured on that recording (how bright and what colour his face is, every 40 s). Measure them again for a new one.
-# RAW is the recording after ffmpeg hqdn3d=4:3:7:6 (grain cleaned). A smear on a fast move is in the recording, not from this.
 # use: base.py part <from> <to> <out.mkv> <mask.mkv> | base.py still <out.jpg> <raw seconds ...>
 import cv2,json,sys,subprocess,numpy as np,os
 import look as K2
@@ -43,6 +41,7 @@ yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
 _k=np.clip(xx/W*.8+yy/H*.3-.05,0,1)[...,None];top=(.52+.48*np.clip((yy-330)/420,0,1))[...,None]          # darker at the top, where the drawings go
 _c={'A':np.float32([.80,.90,1.0])*np.ones((H,W,1),np.float32),'B':np.float32([1.55,.86,.66])*(1-_k)+np.float32([1.60,.66,1.0])*_k,'C':np.float32([1.2,.92,.84])*(1-_k)+np.float32([1.25,.80,1.0])*_k,'D':np.float32([1.42,.88,.70])*(1-_k)+np.float32([1.45,.72,.98])*_k}[LOOK]
 FIELD=_c*top*.80
+_q=(np.clip((yy-1170)/130,0,1)*np.clip((xx-640)/90,0,1))[...,None];FIELD=FIELD*(1-_q)+(FIELD@LUM)[...,None]*_q          # low on the right is only his shoulder: no colour there
 def face_light(im,p,A):                                 # im float, exposure already even
     s=8;q=cv2.resize(im,(W//s,H//s),interpolation=cv2.INTER_AREA);a=cv2.resize(A,(W//s,H//s),interpolation=cv2.INTER_AREA)
     L=q@LUM;w=a*(L<150)+1e-3;lo=cv2.GaussianBlur(L*w,(0,0),5)/cv2.GaussianBlur(w,(0,0),5)                  # broad light only: eyes, lips and lines keep their shape
@@ -64,6 +63,12 @@ def leaf(f,p):                                          # the cut-out sometimes 
         cv2.rectangle(m,(int(c[0]-w*.30),int(c[1]-20)),(int(c[0]+w*.42),H//4),1,-1);k=k*(1-cv2.GaussianBlur(m.astype(np.float32),(0,0),2))
     k[int(min(H*.80,p[152][1]-90 if p is not None else H)/4):]=0
     k=cv2.dilate(cv2.morphologyEx(k,cv2.MORPH_OPEN,np.ones((3,3))),np.ones((5,5)));return cv2.resize(cv2.GaussianBlur(k,(0,0),1.5),(W,H))
+def his(f):                                             # a hand or a strap the cut-out missed: skin colour and white cloth never take the coloured light, wherever they are
+    q=cv2.GaussianBlur(cv2.resize(f,(W//4,H//4),interpolation=cv2.INTER_AREA),(0,0),1.6);b,g,r=q[...,0],q[...,1],q[...,2];L=q@LUM;m=np.maximum(L,10)
+    sk=np.clip(((r-g)/m-.30)/.14,0,1)*np.clip((L-9)/9,0,1)
+    mx=q.max(2);wh=np.clip((mx-70)/40,0,1)*np.clip((.24-(mx-q.min(2))/np.maximum(mx,1))/.08,0,1);wh[:int(H/4*.55)]=0
+    k=np.maximum(cv2.morphologyEx(sk,cv2.MORPH_OPEN,np.ones((7,7))),cv2.morphologyEx(wh,cv2.MORPH_OPEN,np.ones((7,7))));k=cv2.dilate(cv2.morphologyEx(k,cv2.MORPH_CLOSE,np.ones((9,9))),np.ones((3,3)))
+    return cv2.resize(cv2.GaussianBlur(k,(0,0),1.5),(W,H))
 def make(im,x,new):
     global LM
     f=clean(shoulder(im.astype(np.float32)*gain(x)*colour(x)));f8=np.clip(f,0,255).astype(np.uint8)
@@ -79,6 +84,7 @@ def make(im,x,new):
     bg=im.astype(np.float32)*gain(x)*colour(x)*FIELD;L=(bg@LUM)[...,None];bg=L+(bg-L)*.85
     mx=f.max(2);v=np.clip((mx-95)/40,0,1)*np.clip((.26-(mx-f.min(2))/np.maximum(mx,1))/.1,0,1);v[:int(H*.55)]=0          # the white vest: light never lands on its edge
     A=np.maximum(A,cv2.GaussianBlur(cv2.dilate((a>.35).astype(np.float32),np.ones((25,25)))*cv2.dilate(v.astype(np.float32),np.ones((5,5))),(0,0),1.5))
+    A=np.maximum(A,his(f))
     A=A[...,None];return np.clip(bg*(1-A)+shoulder(f)*A,0,255).astype(np.uint8),(a*255).astype(np.uint8)
 def frame(n):
     i,v,x=where(n/FPS);r=make(SRC.get(int(round(x*30))),x,last[0]!=i);last[0]=i;return r
