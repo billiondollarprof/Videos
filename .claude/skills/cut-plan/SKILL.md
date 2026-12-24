@@ -113,3 +113,6 @@ Give the length it comes to at his speed (`project.json` `speed`, 1.1 now). He c
   3. A short quiet sound within 0.18 s of a word belongs to that word. It is not a breath.
   4. Check "eh" against the raw sound before cutting it: once it was the word "their".
   5. List what the cut leaves out, then read the voice back with no script given (`pipeline/wall_drawings/hear_blind.py`). A check that knows the script fills the missing word in by itself.
+  6. **Speech-to-text guesses the end of a sentence, so it cannot prove a word is whole** (Anthony, 2026-12-24: a last word was missing and the check passed).
+     Run `pipeline/wall_drawings/sounds_all.py` on the recording and on the cut. It writes only the sounds that are there. Compare every piece, first and last word above all.
+  7. Whisper's word ends come 0.2 to 0.3 s early. Set edges from the sound level. In front of real quiet leave 0.14 s or more after a word; when the next word follows at once, cut at the lowest point between them.

@@ -100,6 +100,9 @@ Vertical first: **1080 x 1920, 30 fps**, for TikTok, Shorts and Reels.
    effects (his words, 2026-11-06: "I can never change my voice. My voice is very unique"). Only
    clean it, balance it (EQ) and even it out (compression). A small added warmth in the low
    voice is allowed, but only after he has heard it A/B against the natural one and said yes.
+00. **When he says the original sound is better, use it untouched** (2026-12-24): no cleaning, no compressor, no
+   effects, natural speed, only the whole volume turned down (`pipeline/wall_drawings/audio_untouched.sh`). Ask which
+   he wants when a new recording is already clean.
 0a. **Two passes of cleaning, never more** (`04b_clean_voice.py`, then `04c_polish_voice.py`). Check the pause floor
    (about -83 dB) and that the voiced level and tone did not move.
 1. His voice is always the loudest thing.
@@ -123,7 +126,8 @@ Vertical first: **1080 x 1920, 30 fps**, for TikTok, Shorts and Reels.
 5a. Prefer **his own room, improved**, over a replacement (his notes, 2026-11-06): see the
    clean-plate plan in `IMPROVEMENTS.md`.
 6. His background gets a light blur and is made a tiny bit brighter (`09c_soft_background.py`).
-   **No coloured lights**: they looked fake in a lit room (his note, 2026-11-05). Coloured light
+   **Coloured light only on a plain wall**, never on a curtain, a pattern or his clothes (his note, 2026-12-24).
+   **No coloured lights** in a lit room: they looked fake in a lit room (his note, 2026-11-05). Coloured light
    only suits a really dark room. He is never changed, only the background.
 7. Nothing white or washed out on the first frame: it is what people see before pressing play.
 

@@ -40,8 +40,10 @@ Model: `rvm_mobilenetv3_fp32.onnx` from the RobustVideoMatting v1.0.0 release, i
 - Whole words: after `cut.py`, list every raw word the cut leaves out, and every sound left out within 0.35 s of a kept piece. Then run `hear_blind.py` **before** the long render.
 
 ## When his face fills the frame, or it was filmed at night
-- `base_night.py` in place of `base.py`: keeps his own background, evens out a recording that gets darker, puts soft light on it.
-- Drawings go in one band above his head (760 wide by 310 high, placed at 84, 84, scale 1.2). Dim the top of the background all through, never him.
+- **Curtain or pattern behind him: use the recording as it is** (his note, 2026-12-24). No light, no regrade. Coloured light is for a plain wall only.
+- `base_night.py`, only if he asks for light: keeps his own background, evens out a recording that gets darker, puts soft light on it.
+- Drawings go in one band above his head (760 wide by 310 high, placed at 84, 84, scale 1.2). Leave the background as it is and give the drawing a soft dark edge (`cv2.dilate` of its lines, blurred, 80 percent).
 - `chin.py` measures chin and forehead 5 times a second. Use it for the caption height and to check the band is free.
 - `mapw.py` moves word times from the raw recording onto the cut, by overlap. Going by the middle of a word lost the first word of a phrase.
 - Every word on a drawing is whole at least 0.6 s before the drawing goes.
+- `sounds_all.py FILE OUT.json`: writes the sounds that are there with times (wav2vec2, about 1 minute for 5 minutes of sound). `audio_untouched.sh`: his own sound, volume only.
