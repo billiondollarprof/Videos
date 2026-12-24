@@ -41,6 +41,7 @@ Model: `rvm_mobilenetv3_fp32.onnx` from the RobustVideoMatting v1.0.0 release, i
 
 ## When his face fills the frame, or it was filmed at night
 - **Curtain or pattern behind him: use the recording as it is** (his note, 2026-12-24). No light, no regrade. Coloured light is for a plain wall only.
+- **Daylight, calm video:** `room_soft.py`. His own wall and curtain, about a third darker, slightly out of focus, him untouched. It also dims the thin thread of bright wall that a mask leaves on his outline.
 - `base_night.py`, only if he asks for light: keeps his own background, evens out a recording that gets darker, puts soft light on it.
 - Drawings go in one band above his head (760 wide by 310 high, placed at 84, 84, scale 1.2). Leave the background as it is and give the drawing a soft dark edge (`cv2.dilate` of its lines, blurred, 80 percent).
 - `chin.py` measures chin and forehead 5 times a second. Use it for the caption height and to check the band is free.

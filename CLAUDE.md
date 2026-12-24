@@ -129,12 +129,15 @@ Vertical first: **1080 x 1920, 30 fps**, for TikTok, Shorts and Reels.
    clean-plate plan in `IMPROVEMENTS.md`.
 6. His background gets a light blur and is made a tiny bit brighter (`09c_soft_background.py`).
    **Daylight recordings get no coloured light**: dim and blur the background slightly, with no edge round him (2026-12-24).
+   His own wall and curtain stay, in their own colours. Never paint one plain colour over the curtain (his note, 2026-12-24).
    **Coloured light only on a plain wall**, never on a curtain, a pattern or his clothes (his note, 2026-12-24).
    **No coloured lights** in a lit room: they looked fake in a lit room (his note, 2026-11-05). Coloured light
    only suits a really dark room. He is never changed, only the background.
 7. Nothing white or washed out on the first frame: it is what people see before pressing play.
 
 ## 6. Nothing is done until it has been checked
+
+**A draft is a whole video**: subtitles, drawings, picture and sound all in. Never send him a half-made step (his note, 2026-12-24).
 
 Before he sees a draft, run the skill `quality-loop` until `17_quality_check.py` prints ALL PASS, then:
 1. **Stills** at every key moment, looked at, not just rendered.
