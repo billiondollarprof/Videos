@@ -1,7 +1,8 @@
 """
 room_soft.py: his own room, a little darker and slightly out of focus, so the eye goes to him.
 
-WHY: on the prayer video (2026-12-24) he turned down a grey wall that covered his curtain. He asked for his own
+WHY: the wall is dimmed and softened, the patterned curtain is not.
+     on the prayer video (2026-12-24) he turned down a grey wall that covered his curtain. He asked for his own
      wall with less light on it and "just a slight blur".
 NEVER: change him, change the colour of the wall or the curtain, or leave an edge or glow round him.
 USE:  out, mask = soft(frame, mask)   frame = 1080 x 1920 colour picture, mask = 0 to 255, white where he is.
@@ -11,7 +12,9 @@ import numpy as np
 
 W, H = 1080, 1920
 DIM = .66            # how much light stays on the room
-BLUR = 6             # how soft the room is, in pixels
+BLUR = 6             # how soft the wall is, in pixels
+CURTAIN_BLUR = 2.5   # the curtain: only a touch. Dimmed and blurred like the wall, it "looked dirty" to him (2026-12-24)
+CURTAIN_TO, WALL_FROM = 345, 400   # the curtain ends at 345. The dark strip up to 400 hides the change from one to the other. Set these for each room
 WALL_FROM_X = 500    # the plain bright wall is to the right of this. The thread clean-up runs only there: on the curtain side it darkened his ear
 LOW_FROM, LOW_TO = 1060, 1360   # below this the room is left as filmed: only slivers show beside his arms, and a mask is weakest there
 
@@ -19,7 +22,10 @@ _y, _x = np.mgrid[0:H, 0:W].astype(np.float32)
 _low = np.clip((_y - LOW_FROM) / (LOW_TO - LOW_FROM), 0, 1)
 _low = _low * _low * (3 - 2 * _low)
 _far = np.clip((np.hypot((_x - 540) / 900, (_y - 820) / 1150) - .35) / .8, 0, 1)
+_curtain = np.clip((WALL_FROM - _x) / (WALL_FROM - CURTAIN_TO), 0, 1)
+_curtain = (_curtain * _curtain * (3 - 2 * _curtain))[..., None]
 _light = (DIM * (1 - .22 * _far))[..., None]
+_light = _light * (1 - _curtain) + _curtain      # the curtain keeps all of its light
 
 
 def soft(im, mask):
@@ -45,6 +51,14 @@ def soft(im, mask):
     b = near / np.maximum(near_n, 1e-3) * k + wide / np.maximum(wide_n, 1e-3) * (1 - k)
 
     # 4. Turn the light down, then put him back exactly as he was filmed
-    b = cv2.resize(b, (W, H), interpolation=cv2.INTER_CUBIC) * _light
+    b = cv2.resize(b, (W, H), interpolation=cv2.INTER_CUBIC)
+    c = WALL_FROM + 20
+    out = cv2.erode(1 - a[:, :c], np.ones((3, 3)))
+    touch = lambda p: cv2.GaussianBlur(p, (0, 0), CURTAIN_BLUR)
+    n = touch(out)
+    cloth = touch(im[:, :c].astype(np.float32) * out[..., None]) / np.maximum(n, 1e-3)[..., None]
+    k = (_curtain[:, :c, 0] * np.clip(n / .2, 0, 1))[..., None]
+    b[:, :c] = b[:, :c] * (1 - k) + cloth * k
+    b = b * _light
     keep = np.maximum(a, _low)[..., None]
     return np.clip(b * (1 - keep) + im * keep, 0, 255).astype(np.uint8), a

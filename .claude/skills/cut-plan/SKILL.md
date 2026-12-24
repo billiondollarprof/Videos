@@ -124,3 +124,10 @@ Give the length it comes to at his speed (`project.json` `speed`, 1.1 now). He c
   7. Whisper's word ends come 0.2 to 0.3 s early. Set edges from the sound level. In front of real quiet leave 0.14 s or more after a word; when the next word follows at once, cut at the lowest point between them.
 
 - **A calm or prayer video** (Anthony, 2026-12-24): natural speed, breathing room between sentences, and up to 3 longer silences after the heaviest lines. Open with about 15 s of the most touching part, then a short silence with a sound coming in, then the start. That part also stays in its own place. Keep a laugh or a clap: listen for them, the transcript does not show them.
+
+## Repeats and stumbles (his note, 2026-12-24)
+1. Go through the whole talk sentence by sentence, prayers too. Mark every sentence, idea or request that comes a second time.
+2. Keep the clearer one. A line that only sounds similar but asks for something new stays.
+3. A word he struggled with goes out. If the meaning needs it, close the gap round it.
+4. Put each cut at the quietest spot near the edge, leave about 0.2 s between two sentences, and listen to every join.
+5. Tell him exactly which lines went.

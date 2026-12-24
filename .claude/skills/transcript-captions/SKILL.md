@@ -47,3 +47,7 @@ and `17_quality_check.py` check 15 fails until each is heard again (the large Wh
 and either corrected or put in `FIX_OK`. If still unsure, ask him and say which word.
 
 - **He leans towards the camera** (2026-12-23): measure his chin over the whole video (face landmarks) and keep the captions under the lowest point of each stretch, so they never cover his mouth.
+
+## Check the wording against the sound (his note, 2026-12-24)
+His transcript can be wrong too. Run two listeners over the finished sound and compare with the captions. Where they differ, listen
+closely and choose what he said and what makes sense. A word he said twice by mistake is shown once. You and Your take a capital when he speaks to God.
