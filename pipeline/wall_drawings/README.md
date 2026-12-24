@@ -44,3 +44,4 @@ Model: `rvm_mobilenetv3_fp32.onnx` from the RobustVideoMatting v1.0.0 release, i
 - Drawings go in one band above his head (760 wide by 310 high, placed at 84, 84, scale 1.2). Dim the top of the background all through, never him.
 - `chin.py` measures chin and forehead 5 times a second. Use it for the caption height and to check the band is free.
 - `mapw.py` moves word times from the raw recording onto the cut, by overlap. Going by the middle of a word lost the first word of a phrase.
+- Every word on a drawing is whole at least 0.6 s before the drawing goes.
