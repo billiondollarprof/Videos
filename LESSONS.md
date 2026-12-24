@@ -684,3 +684,13 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | (Found by me) Whisper puts word ends 0.2 to 0.3 s too early. Set every edge from the sound level, never from Whisper's times. Look at starts too: two pieces began on the tail of another word. | `cut-plan` |
 | (Found by me) Drawings read on a busy natural background with a soft dark edge round their own lines. No need to dim the background. | `README.md` |
 | He likes: the drawings, and repeats of the same point cut down to one. | `cut-plan` |
+| **He sped version 2 up to 1.1 himself, to about 2:55** (2026-12-24). A talking video for the short platforms ends under 3 minutes. Say the length before the long render. | `cut-plan` |
+
+## A calm prayer video (his brief, 2026-12-24)
+
+| Note | Now lives in |
+|---|---|
+| Hook: about 15 seconds of the part that touches the heart, then a short silence with a sound coming in, then the video starts. The hook part also stays in its own place later. | `cut-plan` |
+| Calm means natural speed and breathing room. In up to 3 heavy places, leave a longer silence so the listener can reflect. | `cut-plan` |
+| A small laugh or a clap is part of him. Never cut it. A transcript does not show it, so listen for it. | `cut-plan` |
+| Filmed in daylight: no blue or purple light. Dim and blur the background slightly so the eye goes to him, with no edge or bubble round his body. A curtain keeps its colour. | `CLAUDE.md` |
