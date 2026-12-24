@@ -70,6 +70,8 @@ Vertical first: **1080 x 1920, 30 fps**, for TikTok, Shorts and Reels.
 2b. **Never clip a word** (his note, 2026-12-23). A gap under 0.18 s inside a phrase is part of the word
    (the stop before t, k, p, d): leave it. Leave 0.09 s after a word, so a soft last t or d stays.
 3. Keep the last clean take of a repeated line, unless Anthony picks the other.
+2c. **The time limit never outranks his sentences** in a story or a prayer (his note, 2026-12-24).
+   Cut stumbles, doubles and silence. If the words alone are too long, say so with the number.
 3a. **Cut tics by exact time**, not only by word number: his voice runs on from one word
    into the next, and a word cut can leave the tic's sound in (video 1, version 3).
 3a. **Cut his fillers everywhere**: "uh", "um", "eh", "so now", "alright", "so so", repeated

@@ -34,6 +34,12 @@ Viewers leave in the first seconds, and he often restarts there.
 - reading options aloud that the screen already shows,
 - a doubled ending (end on the first clean "thank you").
 
+**A story, a prayer or anything personal is cut much more gently** (his note, 2026-12-24). His asides
+("I don't know how", "it was a teaching in my church") are what make it sound like a person talking.
+Without them "it will look robotic". There, cut only stumbles, words said twice in a row, and silence.
+Measure his words alone first. If they are longer than the time limit, tell him the number: never drop
+his sentences to fit. The hook is the first thing to go, before any line of his.
+
 ## 4. Fillers and tics
 `python3 ../../pipeline/05b_find_fillers.py`, then read `fillers.txt` line by line:
 - **Cut:** "uh", "um", "eh"; "okay?" / "Okay," / "Yeah," / "right?" at a sentence edge;
