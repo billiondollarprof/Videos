@@ -716,3 +716,4 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 - **Give every text a little longer** than feels right to us. 45 to 50 s is fine for a promo.
 - **Make it alive from the first second**: a whoosh, a camera move, sounds on what you see.
 - **End a promo with a call and a voice**: a calm, deep advert voice ("Stop procrastinating. Join us."). He allows "link in my bio" or "on my profile" for the group video.
+- **Never cut or repeat a song where somebody is singing** (his note: "the song stopped halfway"). When he gives two parts, play part 1 whole, then part 2 whole, blended on the beat. If the video is longer than the song, repeat only the beat before the singing starts.
