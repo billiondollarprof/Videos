@@ -705,3 +705,10 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 | **Captions are checked against the sound, not only his transcript (2026-12-24).** Two listeners (Whisper and wav2vec2) on every doubtful place, then what makes sense. You and Your get a capital when he speaks to God, like Him. Pidgin stays Pidgin. | `transcript-captions` |
 | (Found by me) Two sentences joined with no breath run into each other ("God the reason" was heard as one word). Leave about 0.2 s between sentences at every join, then listen to 3.6 s round each join. | `cut-plan` |
 | (Found by me) A colour rule run over his face eats into shiny skin. Find the outline of his face first, clean only outside it, and only cloth that touches the background. | `pipeline/wall_drawings/README.md` |
+
+## 2026-12-24 and 25
+
+- **After a jump in his own recording, check every frame for a glow round him** (`pipeline/wall_drawings/glow.py`). The outline from before the jump stays for a few frames. It was in Prayer of Humility for 9 frames and two checks of stills missed it.
+- **A promo with no talking (his brief for the Ahead Ahead group):** people must understand it just by watching. People taking action, few words, energy, his crayon on paper look, 30 to 45 s, landscape for YouTube.
+- **Build so a change never means redoing the whole video** (his words: "you're not going to edit the entire video"). Each scene is its own file. See `pipeline/paper_people/`.
+- **When he gives a song from two videos, use only the sound**, join it on the beat, and leave out TikTok's own jingle at the end of each.
