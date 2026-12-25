@@ -717,3 +717,5 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 - **Make it alive from the first second**: a whoosh, a camera move, sounds on what you see.
 - **End a promo with a call and a voice**: a calm, deep advert voice ("Stop procrastinating. Join us."). He allows "link in my bio" or "on my profile" for the group video.
 - **Never cut or repeat a song where somebody is singing** (his note: "the song stopped halfway"). When he gives two parts, play part 1 whole, then part 2 whole, blended on the beat. If the video is longer than the song, repeat only the beat before the singing starts.
+- **An advert voice must flow** (his note: "as if it was counting the word"). About 3 words a second, one breath into the next. The name of the group or brand is said slower and louder than the rest, never rushed.
+- **Say the brand name in the voice line**, and show him the phrase before it goes into the video.

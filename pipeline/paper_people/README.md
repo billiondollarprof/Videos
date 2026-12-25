@@ -16,7 +16,7 @@ Learnt the hard way:
 - Songs, clips and finished videos stay in `projects/`, never here.
 
 Version 2 (2026-12-25, 50.3 s):
-- `song.py` plays both parts of the song whole and repeats only the opening beat, before the singing, to fill the time. It also adds our own sounds from `sfx/`, and lowers the music 10 dB under the voice.
-- `voice.py`: the deep advert voice. Kokoro (open, Apache 2.0, runs here, no account), voice `am_onyx`, the lowest of six at about 89 Hz. Never used in place of Anthony's own voice.
+- `song.py` plays both parts of the song whole and repeats only the opening beat, before the singing, to fill the time. It also adds our own sounds from `sfx/`, and lowers the music 7 dB under the voice.
+- `voice_line.py`: the deep advert voice. Say the line in one flow at about 3 words a second, never sentence by sentence with stops. The group name is its own take, slower, 4.5 dB louder, and the music drops further under it. Do not stretch a word to slow it: "Ahead" broke into "a head". Listen again with the music on. Kokoro (open, Apache 2.0, runs here, no account), voice `am_onyx`, the lowest of six at about 89 Hz. Never used in place of Anthony's own voice.
 - Text needs time: about 1.5 s after the last word of a line lands.
 - Playing a lift backwards looks like the work was undone. Hold the last good frame.

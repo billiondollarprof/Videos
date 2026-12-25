@@ -15,9 +15,10 @@ k=n(END*P);L[k:k+len(h)]+=h;e=min(len(w),len(L)-k);L[k:k+e]+=w[:e];L=L[:n(D)]
 L*=10**(-15.2/20)/np.sqrt((L[:n(90*P)]**2).mean())*1.0
 # 1. the voice, and the music steps back under it
 V=np.zeros(len(L));du=np.zeros(len(L))
-for f,at in(('stop',84.1),('join',88.3),('hold',90.6),('link',95.0)):
-    x,_=sf.read(f'tts/am_onyx_{f}.wav');x=x/np.sqrt((x[np.abs(x)>.02]**2).mean())*10**(-14.5/20);i=n(at*P);V[i:i+len(x)]+=x;du[max(0,i-n(.12)):i+len(x)+n(.12)]=1
-du=fftconvolve(du,np.hanning(n(.25))/np.hanning(n(.25)).sum(),'same').clip(0,1);L*=(10**(-7*du/20))[:,None]
+for f,at in(('final',84.0),):
+    x,_=sf.read(f'tts/{f}.wav');x=x/np.sqrt((x[np.abs(x)>.02]**2).mean())*10**(-14.5/20);i=n(at*P);V[i:i+len(x)]+=x;du[max(0,i-n(.12)):i+len(x)+n(.12)]=1
+du=fftconvolve(du,np.hanning(n(.25))/np.hanning(n(.25)).sum(),'same').clip(0,1);nm=np.zeros(len(L));nm[n(84.0*P+2.21-.05):n(84.0*P+3.0)]=1;nm=fftconvolve(nm,np.hanning(n(.2))/np.hanning(n(.2)).sum(),'same').clip(0,1)   # the group name: the music steps back further
+L*=(10**(-(7*du+7*nm)/20))[:,None]
 # 2. sound effects, each one on something you see
 def fx(name,at,db,end=False):
     x,r=sf.read(f'../../../sfx/{name}.wav',always_2d=True);x=resample_poly(x,s,r) if r!=s else x;x=x if x.shape[1]==2 else np.repeat(x,2,1);x=x/np.abs(x).max()*10**(db/20);i=n(at*P)-(len(x) if end else 0);j=max(0,-i);x=x[j:j+len(L)-max(i,0)];L[max(i,0):max(i,0)+len(x)]+=x
@@ -28,7 +29,7 @@ for q in((  'whoosh-air',0,-8),('hit-soft',0,-9),('pop-soft',1,-15),('pop-low',3
   ('hit-soft',47,-5),('hit-soft',48,-6),('whoosh-air-short',50.8,-10),('pop-low',56,-13),('swipe-soft',59.6,-14),
   ('whoosh-air-short',66,-11),('whoosh-air-short',67.5,-11),('whoosh-air-short',69,-11),('hit-soft',72,-8),('hit-soft',73,-8),
   ('pop-low',76,-10),('pop-low',78,-10),('pop-low',80,-10),('pop-low',82,-10),('hit-soft',84,-9)):fx(*q)
-for at in(15,21,25,35,47,63,71,88):fx('whoosh-air',at-.6,-10)
+for at in(15,21,25,35,47,63,71,87):fx('whoosh-air',at-.6,-10)
 fx('riser',47,-10,True)
 for t in(4,5,6):fx('tick-short',t,-20)
 M=L+V[:,None];M[-n(.3):]*=np.linspace(1,0,n(.3))[:,None];sf.write('mix.wav',M*.5,s,subtype='FLOAT');sf.write('voice_only.wav',V*.5,s,subtype='FLOAT')

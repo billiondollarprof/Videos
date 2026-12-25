@@ -1,6 +1,6 @@
 # SCENES of the Ahead Ahead group video. Times are in beats of the song (1 beat = .4918 s). Change one scene, redo only that scene.
 from kit import *
-CUT=[0,15,21,25,35,41,47,55,63,71,76,84,88,103];WIPE={15:INK,21:INK,25:INK,35:OR,47:INK,63:OR,71:INK,88:OR}
+CUT=[0,15,21,25,35,41,47,55,63,71,76,84,87,103];WIPE={15:INK,21:INK,25:INK,35:OR,47:INK,63:OR,71:INK,87:OR}
 def room(f,x=0):
     c=f.back;line(c,[(-700,972),(W+700,956)],9,INK,1,1,f.bo)
 def sun(c,x,y,r,f):line(c,ell(x,y,r,n=30),8,INK,1,3,f.bo,fill=OR);rays(c,x,y,r*1.3,r*1.65+14*kick(f.b),0,330,12,OR,10,1,3,f.bo)
@@ -158,7 +158,7 @@ def s10(f):
         if n=='win':man(p,'win',(f.n+30)%80,x+128,1010-46*abs(math.cos(b*math.pi)),.50,True,solid=DO);man(p,n,i,x+300,1020+dy,k)
         else:man(p,n,i,x+226+(-6 if n=='boxes' else 0),1015,k,fl,rot=4 if n=='run' else 0)
         p.restore();text(F,s1,x+228,170,104 if len(s1)>8 else 140,INK,mw=390,sc=z,anchor='c',rot=-3,bo=f.bo);text(F,s2,x+228,296,104 if len(s2)<10 else 96,INK if bg==OR else DO,mw=390,sc=z,anchor='c',rot=-3,bo=f.bo)
-# 84-88: STOP PROCRASTINATING (the voice says it too)
+# 84-87: STOP PROCRASTINATING (the voice says it too)
 def confetti(c,b,n,seed,bo):
     r=np.random.default_rng(seed)
     for i in range(n):
@@ -171,20 +171,21 @@ def s11(f):
     text(F,'STOP',1430,410,330,DO,sc=max(1,slam(b,0)),anchor='c',rot=-4,bo=f.bo,edge=PA)
     if b>=.7:brush(F,1070,640,1830,600,210,OR,(b-.7)/.35,4)
     if b>=1:text(F,'procrastinating!',1445,670,205,mw=770,sc=slam(b,1),anchor='c',rot=-4,bo=f.bo)
-# 88-end: the logo. The words come when the voice says them
+# 87-end: the logo. The words come when the voice says them
 @functools.lru_cache(None)
 def logo():
     im=cv2.imread('../raw/logo.png').astype(np.float32);L=im.max(2);sat=im.max(2)-im.min(2);a=np.maximum(np.clip((222-L)/110,0,1),np.clip((sat-45)/95,0,1));pp=np.float32([232,240,247]);col=np.where(a[...,None]>.03,(im-pp*(1-a[...,None]))/np.maximum(a[...,None],.03),0).clip(0,255);h=np.dstack([col*a[...,None],a*255]).astype(np.uint8);return np.ascontiguousarray(cv2.resize(h,(1000,1000),interpolation=cv2.INTER_AREA))
 def s12(f):
-    b=f.b-88;k=kick(b,5) if b<11.9 else 0;f.cam(1+.014*k);confetti(f.back,b+5.2,90,4,f.bo) if b<4 else None;c=f.front;im=logo();s=cairo.ImageSurface.create_for_data(im,cairo.FORMAT_ARGB32,1000,1000)
-    z=max(slam(b,0),.0) if b>0 else 1;c.save();c.translate(560,540);c.scale(z,z);g=1
+    b=f.b-87;k=kick(b,5) if b<11.9 else 0;f.cam(1+.014*k);confetti(f.back,b+4.2,90,4,f.bo) if b<4 else None;c=f.front;im=logo();s=cairo.ImageSurface.create_for_data(im,cairo.FORMAT_ARGB32,1000,1000)
+    z=max(slam(b,0),.0) if b>0 else 1;z+=sum(.07*math.exp(-3*(b-q))*(b>=q) for q in(1.7,2.3));c.save();c.translate(560,540);c.scale(z,z);g=1
     if g<1:c.move_to(0,0);c.arc(0,0,760,-math.pi/2,-math.pi/2+2*math.pi*g);c.close_path();c.clip()
     c.set_source_surface(s,-500,-500);c.paint();c.restore();x=1490
     if b>=.4:text(c,'JOIN US!',x,290,250,DO,mw=640,sc=slam(b,.4)*(1+.03*k),anchor='c',rot=-3,bo=f.bo)
-    if b>=2.7:text(c,"Let's hold each",x,450,118,mw=640,sc=slam(b,2.7),anchor='c',rot=-3,bo=f.bo)
-    if b>=3.7:text(c,'other accountable.',x,575,118,mw=690,sc=slam(b,3.7),anchor='c',rot=-3,bo=f.bo)
-    if b>=6.8:brush(c,1170,800,1800,766,290,OR,(b-6.8)/.4,5)
-    if b>=7:text(c,'Check my profile',x,765,116,mw=600,sc=slam(b,7),anchor='c',rot=-3,bo=f.bo);text(c,'for the group link',x,890,124,mw=610,sc=slam(b,7.6)*(1+.03*k),anchor='c',rot=-3,bo=f.bo)
+    if b>=3.65:text(c,"Let's hold each",x,450,118,mw=640,sc=slam(b,3.65),anchor='c',rot=-3,bo=f.bo)
+    if b>=5.0:text(c,'other accountable.',x,575,118,mw=690,sc=slam(b,5.0),anchor='c',rot=-3,bo=f.bo)
+    if b>=7.1:brush(c,1170,765,1800,731,280,OR,(b-7.1)/.4,5)
+    if b>=7.4:text(c,'Check my profile',x,730,116,mw=600,sc=slam(b,7.4),anchor='c',rot=-3,bo=f.bo);text(c,'for the group link',x,853,124,mw=610,sc=slam(b,8.0)*(1+.03*k),anchor='c',rot=-3,bo=f.bo)
+    if b>=10.7:text(c,'or around this video',x,985,104,DO,mw=600,sc=slam(b,10.7),anchor='c',rot=-3,bo=f.bo)
 S=[s0,s1,s2,s5,s3,s4,s6,s7,s8,s9,s10,s11,s12]
 def frame(n):
     b=n/FPS/P+1e-6;j=max(i for i in range(13) if CUT[i]<=b);f=Frame(n);S[j](f)
