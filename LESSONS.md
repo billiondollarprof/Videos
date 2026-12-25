@@ -712,3 +712,7 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 - **A promo with no talking (his brief for the Ahead Ahead group):** people must understand it just by watching. People taking action, few words, energy, his crayon on paper look, 30 to 45 s, landscape for YouTube.
 - **Build so a change never means redoing the whole video** (his words: "you're not going to edit the entire video"). Each scene is its own file. See `pipeline/paper_people/`.
 - **When he gives a song from two videos, use only the sound**, join it on the beat, and leave out TikTok's own jingle at the end of each.
+- **Answer the viewer's question straight away** (his note on the group video): after "Declare it" people ask "why should I?", so "You don't have to share the details" comes next, big, zooming in, and stays long enough to read.
+- **Give every text a little longer** than feels right to us. 45 to 50 s is fine for a promo.
+- **Make it alive from the first second**: a whoosh, a camera move, sounds on what you see.
+- **End a promo with a call and a voice**: a calm, deep advert voice ("Stop procrastinating. Join us."). He allows "link in my bio" or "on my profile" for the group video.

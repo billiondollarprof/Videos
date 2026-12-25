@@ -14,3 +14,9 @@ Learnt the hard way:
 - The same place twice in a row with people jumping looks like a fault. Change the paper colour.
 - A key line needs at least 0.7 s after it lands.
 - Songs, clips and finished videos stay in `projects/`, never here.
+
+Version 2 (2026-12-25, 50.3 s):
+- `song.py` also makes the song longer (it repeats whole bars where the sound matches best), adds our own sounds from `sfx/`, and lowers the music 10 dB under the voice.
+- `voice.py`: the deep advert voice. Kokoro (open, Apache 2.0, runs here, no account), voice `am_onyx`, the lowest of six at about 89 Hz. Never used in place of Anthony's own voice.
+- Text needs time: about 1.5 s after the last word of a line lands.
+- Playing a lift backwards looks like the work was undone. Hold the last good frame.
