@@ -137,6 +137,15 @@ Vertical first: **1080 x 1920, 30 fps**, for TikTok, Shorts and Reels.
    only suits a really dark room. He is never changed, only the background.
 7. Nothing white or washed out on the first frame: it is what people see before pressing play.
 
+**Every video of him, without him asking** (his words, 2026-12-30: "Why do you have to make me tell you?"). Tick each one before the first full render,
+whichever recipe or script is used, new ones too:
+1. The white table is wiped clean and white. So is every white thing on it (the pages of a Bible, a stand, a case). Clean first, then dim it if the look needs it.
+2. A cracked switch or fan regulator is off the wall.
+3. His face looks awake: compare it with his own recording side by side. If the grade is duller than the recording, the grade is wrong. His own skin tone, never lighter.
+4. His own wall, never a grey one. A soft blue to purple lamp behind him on a night recording, never on his skin or hands.
+5. His sound as recorded.
+6. A real ending.
+
 ## 6. Nothing is done until it has been checked
 
 **A draft is a whole video**: subtitles, drawings, picture and sound all in. Never send him a half-made step (his note, 2026-12-24).

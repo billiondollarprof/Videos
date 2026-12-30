@@ -737,3 +737,8 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 - **More vivid means more scene changes.** A new view about every 2 seconds: him, him closer, a picture, the picture closer. Nothing over about 4 seconds.
 - **Fast paced, but never cut a word.** Only silence gets shorter. The soft end of a word stays. Listen to the finished sound again after every new cut.
 - **The ending must feel ended.** Use his own closing words from the recording if he has them, then a closing picture that shuts, like the end of a film.
+- **"Remember the last time we always cleaned the table."** The rule was in the old recipe, and a new recipe was used without reading the old one. The rules for every video now sit in `CLAUDE.md` section 5 as a list to tick before the first render. He had to wait for a second full render because of this.
+- **The Bible's pages count as the table.** Any white thing that looks dirty is cleaned, even if it is dimmed afterwards.
+- **His face looked dull.** The soft light had flattened it: the recording itself was livelier. Now a soft lamp on the face only, more contrast, and his skin's own colour back. Side by side with the recording before every render.
+- **A lamp behind him that turns slowly from blue to purple, on his own yellow wall.** Blue straight into yellow makes grey, and he does not want grey, so the blue fades out through purple. It runs on the finished video's clock, so it does not jump at a cut.
+- **A small speed-up without touching the sound (his idea, 1.025).** `slim.py` lifts out single repeats of a held vowel and slivers of silence. Word starts are never touched. The amount needed is length divided by length wanted: 3:10 to under 3:00 is 1.055, not 1.025. Say the sum before starting.
