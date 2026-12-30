@@ -744,3 +744,6 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 - **A small speed-up without touching the sound (his idea, 1.025).** `slim.py` lifts out single repeats of a held vowel and slivers of silence. Word starts are never touched. The amount needed is length divided by length wanted: 3:10 to under 3:00 is 1.055, not 1.025. Say the sum before starting.
 - **(Found while checking video 2) Look at his eyes every 0.3 seconds on the finished cut**, not only where his head turns. Three moments with his eyes down had slipped past the head check. `eyes.py` makes the sheet.
 - **Do not write the same words above his head and again on the next picture.** Once is enough.
+- **"There's nothing like trial and error" with paid credits.** Free tools first, then a price check, then one paid take. The rules are in `CLAUDE.md` section 5a.
+- **The people drawn must be Black, and the voices Nigerian**, because that is who he makes the videos for. "Brown-skinned" in the prompt was not enough: video 2's pictures were painted again with "Black Nigerian, dark brown skin".
+- **Just under 3 minutes was the length he liked** (video 1, the version at 1.055). He felt he had been speaking too slowly.

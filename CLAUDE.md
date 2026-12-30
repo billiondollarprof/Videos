@@ -146,6 +146,27 @@ whichever recipe or script is used, new ones too:
 5. His sound as recorded.
 6. A real ending.
 
+## 5a. Paid tools, people and voices (his rules, 2026-12-30)
+
+**Credits are money. Free first, always.** His words: "we'll explore free tools first before we use the credit". ElevenLabs (voices, sound,
+pictures, short clips) is connected as `ElevenCreative`, and its credits must last the whole month.
+1. Try the free ways first: our own painter and scripts here (`pipeline/soft_light/paint.py`), free models from Hugging Face, our own sounds in `sfx/`.
+   Pay only for what they cannot do well enough.
+2. **No trial and error with credits.** Settle the script, the look, the framing and the length with free drafts first. The paid run is the last step, one take.
+3. Before any paid run: read the balance (`account_get_usage`), run the same call with `estimate_only`, and tell him the cost and what is left after it.
+   Clips, and any batch of pictures, wait for his yes. Never call twice to retry: it charges again. Look at the result before making the next one.
+4. Write what was spent, and on what, in the reply. Never put his balance or plan in this repo, it is public.
+5. What things cost, measured 2026-12-30 (check again, prices move): 25 words of speech about 75 credits, one picture about 190, a clip of default length
+   2,100 to 10,000 depending on the model. So speech is cheap, clips are dear: a still picture moved by `art3d.py` often does the job of a clip.
+6. Canva: he does not want to pay for a subscription. Use only what is free there, and nothing that needs a card.
+
+**People and voices.** His viewers are mostly Black people, so:
+1. **Every person drawn or generated is Black, clearly so**: write "Black Nigerian, dark brown skin" in the prompt. "Brown-skinned" gave faces that did not
+   look Black. Check it on every picture, cartoon or realistic, front and back.
+2. **Voices are Nigerian**, with Nigerian ways of speaking, for men and women.
+3. His own cloned voice is only for lines he asked for. It never replaces or repairs his recorded voice in a video of him.
+4. Generated people are presenters or actors in a story. Never a real customer or patient giving a review.
+
 ## 6. Nothing is done until it has been checked
 
 **A draft is a whole video**: subtitles, drawings, picture and sound all in. Never send him a half-made step (his note, 2026-12-24).
