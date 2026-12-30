@@ -348,3 +348,10 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
 - The same man, robot and colours in most pictures, so they feel like one film.
 - His own yellow wall, softened, with warm light on him.
 - What the reviewer caught: 4 short glances, 3 pictures with faults, and an ending that faded too soon.
+- He chose the version under 3 minutes.
+
+## AI and Humans, video 2 (2026-12-30)
+- Everyone in the pictures is clearly Black, and it cost no credits: all painted here.
+- His arm on the cleaned table is steady, because the cleaning follows the edge the camera filmed.
+- The last words sit on a deep golden moon, so they can be read, and the picture closes like the end of a film.
+- Approved on the first draft he saw. Faults were found and fixed before sending.
