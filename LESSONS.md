@@ -731,3 +731,9 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 - **(Found by the reviewer) A 1 second return to his face between 2 pictures is where his eyes still drift.** Run one picture into the next, and stay on his face only when he holds the camera for longer.
 - **(Found by the reviewer) Look at every painted picture for heads, legs, hands and floating things** before it goes in, and paint it again if one is wrong.
 - **The last picture carries his closing words**, held about 3 seconds, so the lesson lands.
+
+### His notes on "AI and Humans", video 1 (2026-12-30)
+- **"Please leave the original audio the way it is."** The 1.1 speed tool blurred the start of every word, so he sounded far away, on a bad speaker. His own sound now goes in as recorded. `check_sound.py` proves it, piece by piece, on the finished file. He raises the volume himself in VN.
+- **More vivid means more scene changes.** A new view about every 2 seconds: him, him closer, a picture, the picture closer. Nothing over about 4 seconds.
+- **Fast paced, but never cut a word.** Only silence gets shorter. The soft end of a word stays. Listen to the finished sound again after every new cut.
+- **The ending must feel ended.** Use his own closing words from the recording if he has them, then a closing picture that shuts, like the end of a film.

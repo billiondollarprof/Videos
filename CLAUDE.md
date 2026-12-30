@@ -62,7 +62,7 @@ Vertical first: **1080 x 1920, 30 fps**, for TikTok, Shorts and Reels.
 
 **Cutting**
 1. Cut **between phrases, never inside one**. A phrase is what is said in one breath.
-2. **His speech plays at 1.1 times speed** (his choice, 2026-11-05), with the pitch kept.
+2. **His sound stays exactly as he recorded it** (his words, 2026-12-30: "Don't touch the audio. Don't touch the sound."). No speed tool, no cleaning, no volume change, no added sounds, unless he asks for it on that video. The speed-up to 1.1 (his choice, 2026-11-05) blurred his voice and made him sound far away. Get pace from shorter silences and more scene changes.
 2a. **Tight, with real breaths** (his own cut taught this, 2026-11-05; fully tight felt rushed).
    Keep a small share of each natural pause: at most 0.06 s inside a sentence, 0.18 s between
    sentences, 0.30 s while he types, 0.8 s for a long wait while the screen is busy. A still
@@ -105,6 +105,7 @@ Vertical first: **1080 x 1920, 30 fps**, for TikTok, Shorts and Reels.
 00. **When he says the original sound is better, use it untouched** (2026-12-24): no cleaning, no compressor, no
    effects, natural speed, only the whole volume turned down (`pipeline/wall_drawings/audio_untouched.sh`). Ask which
    he wants when a new recording is already clean.
+0-. **First ask: does he want his sound touched at all?** Since 2026-12-30 the answer is no, unless he says so for that video. The cleaning and loudness steps below are only for when he asks.
 0a. **Two passes of cleaning, never more** (`04b_clean_voice.py`, then `04c_polish_voice.py`). Check the pause floor
    (about -83 dB) and that the voiced level and tone did not move.
 1. His voice is always the loudest thing.
