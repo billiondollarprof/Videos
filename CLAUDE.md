@@ -164,7 +164,7 @@ pictures, short clips) is connected as `ElevenCreative`, and its credits must la
 1. **Every person drawn or generated is Black, clearly so**: write "Black Nigerian, dark brown skin" in the prompt. "Brown-skinned" gave faces that did not
    look Black. Check it on every picture, cartoon or realistic, front and back.
 2. **Voices are Nigerian**, with Nigerian ways of speaking, for men and women.
-3. His own cloned voice is only for lines he asked for. It never replaces or repairs his recorded voice in a video of him.
+3. His cloned voice is saved in ElevenLabs as "Anthony01" (find it with `voices_list_mine`). It is only for lines he asked for. It never replaces or repairs his recorded voice in a video of him.
 4. Generated people are presenters or actors in a story. Never a real customer or patient giving a review.
 
 ## 6. Nothing is done until it has been checked
