@@ -14,11 +14,12 @@ def load(n):
     return im,d-.45,glow
 STILL={'city':.15}   # thin rails bend: mostly a plain push here
 MOVES={'in':(1.0,.14,(0,0),(0,-20)),'out':(1.14,-.14,(0,0),(0,16)),'left':(1.05,.04,(46,0),(-46,-8)),'right':(1.05,.04,(-46,0),(46,-8)),'up':(1.05,.04,(8,40),(-8,-40)),'down':(1.05,.04,(-8,-40),(8,40))}
-def shot(n,t,dur,move='in',seed=1,punch=0):
+def shot(n,t,dur,move='in',seed=1,punch=0,at=None):
     im,d,glow=load(n);d=d*STILL.get(n,1);u=min(max(t/dur,0),1);u=u*.75+.25*(1-(1-u)**2.2);z0,dz,a,b=MOVES[move];z=z0+dz*u+punch;cx=a[0]+(b[0]-a[0])*u;cy=a[1]+(b[1]-a[1])*u
+    ox,oy=(0,0) if at is None else (np.clip(at[0]*1188,.5*1188/z+8,1188-.5*1188/z-8)-594,np.clip(at[1]*2112,.5*2112/z+8,2112-.5*2112/z-8)-1056)     # a closer view of one place
     k=1.1/z;push=1-.10*u*d*(1 if dz>=0 else -1)
-    mx=(_x-540)*k*push+594+d*cx*1.1;my=(_y-960)*k*push+1056+d*cy*1.1
-    f=cv2.remap(im,mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT_101).astype(np.float32)
+    mx=(_x-540)*k*push+594+ox+d*cx*1.1;my=(_y-960)*k*push+1056+oy+d*cy*1.1
+    f=cv2.remap(im,mx.astype(np.float32),my.astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT_101).astype(np.float32)
     f+=glow*(.10+.05*math.sin(t*2.1+seed))
     dust=np.zeros((H//2,W//2),np.float32);r=np.random.default_rng(seed)
     for i in range(46):

@@ -7,6 +7,13 @@ description: Make Anthony's speech faster or slower (pitch kept), with picture, 
 
 Cheap on purpose: no new transcription, no new cut list. Only the build steps run again.
 
+## First: does his sound have to stay as recorded?
+Since 2026-12-30 it does ("please leave the original audio the way it is"). For his talking videos use
+`pipeline/soft_light/slim.py` for small amounts, up to about 1.06. It lifts out single repeats of a held vowel and slivers
+of silence, so pitch, volume and the start of every word stay as he recorded them. `atempo` below blurs word starts and
+made him sound far away: only use it when he asks for a bigger speed, and tell him first what it does to the sound.
+Work out the number before starting: length now divided by length wanted (3:10 to 3:00 is 1.055).
+
 ## Defaults
 - "Speed it up a bit" or "it's slow" = **1.1** (his choice on video 1, 2026-11-05).
 - "A bit more" = the current speed + 0.05. "Too fast" = the current speed - 0.05.

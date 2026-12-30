@@ -1,4 +1,4 @@
-# Soft light (2026-12-30, being used for the first time)
+# Soft light (2026-12-30)
 - `grade.py`: takes the white lamp shine off his skin and gives it warm light, and puts his own yellow wall out of focus behind him. No skin smoothing. Needs the cut-out from `pipeline/wall_drawings/matte.py`.
 - `gaze.py k n`: where his head and eyes point, 10 times a second. Head turned over 27 degrees, or no face found, means he is looking away: cover it with a full screen illustration or cut it.
 
@@ -12,6 +12,19 @@ The working folder holds `v1/edl.json` (which pieces of the recording are kept),
 6. `sound.py v1`: his voice, volume only, and soft air under each picture.
 7. `film.py v1 still out.jpg 12.3 ...` to look, then `film.py v1 part a b out.mp4` in parts, then `join.sh`. When one thing changes, render only the parts it touches.
 8. `lis.py v1 0 90 master.wav`: listens to the finished sound and prints where it differs from the captions.
+
+## The method now, with his sound untouched (2026-12-30, second round)
+Steps 1 to 5 above stay. `base.py`, `sound.py`, `fast.sh` and `join.sh` are the first round's way and are kept only for reference.
+1. `cut2.py v1 [end_from end_to]`: his sound as recorded, only silence made shorter. The two numbers add his closing words from the recording. Then `check_sound.py v1`: the worst difference must be under -90 dB (nobody can hear that).
+2. `rawbase.py v1 list`, then `grd.sh v1`: the frames of him, graded by `grade.py` (clean table and Bible pages, soft lamp on his face, his own skin colour, softened yellow wall).
+3. `python3 slim.py v1 1.025`: a small speed-up that never touches the start of a word. Rename its files `s_1.025.wav` and `w_1.025.json`. Work out the speed first: length now divided by length wanted.
+4. `SPEED=1.025 python3 views.py v1`: every view and how long it stays. About 2 seconds on average, none over about 4.
+5. `SPEED=1.025 python3 eyes.py v1 0 3 out0.jpg` (and 1, 2): his eyes every 0.3 seconds. Eyes closed or down for more than half a second: cover it with a picture.
+6. `SPEED=1.025 python3 dry.py v1 0` (and 1, 2, 3): runs every drawing quickly, so a mistake shows before the render.
+7. `make.sh v1 1.025 out.mp4`: 16 parts, 4 at a time, joined with his sound, and the sound in the finished file is proved.
+8. `chk.py v1 1.025 out.mp4 from to sheet.jpg`: blinking on the wall or the table, and a sheet of stills. Then `lis.py` on the finished sound.
+
+`glowl.py` is the lamp behind him, blue to purple. It falls on the wall only, never on him or the table.
 
 `MODELS` is the folder with the model files.
 
