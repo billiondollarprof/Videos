@@ -183,6 +183,7 @@ the skill in the same change and say so. Never skip a step.
 | Get footage from Google Drive | `drive-footage` |
 | Line up two recordings, find the drift | `sync-recordings` |
 | Captions from his transcript | `transcript-captions` |
+| Correct wrongly heard words from the meaning of the video | `word-sense` |
 | Cut it tight: opening, repeats, fillers, tics, silences | `cut-plan` |
 | Speed his speech up or down ("speed it up a bit" = 1.1) | `speed-change` |
 | Blur names and emails | `privacy-blur` |

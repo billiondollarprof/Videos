@@ -719,3 +719,12 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 - **Never cut or repeat a song where somebody is singing** (his note: "the song stopped halfway"). When he gives two parts, play part 1 whole, then part 2 whole, blended on the beat. If the video is longer than the song, repeat only the beat before the singing starts.
 - **An advert voice must flow** (his note: "as if it was counting the word"). About 3 words a second, one breath into the next. The name of the group or brand is said slower and louder than the rest, never rushed.
 - **Say the brand name in the voice line**, and show him the phrase before it goes into the video.
+
+## 2026-12-30, "AI and Humans" (his brief)
+
+- **When he read from a tablet, the viewer must never notice.** Take out the parts where his face is away from the camera. Where a good word was said while he looked away, keep the word and cover it with a **full screen illustration**. When he looks at the camera, the small drawings above his head stay.
+- **Never cut a word, and let every word finish** (said again). Little gaps between sentences: small, not zero.
+- **Under 3 minutes** for this one, with a small speed-up at the end if it needs it.
+- **Light on his face softer, never too much.** His reference is a TikTok look: warm, low contrast, soft skin tones, darker room.
+- **His own yellow wall, softened, is better than the grey one.** The eye goes to him.
+- **No transcript needed from him.** Use what the video is about to correct a word that sounds wrong. He asked for a skill that does this.
