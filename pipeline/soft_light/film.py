@@ -8,7 +8,7 @@ import cv2,json,sys,subprocess,importlib,functools,numpy as np
 from PIL import Image,ImageDraw,ImageFont
 import marker as M,art3d,tm
 import os,glowl
-cv2.setNumThreads(1);W,H=1080,1920;d=sys.argv[1];S=importlib.import_module('sc_'+d);E=json.load(open(d+'/edl.json'));P=E['P'];D=E['D']/1.1;TAIL=2.7
+cv2.setNumThreads(1);W,H=1080,1920;d=sys.argv[1];S=importlib.import_module('sc_'+d);E=json.load(open(d+'/edl.json'));P=E['P'];D=E['D']/1.1;TAIL=getattr(S,'TAIL',2.7)
 T=tm.Map(d);_w=os.environ.get('SPEED');_K=json.load(open(f'{d}/w_{_w}.json')) if _w else dict(D=T.D,K=[[0,0],[T.D,T.D]])      # SPEED=1.025: the slimmed sound (slim.py); the picture follows it
 _U=lambda u:float(np.interp(u,*np.array(_K['K']).T)) if u<_K['D'] else T.D+u-_K['D']
 N=int((_K['D']+TAIL)*30);OLD=[T.old(_U(n/30)) for n in range(N)];RAW=[int(round(T.raw(_U(n/30))[0]*30)) for n in range(N)];WK=np.array(_K['K'])      # scene times below are in the old finished time; T turns them into the new one
@@ -62,7 +62,7 @@ def cap(i,j):
     ws=[q['w'].rstrip(',.') if k==len(G[i])-1 else q['w'] for k,q in enumerate(G[i])];sp=22;x=[F.getlength(w) for w in ws];tw=sum(x)+sp*(len(ws)-1);im=Image.new('RGBA',(W,130),(0,0,0,0));sh=Image.new('L',(W,130),0);dr=ImageDraw.Draw(im);ds=ImageDraw.Draw(sh);X=(W-tw)/2
     for k,w in enumerate(ws):ds.text((X,20),w,font=F,fill=230,stroke_width=9,stroke_fill=230);dr.text((X,20),w,font=F,fill=(255,210,63,255) if k==j else (255,255,255,255),stroke_width=7,stroke_fill=(20,10,14,255));X+=x[k]+sp
     b=cv2.GaussianBlur(np.array(sh),(0,0),9);a=np.array(im).astype(np.float32);return a[...,2::-1],a[...,3:]/255,(b[...,None]/255.*.45).astype(np.float32)
-LOW={'ending':260,'ending2':330,'brainup':330,'puzzled':300,'speed':300,'city':215,'family':200,'parcels':330,'welcome':330}    # pictures where the words would sit on a face
+LOW={'ending':260,'robotcode':330,'bigbutton':330,'noai':330,'ending2':330,'brainup':330,'puzzled':300,'speed':300,'city':215,'family':200,'parcels':330,'welcome':330}    # pictures where the words would sit on a face
 def caption(im,t):
     i=int(np.searchsorted(GS,t+.03))-1
     if i<0:return
