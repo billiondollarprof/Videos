@@ -759,3 +759,5 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 - His own story shows hands and things only. Faces are the people the video is for.
 - The song goes low when he talks and comes up when he stops. Every move lands on the beat. Drop the song for the turning point and bring it back on the hit.
 - Text on screen needs at least 0.8 s after it lands. Also give him a copy without the song.
+- **"The heavy sound, we couldn't hear it properly because the music was covering it."** Deep hits live below what a phone speaker can play. Give every heavy hit a knock and a body between 300 and 3000 Hz, dip the song about 7 to 9 dB for a moment under each hit, and measure effect against song in the 300 to 8000 Hz band, not the full sound.
+- **A story needs the turn.** "Things broke, people said no, then a client paid me" skipped how he got better. Check the script for what changed between the problem and the win before making the voice.
