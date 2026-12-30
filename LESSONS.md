@@ -728,3 +728,6 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 - **Light on his face softer, never too much.** His reference is a TikTok look: warm, low contrast, soft skin tones, darker room.
 - **His own yellow wall, softened, is better than the grey one.** The eye goes to him.
 - **No transcript needed from him.** Use what the video is about to correct a word that sounds wrong. He asked for a skill that does this.
+- **(Found by the reviewer) A 1 second return to his face between 2 pictures is where his eyes still drift.** Run one picture into the next, and stay on his face only when he holds the camera for longer.
+- **(Found by the reviewer) Look at every painted picture for heads, legs, hands and floating things** before it goes in, and paint it again if one is wrong.
+- **The last picture carries his closing words**, held about 3 seconds, so the lesson lands.

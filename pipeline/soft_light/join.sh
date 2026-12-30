@@ -1,0 +1,1 @@
+d=$1; nohup ffmpeg -v error -y -f concat -safe 0 -i $d/o/l.txt -i $d/master.wav -map 0:v -map 1:a -c:v libx264 -preset veryfast -crf 20 -maxrate 6500k -bufsize 13M -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 256k -shortest -movflags +faststart $2 > $d/join.log 2>&1; echo done >> $d/join.log

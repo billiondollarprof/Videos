@@ -341,3 +341,10 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
 - A dark night recording made even from start to end: brightness, skin colour and grain. His own curtain stays, with soft blue and purple light on it.
 - 51 drawings above his head, one for each thing he says, none used before.
 - 5:23 of talking cut to 2:46.
+
+## AI and Humans, video 1 (2026-12-30)
+- 13 minutes of talking, read from a tablet, became 2:58 on one lesson. The software part became its own video.
+- 28 full screen 3D pictures cover the moments his eyes leave the camera. Painted here for free, then moved like camera shots.
+- The same man, robot and colours in most pictures, so they feel like one film.
+- His own yellow wall, softened, with warm light on him.
+- What the reviewer caught: 4 short glances, 3 pictures with faults, and an ending that faded too soon.
