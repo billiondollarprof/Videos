@@ -158,9 +158,8 @@ pictures, short clips) is connected as `ElevenCreative`, and its credits must la
 4. Write what was spent, and on what, in the reply. Never put his balance or plan in this repo, it is public.
 5. What things cost, measured 2026-12-30 (check again, prices move): 25 words of speech about 75 credits, one picture about 190, a clip of default length
    2,100 to 10,000 depending on the model. So speech is cheap, clips are dear: a still picture moved by `art3d.py` often does the job of a clip.
-5a. A photo of him made to talk (priced 2026-12-30, per 10 seconds): `heygen-avatar6-turbo` 3,333, `minimax-h3-max-lipsync` 5,333, `heygen-avatar6` 6,666,
-   `bytedance-omnihuman-v1.5` 10,006. Only when he asks for it, short shots only, and the post is labelled as made with AI. Google Flow (free, 50 credits a day,
-   no official connector) has its own avatar feature: he makes that himself in the Flow app and sends the clip.
+5a. **No generated video of his face** (his decision, 2026-12-30). If his face is in it, he records it himself. If he did not record his face, it is a
+   voiceover: his cloned voice over pictures, screens and captions (skill `voiceover-edit`). For the record, a talking photo costs 3,333 credits or more per 10 seconds.
 6. Canva: he does not want to pay for a subscription. Use only what is free there, and nothing that needs a card.
 
 **People and voices.** His viewers are mostly Black people, so:
