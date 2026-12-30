@@ -750,3 +750,12 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 - **"It's making my elbow shake"** (his arm on the cleaned table). The table was being wiped up to the edge of the cut-out of him, and that edge moves a few pixels in every frame. Now the wipe follows the edge the camera filmed: how white a pixel is decides how much is wiped, and where the Bible lies nothing is blurred. After any work next to him, look at 6 frames in a row, close up, beside the recording. One still never shows a shake.
 - **Choosing a voice sample for cloning** (measured 2026-12-30, 9 of his recordings side by side). His phone with no mic was the most open and had almost no distortion. The clip mic crackled on loud words. A clone also copies the mood, so the sample must be him talking as in a video, not reading a notice: 1.5 to 2 minutes, one room, no hesitations. Never process the sample.
 - **"I'll record with my face and talk. If I don't record my face, it's a voiceover, then use the cloned voice."** So never offer a generated video of him again. The rule is in `CLAUDE.md` section 5a.
+
+## Launch trailer from his own drawn pictures (2026-12-30)
+- **No paid video tools for this kind of job: only his cloned voice, one take.** Everything else is made here for free. The whole voice cost under 200 credits.
+- **"Generate some images and add to it... make it more warm."** Ink and watercolour paintings (FLUX.2 klein, free) on the same cream paper as his drawings: divide the painting by its own paper colour, then multiply it into his paper, and fade the notebook edges. It looks like one sketchbook.
+- **"They should understand what they watched."** Every spoken line needs a picture that shows that thing. The reviewer caught "templates" being said with no template on screen.
+- His drawings are cut into pieces and moved, never redrawn. Put the pieces back together and compare with the original before animating.
+- His own story shows hands and things only. Faces are the people the video is for.
+- The song goes low when he talks and comes up when he stops. Every move lands on the beat. Drop the song for the turning point and bring it back on the hit.
+- Text on screen needs at least 0.8 s after it lands. Also give him a copy without the song.
