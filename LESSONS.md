@@ -809,3 +809,5 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 - A change of words does not need the whole film again: render only the changed scenes and join them to the rest.
 - **One strong word beats a second sentence.** He cut "That addiction is defeated": the number breaks, SHATTERED jumps out of the break and flies into the screen to open the next scene. Do not say the same thing twice.
 - **His signature picture** (big smile, red striped shirt, yellow and green room) belongs on the words about himself. Use it as it is: only the background is removed.
+- **Thank-you moments need character.** Each group (family, friends, new people) gets its own colour, a big bold word that flies in, and its own sound. Do it inside the same length of video.
+- **A person he thanks by role can have their own photo**, shown as it was taken, never placed beside him as if they stood together. One family photo can stand for the whole family.
