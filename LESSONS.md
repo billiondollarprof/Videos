@@ -789,3 +789,5 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 - 2026-12-31: When the screen goes up, his head tilts up a little with it. From behind, that shows as the hairline coming closer to the collar and a soft fold in the neck.
 - 2026-12-31: **Use a ruler before guessing at posture** (his idea). Draw an upright line from the midpoint of the shoulders, then measure the midpoint of the collar, neck and head against it. A drift of 8 pixels was enough for him to see a bent neck. Fix the drift, and leave the shoulders alone unless he asks.
 - 2026-12-31: Raising or squaring the shoulders to fake good posture looks like a shrug. He rejected it.
+- 2026-12-31: **Posture reads from the side, not from behind** (his idea). Hours went on the back of a head; one new picture from beside his arm (ear, cheek, neck and shoulder in one line) settled it. For a person looking at a screen, start with a three quarter back view, the screen still flat to the camera, and his head beside the words, never under them.
+- 2026-12-31: Show the still and wait for his yes before rendering, even when the render is free.
