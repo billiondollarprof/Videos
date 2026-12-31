@@ -765,3 +765,10 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 
 ## Story first advert for his own product (2026-12-31)
 - **"Please make sure that any text you put on screen is readable, legible text."** For every video. Captions at least 60 px high on a 1080 wide frame, a clean font, strong contrast with a dark backing. When a real app or TV screen is shown, move close enough that the line that matters can be read on a small phone, and say it in the caption too. Check by looking at the frame shrunk to 360 px wide.
+- **Move in close on phones and TVs.** In a tall video a whole phone in somebody's hand is too small to read. Push in slowly until the message is about the width of the frame, and make the picture dark behind the caption.
+- **One caption leaves before the next one comes.** Two captions fading at the same moment sit on top of each other and neither can be read.
+- **Contact details stay fully visible for at least 5 seconds.** Count from the moment the last line is solid, not from the start of the end card. Keep them above the bottom fifth, where the apps put their own buttons.
+- **The picture must do what the line says.** On "he looked up", his eyes must come up. Check the clip frame by frame against the words.
+- **Never ask a video tool for "film" or "film grain".** It added scratches and dust we then had to clean off.
+- **One short bought clip is enough.** Free paintings, moved slowly like a camera shot, carried the rest. A silent clip cost half of the estimate.
+- **Real screens go on a painted dark TV or phone**, in their own shape. If the painted TV has the wrong shape, change the painting, never the screen.
