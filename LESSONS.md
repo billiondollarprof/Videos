@@ -777,3 +777,6 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 - 2026-12-31: **Names and messages must match on every screen.** The same guest, room and words on the TV, his phone and the staff phone. Use the real app with made up data for a missing screen, never a drawing.
 - 2026-12-31: Playing a clip backwards can give the movement you need for free (eyes going down becomes eyes coming up).
 - 2026-12-31: When he asks for words (a caption, a title), put them in the last message in full. Words sent in the middle of the work may not reach his screen.
+- 2026-12-31: **Change only what he named.** When he asks for one fix, keep the room, the furniture, the colours, the size of things and the lighting exactly as they were in the video he liked. Measure the new frames against the old video before rendering. Do not repaint a whole scene to fix one thing in it.
+- 2026-12-31: **The TV hangs on the wall, big and flat**, at eye level. Not on a stand.
+- 2026-12-31: Before replacing a picture, save the old one under a new name and look at the saved copy. A backup that already exists may be an older picture.
