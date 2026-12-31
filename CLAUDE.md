@@ -88,6 +88,9 @@ Vertical first: **1080 x 1920, 30 fps**, for TikTok, Shorts and Reels.
    free speech-to-text tool) only for the timing of each word.
 2. 1 to 3 words at a time. The word being said is highlighted.
 3. Never over his mouth. Never white on a light background.
+4. **All text on screen must be easy to read** (his note, 2026-12-31): at least 60 px high on a
+   1080 wide frame, clean font, strong contrast. Real app screens are shown close enough to read
+   the line that matters. Check the frame shrunk to 360 px wide.
 
 **Privacy (decided 2026-11-05)**
 1. Every email address: blur the part before "@". Keep "@gmail.com" readable.

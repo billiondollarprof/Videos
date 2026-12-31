@@ -762,3 +762,6 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 - **"The heavy sound, we couldn't hear it properly because the music was covering it."** Deep hits live below what a phone speaker can play. Give every heavy hit a knock and a body between 300 and 3000 Hz, dip the song about 7 to 9 dB for a moment under each hit, and measure effect against song in the 300 to 8000 Hz band, not the full sound.
 - **A story needs the turn.** "Things broke, people said no, then a client paid me" skipped how he got better. Check the script for what changed between the problem and the win before making the voice.
 - **Adding a line to a finished voiceover:** make only the new line (one take), match its loudness, and put in one whole bar of the song so every later hit stays on the beat. Before cutting, listen for a small first word sitting before a pause: a cut by loudness alone dropped the "I".
+
+## Story first advert for his own product (2026-12-31)
+- **"Please make sure that any text you put on screen is readable, legible text."** For every video. Captions at least 60 px high on a 1080 wide frame, a clean font, strong contrast with a dark backing. When a real app or TV screen is shown, move close enough that the line that matters can be read on a small phone, and say it in the caption too. Check by looking at the frame shrunk to 360 px wide.
