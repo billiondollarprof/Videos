@@ -785,3 +785,5 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 - 2026-12-31: **A bowed head is mostly about the ears.** On a level head seen from behind, the ears sit near the middle, the crown is out of sight, and there is a long straight neck above the collar. Low ears make him look at the floor, however long the neck is. Lean: 5 degrees, 10 at the most.
 - 2026-12-31: **His eyes go where the screen is.** Seen from behind, his ears should be in front of the TV screen, not at its bottom edge. Set the head first, then move the TV a little so every line of its text sits above his head.
 - 2026-12-31: "Same image, only the posture" means the same angle, TV, bed and light. Never offer a new angle instead.
+- 2026-12-31: **Picture first, video only after his yes.** When a picture inside a video is being corrected, send the picture and wait. Do not start the render, even when it is free. He stopped one that began without asking.
+- 2026-12-31: When the screen goes up, his head tilts up a little with it. From behind, that shows as the hairline coming closer to the collar and a soft fold in the neck.
