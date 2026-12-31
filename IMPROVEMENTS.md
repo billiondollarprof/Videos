@@ -355,3 +355,12 @@ recorded posts are blurred. Make it a skill (`voiceover-edit`) once it works.
 - His arm on the cleaned table is steady, because the cleaning follows the edge the camera filmed.
 - The last words sit on a deep golden moon, so they can be read, and the picture closes like the end of a film.
 - Approved on the first draft he saw. Faults were found and fixed before sending.
+
+## Expression video for the end of the year (2026-12-31)
+Sent to Anthony, waiting for his verdict.
+- First video with no talking at all: his face, a few big words behind his head, one short line in front, and the song.
+- Every scene change sits on the beat of the song. The song plays again from a line that follows on, so the join is not heard.
+- All light, doors, prints, broken pieces and gold flakes are made in code. No AI image and no paid tool.
+- His lips keep their own look. Only the dark eyelids are lifted.
+- A fresh reviewer looked at the frames before he did and found 12 faults. All were worked on before the final render.
+- Do better next time: show him one close picture of his face, before and after, at the start. The lips were redone late because he saw them late.
