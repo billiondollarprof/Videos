@@ -803,3 +803,7 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 - Bright light behind his head eats his hair. Keep the light golden, not white, and the rim soft.
 - Thin elegant letters lose their thin strokes on a phone. Use the sturdier cut of the font for every small line ("Him" read as "IIim").
 - To repeat a short song, join on the beat at a line that follows on, and listen to the join for whole words.
+- **Words on screen must be easy to take in** (his note on the first version). No line that has to shrink to fit: break it into 2 or 3 short lines at the same good size (about 105 px on a 1080 wide picture). Long lines come in earlier, so they stay longer. Keep the small joining words (to, for, and, in), they help the reader.
+- People he thanks follow each other straight away: pastor, then family and friends, then the new people he met.
+- Check the bottom of a cut-out: a raised knee with a gap beside it looks wrong. Fade it into the dark, or choose another moment.
+- A change of words does not need the whole film again: render only the changed scenes and join them to the rest.
