@@ -772,3 +772,8 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 - **Never ask a video tool for "film" or "film grain".** It added scratches and dust we then had to clean off.
 - **One short bought clip is enough.** Free paintings, moved slowly like a camera shot, carried the rest. A silent clip cost half of the estimate.
 - **Real screens go on a painted dark TV or phone**, in their own shape. If the painted TV has the wrong shape, change the painting, never the screen.
+- 2026-12-31: **People sit the way real people sit.** A TV goes at eye level, the head stays straight and the neck relaxed. If somebody has to bend to see a thing, move the thing, not the neck. Fix the cause at the first note: a TV hung too high cost three rounds of bending his head.
+- 2026-12-31: **Eyes must land on what the line says.** On "until he looked up" the viewer must see the eyes start low and lift. Check the gaze in the close shot and from behind.
+- 2026-12-31: **Names and messages must match on every screen.** The same guest, room and words on the TV, his phone and the staff phone. Use the real app with made up data for a missing screen, never a drawing.
+- 2026-12-31: Playing a clip backwards can give the movement you need for free (eyes going down becomes eyes coming up).
+- 2026-12-31: When he asks for words (a caption, a title), put them in the last message in full. Words sent in the middle of the work may not reach his screen.
