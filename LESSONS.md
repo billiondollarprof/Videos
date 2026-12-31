@@ -780,3 +780,5 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 - 2026-12-31: **Change only what he named.** When he asks for one fix, keep the room, the furniture, the colours, the size of things and the lighting exactly as they were in the video he liked. Measure the new frames against the old video before rendering. Do not repaint a whole scene to fix one thing in it.
 - 2026-12-31: **The TV hangs on the wall, big and flat**, at eye level. Not on a stand.
 - 2026-12-31: Before replacing a picture, save the old one under a new name and look at the saved copy. A backup that already exists may be an older picture.
+- 2026-12-31: **How a straight head looks from behind.** The back of the neck shows above the collar, the hairline is low and neat, and the crown swirl is out of sight. If the crown faces the camera and there is no neck, he looks bowed. Check this in every shot of a person's back.
+- 2026-12-31: When he says "only this", fix that one thing, then compare the new video with the old one frame by frame to prove nothing else changed.
