@@ -791,3 +791,15 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 - 2026-12-31: Raising or squaring the shoulders to fake good posture looks like a shrug. He rejected it.
 - 2026-12-31: **Posture reads from the side, not from behind** (his idea). Hours went on the back of a head; one new picture from beside his arm (ear, cheek, neck and shoulder in one line) settled it. For a person looking at a screen, start with a three quarter back view, the screen still flat to the camera, and his head beside the words, never under them.
 - 2026-12-31: Show the still and wait for his yes before rendering, even when the render is free.
+
+## Expression video: his face, big words, no talking (2026-12-31)
+- **No AI image and no AI person.** Only his own recording, his own photos, and words, light and moving shapes made in code.
+- **Words are part of the picture.** Not small talking head captions. One big word behind his head, one short line low in front. A few words at a time, in his own order of ideas.
+- **Every cut lands on a bar of the song**, and his expression matches the line being sung. Leave out the parts where he moves the camera. Avoid old clips where he wears a vest.
+- **His eyelids and lips must not look dark or grey.** Lift them towards the colour of his own healthy cheek, gently. The lips stay a little redder than the skin, the eyebrows stay black. Find the grey skin by its colour, not only by the face finder: with his head back or his hands on his chin, the finder draws the lips too low.
+- **Use the photos he gives.** He notices when some are left out. Choose the good ones and put something round them (a print, a ring of light, a door).
+- A photo cut out and moved over itself shows a second face behind. Move the person and the background together, or paint the person out of the background first.
+- When the words thank other people, the picture should show other people if he has given one.
+- Bright light behind his head eats his hair. Keep the light golden, not white, and the rim soft.
+- Thin elegant letters lose their thin strokes on a phone. Use the sturdier cut of the font for every small line ("Him" read as "IIim").
+- To repeat a short song, join on the beat at a line that follows on, and listen to the join for whole words.
