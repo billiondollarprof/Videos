@@ -782,3 +782,6 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 - 2026-12-31: Before replacing a picture, save the old one under a new name and look at the saved copy. A backup that already exists may be an older picture.
 - 2026-12-31: **How a straight head looks from behind.** The back of the neck shows above the collar, the hairline is low and neat, and the crown swirl is out of sight. If the crown faces the camera and there is no neck, he looks bowed. Check this in every shot of a person's back.
 - 2026-12-31: When he says "only this", fix that one thing, then compare the new video with the old one frame by frame to prove nothing else changed.
+- 2026-12-31: **A bowed head is mostly about the ears.** On a level head seen from behind, the ears sit near the middle, the crown is out of sight, and there is a long straight neck above the collar. Low ears make him look at the floor, however long the neck is. Lean: 5 degrees, 10 at the most.
+- 2026-12-31: **His eyes go where the screen is.** Seen from behind, his ears should be in front of the TV screen, not at its bottom edge. Set the head first, then move the TV a little so every line of its text sits above his head.
+- 2026-12-31: "Same image, only the posture" means the same angle, TV, bed and light. Never offer a new angle instead.
