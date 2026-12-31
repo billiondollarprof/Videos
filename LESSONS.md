@@ -787,3 +787,5 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 - 2026-12-31: "Same image, only the posture" means the same angle, TV, bed and light. Never offer a new angle instead.
 - 2026-12-31: **Picture first, video only after his yes.** When a picture inside a video is being corrected, send the picture and wait. Do not start the render, even when it is free. He stopped one that began without asking.
 - 2026-12-31: When the screen goes up, his head tilts up a little with it. From behind, that shows as the hairline coming closer to the collar and a soft fold in the neck.
+- 2026-12-31: **Use a ruler before guessing at posture** (his idea). Draw an upright line from the midpoint of the shoulders, then measure the midpoint of the collar, neck and head against it. A drift of 8 pixels was enough for him to see a bent neck. Fix the drift, and leave the shoulders alone unless he asks.
+- 2026-12-31: Raising or squaring the shoulders to fake good posture looks like a shrug. He rejected it.
