@@ -807,3 +807,5 @@ Vivian the Digital Creator. When he asks for a named effect, look for how these 
 - People he thanks follow each other straight away: pastor, then family and friends, then the new people he met.
 - Check the bottom of a cut-out: a raised knee with a gap beside it looks wrong. Fade it into the dark, or choose another moment.
 - A change of words does not need the whole film again: render only the changed scenes and join them to the rest.
+- **One strong word beats a second sentence.** He cut "That addiction is defeated": the number breaks, SHATTERED jumps out of the break and flies into the screen to open the next scene. Do not say the same thing twice.
+- **His signature picture** (big smile, red striped shirt, yellow and green room) belongs on the words about himself. Use it as it is: only the background is removed.
